@@ -220,7 +220,7 @@ body:not(.inproj) #toast{bottom:calc(78px + env(safe-area-inset-bottom))}
 .sheet>.tape{top:-12px;width:110px;margin-left:-55px}
 .paper.slip{place-items:start;padding:26px 14px 12px;background:none;box-shadow:none;border-radius:0;filter:drop-shadow(0 1px .5px rgba(40,25,10,.22)) drop-shadow(0 7px 6px rgba(40,25,10,.26))}
 .paper.slip::before{display:none}
-.paper.slip .tear{position:absolute;inset:0;clip-path:var(--tear);-webkit-clip-path:var(--tear);background:linear-gradient(170deg,#fff 0%,var(--paper) 60%,#f7f1e7 100%)}
+.paper.slip .tear{position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(170deg,#fff 0%,var(--paper) 60%,#f7f1e7 100%)}
 .paper.slip .tear::after{content:"";position:absolute;inset:0;opacity:.22;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")}
 .paper.slip .ntext{position:relative}
 .note .paper.slip{box-shadow:none}
@@ -575,7 +575,7 @@ function renderBoard(){
    :k==='cal'?calBoardHtml(p,t,rot,r,fast)
    :k==='deco'?`<div class="paper deco" style="--rot:${((ORN[p.deco]||{}).hang?r('r')*6-3:r('r')*30-15).toFixed(1)}deg;--d:${(-r('d')).toFixed(2)}s">${ornSvg(p.deco,p.id)}</div>`
    :k==='photo'?`<div class="paper photo" style="--rot:${rot}deg;--d:${(-r('d')).toFixed(2)}s">${fast}<div class="ph ${FILTERS[p.filter]?'flt-'+p.filter:''}"><img data-path="${esc(p.image||'')}" src="${esc(imgSrc(p.image||''))}" alt=""></div>${t?`<p class="cap">${t}</p>`:''}</div>`
-   :k==='note'?`<div class="paper slip" style="${paperVars(p)}--rot:${rot}deg;--d:${(-r('d')).toFixed(2)}s;--tear:${tearPoly(p.id,w,h)}"><i class="tear"></i>${fast}<p class="ntext">${t}</p></div>`
+   :k==='note'?`<div class="paper slip" style="${paperVars(p)}--rot:${rot}deg;--d:${(-r('d')).toFixed(2)}s">${(tp=>`<i class="tear" style="-webkit-clip-path:${tp};clip-path:${tp}"></i>`)(tearPoly(p.id,w,h))}${fast}<p class="ntext">${t}</p></div>`
    :k==='label'?`<div class="paper label" style="${paperVars(p)}--rot:${rot}deg;--d:${(-r('d')).toFixed(2)}s">${fast}<span>${t}</span></div>`
    :`<div class="paper" style="${paperVars(p)}--rot:${rot}deg;--d:${(-r('d')).toFixed(2)}s">${fast}<h3>${t||'Uden titel'}</h3></div>`;
   return `<div class="note" data-id="${esc(p.id)}" role="button" tabindex="0" aria-label="${esc(p.title||KINDS[k])}" style="left:${+vx}px;top:${+vy}px;width:${w}px;height:${h}px;z-index:${+p.z||1}">${inner}<button class="x" data-act="delpost" data-id="${esc(p.id)}" aria-label="Slet ${esc(p.title||KINDS[k])}"><span>✕</span></button></div>`}).join('')}</div></div>`;
