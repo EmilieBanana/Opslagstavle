@@ -181,6 +181,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;background:ra
 .sub .spk{display:block;margin-top:2px;font:400 12.5px/1.3 Jost,sans-serif;font-style:normal;color:#4a5866}
 .subin{flex:1;min-width:0;display:grid;gap:6px}
 .sub.done .sn .spk{display:none}
+.pushmsg{margin:8px 0;padding:10px 12px;border-radius:10px;background:#eef0ea;color:#3f4d3d;font:400 14.5px/1.4 Jost,sans-serif}.pushmsg.bad{background:#f3e6e0;color:#6b3a2c}
 .imperr{background:#f3e6e0;border:1px solid #e2cfc6;color:#6b3a2c;border-radius:12px;padding:12px 14px;margin:0 0 16px;font:400 15px/1.4 Jost,sans-serif}.imperr b{font-weight:500}.gate[hidden]{display:none}
 .gate{position:relative;z-index:5;min-height:100svh;display:grid;place-items:center;padding:calc(30px + env(safe-area-inset-top)) 16px calc(30px + env(safe-area-inset-bottom))}
 .gcard{position:relative;width:min(440px,100%);padding:44px clamp(20px,5vw,36px) 26px;background:var(--paper);color:var(--ink);border-radius:3px;box-shadow:0 1px 1px rgba(40,25,10,.18),0 22px 40px -22px rgba(40,25,10,.7)}
@@ -1511,13 +1512,18 @@ const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator
 function b64u(s){const p='='.repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0))}
 async function pushReg(){return navigator.serviceWorker.register('sw.js')}
 async function pushStatus(){if(!CLOUD)return 'demo';if(!pushOK())return /iPhone|iPad/.test(navigator.userAgent)&&!standalone()?'homescreen':'unsupported';if(Notification.permission==='denied')return 'denied';try{const r=await navigator.serviceWorker.getRegistration();const s=r&&await r.pushManager.getSubscription();return s?'on':'off'}catch(e){return 'off'}}
-async function pushEnable(){const perm=await Notification.requestPermission();if(perm!=='granted')throw new Error('Du skal tillade beskeder for at få påmindelser.');
- const reg=await pushReg();await navigator.serviceWorker.ready;let s=await reg.pushManager.getSubscription();if(!s)s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(VAPID_PUBLIC)});
+function pushMsg(t,bad){const b=$('#pushmsg');if(b){b.className='pushmsg'+(bad?' bad':'');b.textContent=t;b.hidden=!t}}
+const withTimeout=(pr,ms,msg)=>Promise.race([pr,new Promise((_,rej)=>setTimeout(()=>rej(new Error(msg)),ms))]);
+async function pushEnable(){pushMsg('Spørger om lov til at sende beskeder …');const perm=await Notification.requestPermission();if(perm!=='granted')throw new Error(perm==='denied'?'Beskeder er afvist. Slå dem til under Indstillinger → Notifikationer → Opslagstavle, og prøv igen.':'Du skal trykke »Tillad« for at få påmindelser.');
+ pushMsg('Gør telefonen klar til påmindelser …');
+ try{const r=await fetch('sw.js',{cache:'no-store'});if(!r.ok)throw 0}catch(e){throw new Error('Filen sw.js mangler på GitHub. Upload sw.js sammen med index.html (guiden, trin 3).')}
+ let reg;try{reg=await withTimeout(pushReg(),15000,'Telefonen svarede ikke. Luk appen helt og prøv igen.')}catch(e){throw new Error('Kunne ikke gøre klar til påmindelser: '+(e.message||e))}
+ await withTimeout(navigator.serviceWorker.ready,15000,'Telefonen blev ikke klar i tide. Luk appen helt, åbn den fra ikonet og prøv igen.');pushMsg('Tilmelder denne telefon …');let s=await reg.pushManager.getSubscription();if(!s){try{s=await withTimeout(reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(VAPID_PUBLIC)}),20000,'Apple svarede ikke i tide. Prøv igen om lidt.')}catch(e){throw new Error('Telefonen kunne ikke tilmeldes påmindelser: '+(e.message||e))}}
  const j=s.toJSON();const{error}=await sb.from('push_subs').upsert({endpoint:j.endpoint,sub:j,household_id:HID,user_id:USER.id},{onConflict:'endpoint'});if(error)throw new Error(/push_subs/.test(error.message)?'Tabellen til påmindelser mangler i Supabase (se vejledningen, trin 1).':error.message)}
 async function pushDisable(){const r=await navigator.serviceWorker.getRegistration();const s=r&&await r.pushManager.getSubscription();if(s){await sb.from('push_subs').delete().eq('endpoint',s.endpoint);await s.unsubscribe()}}
 async function pushMenu(){const box=$('#pushbox');if(!box)return;const st=await pushStatus();
  const txt={demo:'Påmindelser virker i jeres egen app, når databasen er koblet på.',homescreen:'På iPhone og iPad virker påmindelser kun, når appen er åbnet fra ikonet på hjemmeskærmen.',unsupported:'Denne browser kan ikke vise påmindelser.',denied:'Beskeder er slået fra for appen. Slå dem til under Indstillinger → Notifikationer på telefonen.',on:'Påmindelser er slået til på denne enhed. I får besked kl. 8 om opgaver med frist i dag eller i morgen og om aftensmad, der ikke er handlet ind til.',off:'Få besked på denne enhed om opgaver med frist i dag eller i morgen og om aftensmad, der ikke er handlet ind til.'}[st];
- box.innerHTML=`<p class="help">${txt}</p><div class="mbtns">${st==='off'?'<button class="btn small dark" data-act="pushon">Slå påmindelser til</button>':''}${st==='on'?'<button class="btn small" data-act="pushtest">Send en prøve</button><button class="btn small" data-act="pushoff">Slå fra</button>':''}</div>`}
+ box.innerHTML=`<p class="help">${txt}</p><p id="pushmsg" class="pushmsg" hidden></p><div class="mbtns">${st==='off'?'<button class="btn small dark" data-act="pushon">Slå påmindelser til</button>':''}${st==='on'?'<button class="btn small" data-act="pushtest">Send en prøve</button><button class="btn small" data-act="pushoff">Slå fra</button>':''}</div>`}
 
 /* Dialogs */
 function openDlg(h,ctx,keep){const s=keep&&D?D.snapped:false;D=ctx;D.snapped=s;dlg.innerHTML=`<div class="dlg" tabindex="-1">${h}</div>`;if(!dlg.open)dlg.showModal();dlg.querySelector('.dlg').focus({preventScroll:true})}
@@ -1622,9 +1628,9 @@ document.addEventListener('click',async e=>{
   if(act==='subadd'){const n=$('#subnew'),v=n&&n.value.trim();if(!v){n&&n.focus();return}touch();o.subs=o.subs||[];o.subs.push({id:uid(),title:v,done:o.subs.length?{}:{...o.done}});subsSync(l,o);save();openItem(pid,iid,true);setTimeout(()=>{const m=$('#subnew');if(m){m.scrollIntoView({block:'center'});m.focus()}},60);return}
   const x=(o.subs||[]).find(z=>z.id===a.dataset.s);if(!x)return;touch();o.subs=o.subs.filter(z=>z!==x);if(o.subs.length)subsSync(l,o);else delete o.subs;save();toast('Underpunktet er slettet – tryk Fortryd for at få det tilbage');return openItem(pid,iid,true)}
  if(act==='shopsel'){dlg.querySelectorAll('.shopl input').forEach(c=>c.checked=a.dataset.v==='1');return}
- if(act==='pushon'){a.disabled=true;pushEnable().then(()=>{toast('Påmindelser er slået til');pushMenu()}).catch(e=>{a.disabled=false;toast(String(e.message||e))});return}
- if(act==='pushoff'){pushDisable().then(()=>{toast('Påmindelser er slået fra');pushMenu()});return}
- if(act==='pushtest'){a.disabled=true;fnCall('send-paamindelser',{test:true}).then(d=>{a.disabled=false;toast(d&&d.sent?'Prøven er sendt – den kommer om et øjeblik':'Der blev ikke sendt noget. Er påmindelser slået til?')}).catch(e=>{a.disabled=false;toast(String(e.message||e))});return}
+ if(act==='pushon'){a.disabled=true;pushEnable().then(()=>{pushMenu().then(()=>pushMsg('Påmindelser er slået til. Tryk »Send en prøve« for at teste.'))}).catch(e=>{a.disabled=false;pushMsg(String(e.message||e),true)});return}
+ if(act==='pushoff'){pushDisable().then(()=>pushMenu()).catch(e=>pushMsg(String(e.message||e),true));return}
+ if(act==='pushtest'){a.disabled=true;pushMsg('Sender en prøve …');fnCall('send-paamindelser',{test:true}).then(d=>{a.disabled=false;pushMsg(d&&d.sent?'Prøven er sendt – den kommer om et øjeblik.':'Der blev ikke sendt noget. Slå påmindelser fra og til igen.',!(d&&d.sent))}).catch(e=>{a.disabled=false;pushMsg(String(e.message||e),true)});return}
  if(act==='mealpick'){if(!D||D.type!=='mealrec')return;const q=post(D.pid),date=D.date,rid=a.dataset.r||null;D=null;dlg.close();const rc=rid&&recipeById(rid);return mut(()=>mealSet(q,date,m=>{m.r=rid;if(rc&&!String(m.t||'').trim())m.t=rc.l.name}))}
  if(act==='amode')return showAuth(a.dataset.v);
  if(act==='bootstrap')return bootstrap();
