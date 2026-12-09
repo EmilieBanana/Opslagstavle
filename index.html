@@ -174,6 +174,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;background:ra
 .sub.done .sn{text-decoration:line-through;color:var(--muted)}
 .cks.sm .ck{min-height:32px;padding:3px 10px 3px 6px;font-size:12.5px}
 .cks.sm .ck .cb{width:18px;height:18px}
+.subs.none{border-left:0;margin:0;padding:0}.subs.none .lnk{font-size:13px;opacity:.75}
 .subadd{padding:6px 0 2px}.subadd .lnk{font-size:13.5px}
 .subed{display:flex;gap:8px;align-items:center;margin-bottom:8px}.subed input{flex:1;min-width:0}
 #projv li.it .subs{-webkit-user-select:none;user-select:none}
@@ -589,7 +590,7 @@ const allDone=(l,it)=>l.checks.length>0&&l.checks.every(c=>it.done[c.id]);
 const fld=(lab,inner)=>`<div class="fld"><span class="lab">${lab}</span>${inner}</div>`;
 /* Underpunkter: hvert punkt har sine egne afkrydsninger; hovedpunktet er afkrydset, når alle underpunkter er */
 function subsSync(l,it){if(!it.subs||!it.subs.length)return;for(const c of l.checks)it.done[c.id]=it.subs.every(x=>!!(x.done||{})[c.id])}
-function subsHtml(l,it){if(!it.subs||!it.subs.length)return '';return `<ul class="subs">${it.subs.map(x=>{const dn=x.done||{},all=l.checks.length&&l.checks.every(c=>dn[c.id]);return `<li class="sub ${all?'done':''}"><span class="sn" data-act="subopen" data-i="${it.id}" role="button" tabindex="0">${esc(x.title)||'Uden navn'}${x.pickup&&hasPickup(l)?`<small class="spk">📦 ${esc(x.pickup)}</small>`:''}</span>${l.checks.length?`<div class="cks sm">${l.checks.map(c=>ckBtn(c,!!dn[c.id],'stog',`data-i="${it.id}" data-s="${x.id}" data-c="${c.id}"`)).join('')}</div>`:''}</li>`}).join('')}<li class="subadd"><button type="button" class="lnk" data-act="subopen" data-i="${it.id}" data-new="1">+ Underpunkt</button></li></ul>`}
+function subsHtml(l,it){if(!it.subs||!it.subs.length)return l.checks.length>1?`<div class="subs none"><button type="button" class="lnk" data-act="subopen" data-i="${it.id}" data-new="1">+ Underpunkt</button></div>`:'';return `<ul class="subs">${it.subs.map(x=>{const dn=x.done||{},all=l.checks.length&&l.checks.every(c=>dn[c.id]);return `<li class="sub ${all?'done':''}"><span class="sn" data-act="subopen" data-i="${it.id}" role="button" tabindex="0">${esc(x.title)||'Uden navn'}${x.pickup&&hasPickup(l)?`<small class="spk">📦 ${esc(x.pickup)}</small>`:''}</span>${l.checks.length?`<div class="cks sm">${l.checks.map(c=>ckBtn(c,!!dn[c.id],'stog',`data-i="${it.id}" data-s="${x.id}" data-c="${c.id}"`)).join('')}</div>`:''}</li>`}).join('')}<li class="subadd"><button type="button" class="lnk" data-act="subopen" data-i="${it.id}" data-new="1">+ Underpunkt</button></li></ul>`}
 const ckBtn=(c,on,act,extra)=>`<button type="button" class="ck ${on?'on':''}" data-act="${act}" ${extra} aria-pressed="${on}"><span class="cb">${TICK}</span>${esc(c.label)}</button>`;
 const pinSvg=(p,extra)=>p.pin==='tape'?`<span class="tape" style="--tc:${TAPES[Math.floor(hr(p.id,'tc')*TAPES.length)]};--tr:${(hr(p.id,'tr')*8-4).toFixed(1)}deg;${extra||''}" aria-hidden="true"></span>`:`<svg class="pin" style="color:${PINS[p.pin]||PINS.rod};${extra||''}" aria-hidden="true"><use href="#pin"/></svg>`;
 function autosize(t){if(!t)return;t.style.height='auto';t.style.height=Math.max(140,t.scrollHeight)+'px'}
@@ -1630,7 +1631,7 @@ document.addEventListener('click',async e=>{
  if(act==='shopsel'){dlg.querySelectorAll('.shopl input').forEach(c=>c.checked=a.dataset.v==='1');return}
  if(act==='pushon'){a.disabled=true;pushEnable().then(()=>{pushMenu().then(()=>pushMsg('Påmindelser er slået til. Tryk »Send en prøve« for at teste.'))}).catch(e=>{a.disabled=false;pushMsg(String(e.message||e),true)});return}
  if(act==='pushoff'){pushDisable().then(()=>pushMenu()).catch(e=>pushMsg(String(e.message||e),true));return}
- if(act==='pushtest'){a.disabled=true;pushMsg('Sender en prøve …');fnCall('send-paamindelser',{test:true}).then(d=>{a.disabled=false;pushMsg(d&&d.sent?'Prøven er sendt – den kommer om et øjeblik.':'Der blev ikke sendt noget. Slå påmindelser fra og til igen.',!(d&&d.sent))}).catch(e=>{a.disabled=false;pushMsg(String(e.message||e),true)});return}
+ if(act==='pushtest'){a.disabled=true;pushMsg('Sender en prøve …');fnCall('send-paamindelser',{test:true}).then(d=>{a.disabled=false;pushMsg(d&&d.sent?'Prøven er sendt – den kommer om et øjeblik.':d&&d.subs===undefined?'Der blev ikke sendt noget. Opdatér funktionen send-paamindelser i Supabase med den nyeste kode.':d&&!d.subs?'Supabase fandt ingen tilmeldt telefon for dig. Tryk »Slå fra« og derefter »Slå påmindelser til«.':'Beskeden blev afvist: '+((d&&d.errors||[]).join(' | ')||'ukendt fejl'),!(d&&d.sent))}).catch(e=>{a.disabled=false;pushMsg(String(e.message||e),true)});return}
  if(act==='mealpick'){if(!D||D.type!=='mealrec')return;const q=post(D.pid),date=D.date,rid=a.dataset.r||null;D=null;dlg.close();const rc=rid&&recipeById(rid);return mut(()=>mealSet(q,date,m=>{m.r=rid;if(rc&&!String(m.t||'').trim())m.t=rc.l.name}))}
  if(act==='amode')return showAuth(a.dataset.v);
  if(act==='bootstrap')return bootstrap();
