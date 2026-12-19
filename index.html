@@ -889,7 +889,7 @@ function dims(p){const k=kindOf(p),t=String(p.title||'');
  if(k==='photo')return{w:200,h:t?240:212};
  if(k==='book')return{w:170,h:250};
  if(k==='sheet')return{w:210,h:178};
- if(k==='cal')return{w:470,h:500};
+ if(k==='cal'){const N=Math.max(1,calPeople(p).length);return{w:Math.max(520,70+N*118+190),h:500}}
  if(k==='meal')return{w:220,h:214};
  if(k==='docs')return{w:240,h:190};
  if(k==='mem')return{w:400,h:230};
@@ -1650,17 +1650,18 @@ function evTime(e,d){if(e.allDay)return 'Hele dagen';const s=e.t0<d?'':hm(e.t0),
 function upcoming(st,n){const now=Date.now(),d0=dayStart(now);return(st&&st.ev||[]).filter(e=>e.t1>now||(e.allDay&&e.t1>d0)).slice(0,n)}
 function calBoardHtml(p,t,rot,r,fast){const td=today(),w0=mondayOf(td),w0t=new Date(w0+'T00:00:00').getTime(),ppl=calPeople(p),cols=ppl.length?ppl:[''],N=cols.length;
  let ev=[];try{ev=allEvents(p,w0t,addDays(w0t,7))}catch(e){}
- const host=mealHost(p),ml=(host.lists||[]).find(x=>x.kind==='meal');
+ const host=mealHost(p),ml=(host.lists||[]).find(x=>x.kind==='meal'),nl=(p.lists||[]).find(x=>x.kind==='calnote');
  const evh=(e,d)=>`<li class="${e.done?'dn':''} ${e.src==='task'?'tk':''} ${e.rem?'rm':''}"><i style="background:${e.people.length===1?PCOL[ppl.indexOf(e.people[0])%PCOL.length]:'#6d6258'}"></i>${e.allDay?'':`<em>${hm(e.t0).replace(/\.00$/,'')}</em> `}${esc(e.show)}</li>`;
  const cell=(es,d)=>{const sh=es.slice(0,3);return `<ul>${sh.map(e=>evh(e,d)).join('')}${es.length>3?`<li class="more">+${es.length-3} mere</li>`:''}</ul>`};
  let rows='';for(let i=0;i<7;i++){const d=addDays(w0t,i),ds=ymd(d),dd=new Date(d),es=ev.filter(e=>onDay(e,d)),shared=es.filter(e=>!e.people.length||!ppl.length),m=ml&&mealOf(ml,ds);
-  rows+=`<div class="cbr ${ds===td?'today':''}" style="grid-template-columns:44px repeat(${N},minmax(0,1fr)) 74px"><div class="cbd"><b>${WDN[dd.getDay()].slice(0,3)}</b><span>${dd.getDate()}</span></div>
+  const hk=nl&&nl.items.find(x=>x.date===ds);
+  rows+=`<div class="cbr ${ds===td?'today':''}" style="grid-template-columns:44px repeat(${N},minmax(0,1fr)) 86px 86px"><div class="cbd"><b>${WDN[dd.getDay()].slice(0,3)}</b><span>${dd.getDate()}</span></div>
   ${shared.length&&ppl.length?`<div class="cbs" style="grid-column:2 / span ${N}">${cell(shared,d)}</div>`:''}
   ${cols.map((n,ci)=>`<div class="cbp" style="grid-column:${ci+2}">${cell(ppl.length?es.filter(e=>e.people.includes(n)):shared,d)}</div>`).join('')}
-  <div class="cbm" style="grid-column:${N+2}">${m&&m.t?esc(m.t):''}</div></div>`}
+  <div class="cbm" style="grid-column:${N+2}">${m&&m.t?esc(m.t):''}</div><div class="cbm cbk" style="grid-column:${N+3}">${hk&&hk.t?esc(hk.t):''}</div></div>`}
  const d6=new Date(addDays(w0t,6));
  return `<div class="paper calp calbig" style="${paperVars(p)}--rot:${rot}deg;--d:${(-r('d')).toFixed(2)}s">${fast}<div class="cbh"><span class="bk">${esc(t||'Kalender')}</span><b>Uge ${weekNo(w0)}</b><span class="cmo">${new Date(w0t).getDate()}.–${d6.getDate()}. ${MON[d6.getMonth()]}</span></div>
- <div class="cbg"><div class="cbr cbhd" style="grid-template-columns:44px repeat(${N},minmax(0,1fr)) 74px"><div></div>${cols.map((n,ci)=>`<div style="box-shadow:inset 0 -2px 0 ${PCOL[ci%PCOL.length]}">${n?esc(n):'Aftaler'}</div>`).join('')}<div>Mad</div></div>${rows}</div></div>`}
+ <div class="cbg"><div class="cbr cbhd" style="grid-template-columns:44px repeat(${N},minmax(0,1fr)) 86px 86px"><div></div>${cols.map((n,ci)=>`<div style="box-shadow:inset 0 -2px 0 ${PCOL[ci%PCOL.length]}">${n?esc(n):'Aftaler'}</div>`).join('')}<div>Aftensmad</div><div>Husk</div></div>${rows}</div></div>`}
 let calView={};
 setInterval(()=>{if(document.hidden)return;for(const p of S.posts)if(kindOf(p)==='cal')calRefresh(p,false)},60*1000);
 
