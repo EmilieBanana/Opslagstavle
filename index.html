@@ -1659,12 +1659,13 @@ function calBoardHtml(p,t,rot,r,fast){const td=today(),w0=mondayOf(td),w0t=new D
  const host=mealHost(p),ml=(host.lists||[]).find(x=>x.kind==='meal'),nl=(p.lists||[]).find(x=>x.kind==='calnote');
  const evh=(e,d)=>`<li class="${e.done?'dn':''} ${e.src==='task'?'tk':''} ${e.rem?'rm':''}"><i style="background:${e.people.length===1?PCOL[ppl.indexOf(e.people[0])%PCOL.length]:'#6d6258'}"></i>${e.allDay?'':`<em>${hm(e.t0).replace(/\.00$/,'')}</em> `}${esc(e.show)}</li>`;
  const cell=(es,d)=>{const sh=es.slice(0,3);return `<ul>${sh.map(e=>evh(e,d)).join('')}${es.length>3?`<li class="more">+${es.length-3} mere</li>`:''}</ul>`};
- let rows='';for(let i=0;i<7;i++){const d=addDays(w0t,i),ds=ymd(d),dd=new Date(d),es=ev.filter(e=>onDay(e,d)),shared=es.filter(e=>!e.people.length||!ppl.length),m=ml&&mealOf(ml,ds);
+ let rows='';for(let i=0;i<7;i++){const d=addDays(w0t,i),ds=ymd(d),dd=new Date(d),es=ev.filter(e=>onDay(e,d)),shared=es.filter(e=>!e.people.length||!ppl.length),m=ml&&mealOf(ml,ds),bands=calBands(es,ppl),inBand=new Set(bands.flatMap(b=>b.es)),hasS=shared.length&&ppl.length,B=(hasS?1:0)+bands.length,GR=B?`grid-template-rows:repeat(${B},auto) 1fr;`:'';
   const hk=nl&&nl.items.find(x=>x.date===ds);
-  rows+=`<div class="cbr ${ds===td?'today':''}" style="grid-template-columns:44px repeat(${N},minmax(0,1fr)) 86px 86px"><div class="cbd"><b>${WDN[dd.getDay()].slice(0,3)}</b><span>${dd.getDate()}</span></div>
-  ${shared.length&&ppl.length?`<div class="cbs" style="grid-column:2 / span ${N}">${cell(shared,d)}</div>`:''}
-  ${cols.map((n,ci)=>`<div class="cbp" style="grid-column:${ci+2}">${cell(ppl.length?es.filter(e=>e.people.includes(n)):shared,d)}</div>`).join('')}
-  <div class="cbm" style="grid-column:${N+2}">${m&&m.t?esc(m.t):''}</div><div class="cbm cbk" data-pid="${p.id}" data-date="${ds}" style="grid-column:${N+3}">${hk&&hk.t?esc(hk.t):'<span class="cbplus">+</span>'}</div></div>`}
+  rows+=`<div class="cbr ${ds===td?'today':''}" style="grid-template-columns:44px repeat(${N},minmax(0,1fr)) 86px 86px;${GR}"><div class="cbd" style="grid-row:1 / -1"><b>${WDN[dd.getDay()].slice(0,3)}</b><span>${dd.getDate()}</span></div>
+  ${hasS?`<div class="cbs" style="grid-column:2 / span ${N};grid-row:1">${cell(shared,d)}</div>`:''}
+  ${bands.map((b,bi)=>`<div class="cbs" style="grid-column:${b.s+2} / span ${b.n};grid-row:${bi+(hasS?2:1)}">${cell(b.es,d)}</div>`).join('')}
+  ${cols.map((n,ci)=>`<div class="cbp" style="grid-column:${ci+2};grid-row:${B&&(hasS||bands.some(b=>ci>=b.s&&ci<b.s+b.n))?B+1:'1 / -1'}">${cell(ppl.length?es.filter(e=>e.people.includes(n)&&!inBand.has(e)):shared,d)}</div>`).join('')}
+  <div class="cbm" style="grid-column:${N+2};grid-row:1 / -1">${m&&m.t?esc(m.t):''}</div><div class="cbm cbk" data-pid="${p.id}" data-date="${ds}" style="grid-column:${N+3};grid-row:1 / -1">${hk&&hk.t?esc(hk.t):'<span class="cbplus">+</span>'}</div></div>`}
  const d6=new Date(addDays(w0t,6));
  return `<div class="paper calp calbig" style="${paperVars(p)}--rot:${rot}deg;--d:${(-r('d')).toFixed(2)}s">${fast}<div class="cbh"><span class="bk">${esc(t||'Kalender')}</span><b>Uge ${weekNo(w0)}</b><span class="cmo">${new Date(w0t).getDate()}.–${d6.getDate()}. ${MON[d6.getMonth()]}</span></div>
  <div class="cbg"><div class="cbr cbhd" style="grid-template-columns:44px repeat(${N},minmax(0,1fr)) 86px 86px"><div></div>${cols.map((n,ci)=>`<div style="box-shadow:inset 0 -2px 0 ${PCOL[ci%PCOL.length]}">${n?esc(n):'Aftaler'}</div>`).join('')}<div>Aftensmad</div><div>Husk</div></div>${rows}</div></div>`}
@@ -1866,6 +1867,11 @@ function calSub(p,kind){let l=(p.lists||[]).find(x=>x.kind===kind);if(!l){l={id:
 function calPeople(p){return String(p.people||'').split(/[,;\n]/).map(s=>s.trim()).filter(Boolean).slice(0,8)}
 const PCOL=['#8a5a4a','#5a6b85','#5d7466','#8a7445','#7a5f7d','#4f7a7a','#7d6a55','#6b5b8a'];
 /* Who is an event for? Source owner first, else a name prefix like "Emilie - ud og spise" or "Emilie og Martin: tandlæge" */
+/* Aftaler for flere (men ikke alle) personer, der står ved siden af hinanden, samles i ét felt hen over deres kolonner */
+function calSpan(e,ppl){if(!ppl.length||!e.people||e.people.length<2||e.people.length>=ppl.length)return null;const ix=e.people.map(n=>ppl.indexOf(n)).filter(i=>i>=0).sort((a,b)=>a-b);
+ if(ix.length!==e.people.length||ix[ix.length-1]-ix[0]!==ix.length-1)return null;return{s:ix[0],n:ix.length}}
+function calBands(list,ppl,get=x=>x){const m=new Map();for(const x of list){const sp=calSpan(get(x),ppl);if(!sp)continue;const k=sp.s+'-'+sp.n;if(!m.has(k))m.set(k,{...sp,es:[]});m.get(k).es.push(x)}
+ return [...m.values()].sort((a,b)=>a.s-b.s||b.n-a.n)}
 function calAssign(e,people){if(e.who){const w=people.find(n=>n.toLowerCase()===String(e.who).toLowerCase());return{who:w?[w]:[],title:e.title}}
  const m=String(e.title||'').match(/^\s*([^:–—-]{1,60}?)\s*[:–—-]\s*(.+)$/);if(m&&people.length){const names=m[1].split(/\s*(?:,|&|\+|\bog\b|\/)\s*/i).map(s=>s.trim()).filter(Boolean);
   const hit=names.map(n=>people.find(x=>x.toLowerCase()===n.toLowerCase()));if(names.length&&hit.every(Boolean))return{who:[...new Set(hit)],title:m[2].trim()}}
@@ -1910,16 +1916,18 @@ function renderCal(p){const v=$('#projv'),st=calState(p),srcs=calSources(p);calR
  const head=`<div class="wrow whead" style="--n:${N}"><div class="wc wd0"></div>${cols.map((n,i)=>`<div class="wc wph" style="--c:${PCOL[i%PCOL.length]}">${n?esc(n):'Aftaler'}</div>`).join('')}<div class="wc wph">Husk</div><div class="wc wph">Aftensmad</div></div>`;
  let rows='',cards='';
  for(let i=0;i<7;i++){const d=addDays(w0t,i),ds=ymd(d),dd=new Date(d),es=ev.map((e,k)=>[e,k]).filter(([e])=>onDay(e,d));
-  const shared=es.filter(([e])=>!e.people.length||!ppl.length),per=n=>es.filter(([e])=>ppl.length&&e.people.includes(n));
+  const bands=calBands(es,ppl,x=>x[0]),inBand=new Set(bands.flatMap(b=>b.es));
+  const shared=es.filter(([e])=>!e.people.length||!ppl.length),per=n=>es.filter(x=>ppl.length&&x[0].people.includes(n)&&!inBand.has(x));
   const note=(nl.items.find(x=>x.date===ds)||{}).t||'',meal=mealOf(ml,ds)||{},isT=ds===td;
   const noteIn=`<textarea class="calnote" data-date="${ds}" rows="2" placeholder="Husk …" aria-label="Husk ${WDN[dd.getDay()].toLowerCase()}">${esc(note)}</textarea>`;
   const mealIn=`<div class="wmeal"><input class="mealt" data-host="${host.id}" data-date="${ds}" value="${esc(meal.t||'')}" placeholder="Aftensmad" autocomplete="off" enterkeyhint="done" aria-label="Aftensmad ${WDN[dd.getDay()].toLowerCase()}"><button type="button" class="mk sm ${meal.k?'on':''}" data-act="mealk" data-host="${host.id}" data-date="${ds}" aria-pressed="${!!meal.k}" title="Handlet ind"><span class="cb">${TICK}</span></button></div>`;
   const addB=(who)=>`<button type="button" class="wadd" data-act="calnew" data-date="${ds}" data-who="${esc(who)}" aria-label="Tilføj aftale${who?' for '+esc(who):''} ${WDN[dd.getDay()].toLowerCase()}">+</button>`;
-  const hasShared=shared.length>0&&ppl.length>0;
-  rows+=`<div class="wrow ${isT?'today':''} ${ds<td?'past':''} ${hasShared?'hs':''}" style="--n:${N}"><div class="wc wday"><b>${WDN[dd.getDay()]}</b><span>${dd.getDate()}. ${MONS[dd.getMonth()]}</span></div>
-   ${hasShared?`<div class="wc wshared" style="grid-column:2 / span ${N}">${shared.map(([e,k])=>evBtn(e,d,k,ppl,false)).join('')}</div>`:''}
-   ${cols.map((n,ci)=>`<div class="wc wp" style="--ci:${ci}">${(ppl.length?per(n):shared).map(([e,k])=>evBtn(e,d,k,ppl,false)).join('')}${addB(n)}</div>`).join('')}
-   <div class="wc wnote" style="grid-column:${N+2}">${noteIn}</div><div class="wc wmealc" style="grid-column:${N+3}">${mealIn}</div></div>`;
+  const hasShared=shared.length>0&&ppl.length>0,B=(hasShared?1:0)+bands.length,GR=B?`grid-template-rows:repeat(${B},auto) 1fr;`:'';
+  rows+=`<div class="wrow ${isT?'today':''} ${ds<td?'past':''} ${B?'hs':''}" style="--n:${N};${GR}"><div class="wc wday" style="grid-row:1 / -1"><b>${WDN[dd.getDay()]}</b><span>${dd.getDate()}. ${MONS[dd.getMonth()]}</span></div>
+   ${hasShared?`<div class="wc wshared" style="grid-column:2 / span ${N};grid-row:1">${shared.map(([e,k])=>evBtn(e,d,k,ppl,false)).join('')}</div>`:''}
+   ${bands.map((b,bi)=>`<div class="wc wshared wband" style="grid-column:${b.s+2} / span ${b.n};grid-row:${bi+(hasShared?2:1)}">${b.es.map(([e,k])=>evBtn(e,d,k,ppl,false)).join('')}</div>`).join('')}
+   ${cols.map((n,ci)=>`<div class="wc wp" style="--ci:${ci};grid-column:${ci+2};${B?(hasShared||bands.some(b=>ci>=b.s&&ci<b.s+b.n)?`grid-row:${B+1}`:'grid-row:1 / -1'):''}">${(ppl.length?per(n):shared).map(([e,k])=>evBtn(e,d,k,ppl,false)).join('')}${addB(n)}</div>`).join('')}
+   <div class="wc wnote" style="grid-column:${N+2};grid-row:1 / -1">${noteIn}</div><div class="wc wmealc" style="grid-column:${N+3};grid-row:1 / -1">${mealIn}</div></div>`;
   cards+=`<section class="dcard ${isT?'today':''} ${ds<td?'past':''}"><h4><span>${WDN[dd.getDay()]} ${dd.getDate()}. ${MONS[dd.getMonth()]}${isT?' · i dag':''}</span>${addB('')}</h4>
    ${es.length?`<div class="dev">${es.map(([e,k])=>evBtn(e,d,k,ppl,true)).join('')}</div>`:''}
    <div class="drow"><label>Husk</label>${noteIn}</div><div class="drow"><label>Aftensmad</label>${mealIn}</div></section>`}
