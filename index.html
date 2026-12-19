@@ -339,14 +339,14 @@ body:not(.inproj) #toast{bottom:calc(78px + env(safe-area-inset-bottom))}
 .sheet>.pin{left:50%;top:-14px;transform:scale(1.2)}
 .tape{position:absolute;top:-12px;left:50%;width:78px;height:24px;margin-left:-39px;transform:rotate(var(--tr,-3deg));background:var(--tc,rgba(238,228,205,.86));background-image:linear-gradient(90deg,rgba(255,255,255,.22),rgba(255,255,255,0) 40%,rgba(255,255,255,.18));box-shadow:0 1px 2px rgba(40,25,10,.16);clip-path:polygon(0 10%,3% 0,50% 4%,97% 0,100% 12%,98% 50%,100% 90%,96% 100%,50% 96%,4% 100%,0 88%,2% 50%);z-index:2;pointer-events:none}
 .sheet>.tape{top:-12px;width:110px;margin-left:-55px}
-.paper.slip{place-items:start;padding:26px 14px 12px;background:none;box-shadow:none;border-radius:0;filter:drop-shadow(0 1px .5px rgba(40,25,10,.22)) drop-shadow(0 7px 6px rgba(40,25,10,.26))}
+.paper.slip{place-items:start;padding:20px 11px 9px;background:none;box-shadow:none;border-radius:0;filter:drop-shadow(0 1px .5px rgba(40,25,10,.22)) drop-shadow(0 7px 6px rgba(40,25,10,.26))}
 .paper.slip::before{display:none}
 .paper.slip .tear{position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(170deg,#fff 0%,var(--paper) 60%,#f7f1e7 100%)}
 .paper.slip .tear::after{content:"";position:absolute;inset:0;opacity:.22;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")}
 .paper.slip .ntext{position:relative}
 .note .paper.slip{box-shadow:none}
 .note.lift .paper.slip{box-shadow:none;filter:drop-shadow(0 2px 1px rgba(40,25,10,.2)) drop-shadow(0 18px 14px rgba(40,25,10,.3))}
-.ntext{position:relative;margin:0;width:100%;font:italic 400 15px/1.3 'Bodoni Moda',Didot,'Times New Roman',serif;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
+.ntext{position:relative;margin:0;width:100%;font:italic 400 11.5px/1.3 'Bodoni Moda',Didot,'Times New Roman',serif;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
 .paper.photo{display:block;padding:10px 10px 0;background:#fffdf9}
 .ph{width:100%;aspect-ratio:1;background:#e7e1d6;overflow:hidden}
 .ph img{display:block;width:100%;height:100%;object-fit:cover}
@@ -657,6 +657,21 @@ img.full{display:block;max-width:100%;max-height:65svh;margin:0 auto;border-radi
 .envb .bk,.envb .cnt{align-self:stretch;text-align:center}.envb .bk{margin-top:12px;font:400 15px/1 'Bodoni Moda',Didot,'Times New Roman',serif;letter-spacing:.06em;text-transform:uppercase;color:#3e2c20}
 .envb .cnt{margin-top:5px;font:400 11px/1.2 Jost,sans-serif;letter-spacing:.04em;color:#8b6c55}
 .envb>.pin{z-index:4;top:4px!important}
+/* Størrelse pr. opslag: indholdet tegnes i fuld størrelse og skaleres */
+.nsc{position:absolute;left:0;top:0;transform-origin:0 0}
+.note.sizing .nsc{outline:2px dashed rgba(90,61,43,.55);outline-offset:6px}
+#sizehud{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:8px;padding:8px 10px 8px 16px;border-radius:999px;background:#2a241e;color:#fff;font:400 14px/1 Jost,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+#sizehud button{border:0;border-radius:999px;background:#fff;color:#2a241e;font:500 15px/1 Jost,sans-serif;padding:8px 13px;cursor:pointer}
+#sizehud b{min-width:44px;text-align:center;font-weight:500}
+/* Almindelig (opret) skrift på tavlen; kun huskesedler og varer på indkøbslisten står i kursiv */
+#board .paper,#board .paper *{font-style:normal!important}
+#board .slip .ntext,#board .padb li{font-style:italic!important}
+/* Indkøbslisten: mindre notesblok */
+#board .paper.padb{padding:30px 11px 9px}
+#board .padb .padtop{height:16px}#board .padb .padtop::after{bottom:-6px;height:3px;background-size:7px 3px}
+#board .padb .bk{font-size:13px;padding-bottom:4px}
+#board .padb li{height:20px;line-height:22px;font-size:11.5px}
+#board .padb .more{font-size:10px;margin-top:4px}
 .qa.auto{margin:0 0 4px}.shopsum{margin:0 0 6px;font:italic 400 17px/1.3 'Bodoni Moda',Didot,serif;color:#5a3d2b}.autohelp{margin:0 0 10px}
 .shopbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:-4px 0 14px}.shopbar .help{margin:0;font-size:13.5px}
 #projv section.list.shop li.it{touch-action:pan-y;background:inherit}
@@ -871,8 +886,8 @@ const ckBtn=(c,on,act,extra)=>`<button type="button" class="ck ${on?'on':''}" da
 const pinSvg=(p,extra)=>p.pin==='tape'?`<span class="tape" style="--tc:${TAPES[Math.floor(hr(p.id,'tc')*TAPES.length)]};--tr:${(hr(p.id,'tr')*8-4).toFixed(1)}deg;${extra||''}" aria-hidden="true"></span>`:`<svg class="pin" style="color:${PINS[p.pin]||PINS.rod};${extra||''}" aria-hidden="true"><use href="#pin"/></svg>`;
 function autosize(t){if(!t)return;t.style.height='auto';t.style.height=Math.max(140,t.scrollHeight)+'px'}
 
-const BRAND={k:'Vores',s:'Opslagstavle',h:'Alt det, vi skal nå, samlet ét sted'};
-function brand(){return Object.assign({},BRAND,S.brand||{})}
+const BRAND={k:'Vores',s:'Opslagstavle',h:'Alt samlet ét sted'};
+function brand(){const b=Object.assign({},BRAND,S.brand||{});if(b.h==='Alt det, vi skal nå, samlet ét sted')b.h=BRAND.h;return b}
 function renderBrand(){const b=brand(),el=$('#brand');el.querySelector('.k').textContent=b.k||'';el.querySelector('.s').textContent=b.s||'';el.querySelector('.h').textContent=b.h||''}
 function openBrand(){if(!S.brand)S.brand=brand();const b=S.brand;openDlg(`<div class="dbody"><h2 class="dh">Overskrift på tavlen</h2>${fld('Lille ord foran',`<input data-k="k" value="${esc(b.k||'')}" placeholder="Fx Vores" autocomplete="off">`)}${fld('Overskrift',`<input data-k="title" data-real="s" value="${esc(b.s||'')}" placeholder="Fx Opslagstavle" autocomplete="off">`)}${fld('Undertekst i håndskrift',`<input data-k="h" value="${esc(b.h||'')}" placeholder="Fx Martin &amp; mig" autocomplete="off">`)}<p class="help">Lad et felt stå tomt, hvis det ikke skal vises.</p></div><div class="dfoot"><button class="btn flat" data-act="resetbrand">Gendan standard</button><button class="btn dark" data-act="close">Færdig</button></div>`,{type:'brand',obj:()=>S.brand})}
 function migrateLabels(){if(!S)return;let ch=false;for(const p of S.posts)for(const l of p.lists||[])if(l.travel&&l.checks.length===2&&l.checks[1].label==='Rejst'){l.checks=[{id:uid(),label:'Planlagt'},l.checks[0],{id:uid(),label:'Pakket'}];ch=true}for(const p of S.posts){if(kindOf(p)!=='project'||!/fødselsdag/i.test(p.title||''))continue;for(const l of p.lists){if(l.kind||l.fields.includes('bday'))continue;const i=l.fields.indexOf('deadline');if(i>=0)l.fields.splice(i,1,'bday');else l.fields.unshift('bday');for(const it of l.items)if(!it.bday&&it.deadline){it.bday=it.deadline;delete it.deadline}ch=true}}for(const p of S.posts)for(const l of p.lists||[])for(const c of l.checks||[])if(c.label==='Leveret'){c.label='Leveret/afhentet';ch=true}if(ch)save()}
@@ -885,8 +900,12 @@ let scale=1,fold=false,H1=0,VW=XMAX-XMIN,viewCX=null,viewCY=null,pan=null,boardR
 function vpos(p){return[p.x-XMIN,p.y-YMIN]}
 function wpos(x,y){return[x+XMIN,y+YMIN]}
 const homeW=()=>board.clientWidth<640?600:BW;
-function dims(p){const k=kindOf(p),t=String(p.title||'');
- if(k==='note'){const ls=t.split('\n'),longest=Math.max(...ls.map(x=>x.length)),w=Math.round(Math.min(160,Math.max(96,longest*7.6+32))),per=Math.max(6,Math.floor((w-28)/7.6)),lines=ls.reduce((a,ln)=>a+Math.max(1,Math.ceil(ln.length/per)),0);return{w,h:Math.min(250,Math.max(72,44+lines*20))}}
+/* Størrelse på tavlen: hver type har en standard, og brugeren kan selv gøre et opslag større eller mindre (p.scale) */
+function defScale(p){const k=kindOf(p);if(k==='note'||k==='label'||k==='deco')return 1;if(k==='project'&&!p.mailbox&&!isTravelPost(p)&&!isBdayPost(p))return 1;return .82}
+function nscale(p){return Math.min(2.6,Math.max(.35,defScale(p)*(+p.scale||1)))}
+function dims(p){const b=baseDims(p),s=nscale(p);return{w:Math.round(b.w*s),h:Math.round(b.h*s),bw:b.w,bh:b.h,s}}
+function baseDims(p){const k=kindOf(p),t=String(p.title||'');
+ if(k==='note'){const ls=t.split('\n'),longest=Math.max(...ls.map(x=>x.length)),w=Math.round(Math.min(150,Math.max(64,longest*6.1+26))),per=Math.max(6,Math.floor((w-22)/6.1)),lines=ls.reduce((a,ln)=>a+Math.max(1,Math.ceil(ln.length/per)),0);return{w,h:Math.min(220,Math.max(54,34+lines*15))}}
  if(k==='photo')return{w:200,h:t?240:212};
  if(k==='book')return{w:170,h:250};
  if(k==='sheet')return{w:210,h:178};
@@ -895,12 +914,12 @@ function dims(p){const k=kindOf(p),t=String(p.title||'');
  if(k==='docs')return{w:240,h:190};
  if(k==='mem')return{w:400,h:230};
  if(k==='project'&&p.mailbox)return{w:224,h:205};
- if(k==='project'&&isShop(p)){const n=Math.min(10,shopOpen(p).length);return{w:178,h:Math.min(430,Math.max(250,128+n*27+(shopOpen(p).length>10?24:0)))}}
+ if(k==='project'&&isShop(p)){const n=Math.min(10,shopOpen(p).length);return{w:140,h:Math.min(330,Math.max(170,82+n*20+(shopOpen(p).length>10?18:0)))}}
  if(k==='project'&&isTravelPost(p))return{w:300,h:210};
  if(k==='project'&&isBdayPost(p))return{w:172,h:Math.min(380,Math.max(250,150+Math.min(7,bdayList(p).length)*30))};
  if(k==='deco'){const o=ORN[p.deco]||ORN.kugle_rod;return{w:Math.round(o.w*1.3),h:Math.round(o.h*1.3)}}
  if(k==='label')return{w:Math.min(480,Math.max(130,Math.round(t.length*14.5+60))),h:54};
- const ar=[1.25,1.05,1.33,1.25,1.18][Math.floor(hr(p.id,'a')*5)];return{w:PW,h:Math.round(PW/ar)}}
+ const ar=[1.3,1.12,1.4,1.3,1.22][Math.floor(hr(p.id,'a')*5)],pw=Math.round(Math.min(200,Math.max(150,String(p.title||'').length*7+90)));return{w:pw,h:Math.round(pw/ar)}}
 /* Irregular, torn-looking outline for small notes (stable per note) */
 function tearPoly(id,w,h){let a=Math.floor(hr(id,'tear')*2**31)||7;const rnd=()=>{a=(a*1103515245+12345)%2147483648;return a/2147483648};
  const pts=[],edge=(n,f)=>{for(let i=0;i<n;i++)pts.push(f(i/n))};
@@ -927,7 +946,7 @@ function renderBoard(){
  if(!BP().length){board.innerHTML='<div class="empty"><p>Tavlen er tom. Tryk på <b>+ Nyt opslag</b> for at hæfte det første op.</p><button class="btn small" data-act="examples">Start med eksempler</button></div>';return}
  layout();fold=false;VW=XMAX-XMIN;H1=0;scale=Math.min(1.5,Math.max(.25,getScale()));
  fitBoardHeight();const H=boardH();
- board.innerHTML=`<div class="sizer" style="width:${VW*scale}px;height:${H*scale}px"><div class="stage" style="width:${VW}px;height:${H}px;transform:scale(${scale})">${BP().map(p=>{const r=k=>hr(p.id,k),{w,h}=dims(p),[vx,vy]=vpos(p);
+ board.innerHTML=`<div class="sizer" style="width:${VW*scale}px;height:${H*scale}px"><div class="stage" style="width:${VW}px;height:${H}px;transform:scale(${scale})">${BP().map(p=>{const r=k=>hr(p.id,k),{w,h,bw,bh,s:ns}=dims(p),[vx,vy]=vpos(p);
   const k=kindOf(p),t=esc(p.title||''),rot=(k==='label'?r('r')*3-1.5:k==='photo'?r('r')*9-4.5:r('r')*7-3.5).toFixed(2),fast=pinSvg(p,`left:${(40+r('p')*20).toFixed(0)}%`);
   const inner=k==='book'?bookBoardHtml(p,t,rot,r)
    :k==='sheet'?sheetBoardHtml(p,t,rot,r,fast)
@@ -941,10 +960,10 @@ function renderBoard(){
    :k==='project'&&isBdayPost(p)?bdayBoardHtml(p,t,rot,r,fast)
    :k==='deco'?`<div class="paper deco" style="--rot:${((ORN[p.deco]||{}).hang?r('r')*6-3:r('r')*30-15).toFixed(1)}deg;--d:${(-r('d')).toFixed(2)}s">${ornSvg(p.deco,p.id)}</div>`
    :k==='photo'?`<div class="paper photo" style="--rot:${rot}deg;--d:${(-r('d')).toFixed(2)}s">${fast}<div class="ph ${FILTERS[p.filter]?'flt-'+p.filter:''}"><img data-path="${esc(p.image||'')}" src="${esc(imgSrc(p.image||''))}" alt=""></div>${t?`<p class="cap">${t}</p>`:''}</div>`
-   :k==='note'?`<div class="paper slip" style="${paperVars(p)}--rot:${rot}deg;--d:${(-r('d')).toFixed(2)}s">${(tp=>`<i class="tear" style="-webkit-clip-path:${tp};clip-path:${tp}"></i>`)(tearPoly(p.id,w,h))}${fast}<p class="ntext">${t}</p></div>`
+   :k==='note'?`<div class="paper slip" style="${paperVars(p)}--rot:${rot}deg;--d:${(-r('d')).toFixed(2)}s">${(tp=>`<i class="tear" style="-webkit-clip-path:${tp};clip-path:${tp}"></i>`)(tearPoly(p.id,bw,bh))}${fast}<p class="ntext">${t}</p></div>`
    :k==='label'?`<div class="paper label" style="${paperVars(p)}--rot:${rot}deg;--d:${(-r('d')).toFixed(2)}s">${fast}<span>${t}</span></div>`
    :`<div class="paper" style="${paperVars(p)}--rot:${rot}deg;--d:${(-r('d')).toFixed(2)}s">${fast}<h3>${t||'Uden titel'}</h3>${moneyLine(p)||bdayLine(p)}</div>`;
-  return `<div class="note" data-id="${esc(p.id)}" role="button" tabindex="0" aria-label="${esc(p.title||KINDS[k])}" style="left:${+vx}px;top:${+vy}px;width:${w}px;height:${h}px;z-index:${+p.z||1}">${inner}${newsBadge(p)}<button class="x" data-act="delpost" data-id="${esc(p.id)}" aria-label="Slet ${esc(p.title||KINDS[k])}"><span>✕</span></button></div>`}).join('')}</div></div>`;
+  return `<div class="note" data-id="${esc(p.id)}" role="button" tabindex="0" aria-label="${esc(p.title||KINDS[k])}" style="left:${+vx}px;top:${+vy}px;width:${w}px;height:${h}px;z-index:${+p.z||1}"><div class="nsc" style="width:${bw}px;height:${bh}px;transform:scale(${ns})">${inner}</div>${newsBadge(p)}<button class="x" data-act="delpost" data-id="${esc(p.id)}" aria-label="Slet ${esc(p.title||KINDS[k])}"><span>✕</span></button></div>`}).join('')}</div></div>`;
  if(board.clientWidth){if(viewCX==null)viewCX=homeW()/2-XMIN;boardRestoring=true;board.scrollLeft=Math.max(0,viewCX*scale-board.clientWidth/2);board.scrollTop=Math.max(0,viewCY==null?(-YMIN)*scale:viewCY*scale-board.clientHeight/2);requestAnimationFrame(()=>boardRestoring=false)}
  hydrateImgs();
 }
@@ -2201,6 +2220,7 @@ function openPost(id,draft){
  ${isNew&&k==='sheet'?fld('Start med',segs('stpl',[['budget','Budgetskabelon'],['blank','Tomt ark']],d.stpl||'budget')):''}
  ${isNew&&k==='project'?fld('Start med',segs('tpl',[['opg','Opgaveliste'],['fast','Faste opgaver'],['rengoring','Rengøring'],['vedl','Vedligeholdelse af boligen'],['rejser','Rejser og drømme'],['bday','Fødselsdage'],['gave','Gaveliste'],['ind','Indkøbsliste'],['mood','Moodboard'],['blank','Tom side']],d.tpl||'opg')):''}
  ${k!=='photo'&&k!=='deco'?fld('Papirfarve',segs('paper',Object.entries(PAPERS).map(([x,v])=>[x,v[0]]),d.paper)):''}
+ ${!isNew?fld('Størrelse på tavlen',segs('scale',[['0.7','Lille'],['1','Normal'],['1.35','Stor'],['1.7','Ekstra stor']],String(+d.scale||1))+'<p class="help" style="margin:6px 0 0">På telefon og iPad: hold opslaget nede med én finger, og knib eller spred med en anden finger.</p>'):''}
  ${k!=='deco'&&k!=='book'?fld('Fastgøres med',segs('pin',keys.map(x=>[x,PINNAMES[x]]),d.pin)):''}
  </div><div class="dfoot">${isNew?'<button class="btn flat" data-act="close">Annullér</button><button class="btn dark" data-act="createpost">Hæft op</button>':`<span class="fl"><button class="btn flat bad" data-act="delpost" data-id="${esc(p.id)}">Slet</button>${PAGEK.includes(k)?`<button class="btn flat" data-act="archive" data-id="${esc(p.id)}">${p.archived?'Hæng op igen':'Læg i arkivet'}</button>`:''}</span><button class="btn dark" data-act="close">Færdig</button>`}</div>`;
  openDlg(h,isNew?{type:'newpost',draft:d}:{type:'post',obj:()=>post(id)},!isNew&&D&&D.type==='post');
@@ -2436,10 +2456,19 @@ function moveTo(x,y){const d=drag;
  d.n.style.left=d.nx+'px';d.n.style.top=d.ny+'px';
  const st=board.querySelector('.stage'),sz=board.querySelector('.sizer'),need=d.ny+d.dim.h+90;
  if(need>parseFloat(st.style.height)){st.style.height=need+'px';sz.style.height=need*scale+'px'}}
-board.addEventListener('pointerdown',e=>{if(e.button>0)return;const n=e.target.closest('.note');if(!n||e.target.closest('.x'))return;
+board.addEventListener('pointerdown',e=>{if(e.button>0||(drag&&drag.on))return;const n=e.target.closest('.note');if(!n||e.target.closest('.x'))return;
  drag={n,x:e.clientX,y:e.clientY,on:false,t:0,touch:e.pointerType!=='mouse'};
  if(drag.touch&&!arrange)drag.t=setTimeout(()=>{if(drag&&!drag.on)begin()},420)});
-window.addEventListener('pointermove',e=>{if(!drag)return;const far=Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>7;
+/* Hold et opslag nede (det løftes), og knib/spred med en anden finger for at ændre størrelsen */
+let rz=null,hudT=0;
+function sizeHud(pct){let h=$('#sizehud');if(!h){h=document.createElement('div');h.id='sizehud';document.body.appendChild(h)}clearTimeout(hudT);h.hidden=false;h.innerHTML=`Størrelse <b>${pct} %</b>`}
+function hideHud(ms){clearTimeout(hudT);hudT=setTimeout(()=>{const h=$('#sizehud');if(h)h.hidden=true},ms)}
+function applySize(n,p,us){const b=baseDims(p),sc=Math.min(2.6,Math.max(.35,defScale(p)*us));n.style.width=Math.round(b.w*sc)+'px';n.style.height=Math.round(b.h*sc)+'px';const w=n.querySelector('.nsc');if(w)w.style.transform=`scale(${sc})`}
+window.addEventListener('pointermove',e=>{if(!rz)return;if(tps.has(e.pointerId))tps.set(e.pointerId,{x:e.clientX,y:e.clientY});if(tps.size<2)return;const[a,b]=[...tps.values()],d=Math.hypot(a.x-b.x,a.y-b.y);if(!rz.d0)return;e.preventDefault();
+ const us=Math.min(3,Math.max(.4,rz.s0*d/rz.d0));rz.us=us;applySize(rz.n,rz.p,us);sizeHud(Math.round(us*100))},{passive:false});
+function rzEnd(){if(!rz)return;const r=rz;rz=null;r.n.classList.remove('sizing');if(r.us&&Math.abs(r.us-r.s0)>.01){hist.push({s:r.before,remote:new Set()});r.p.scale=Math.round(r.us*100)/100;if(Math.abs(r.p.scale-1)<.03)delete r.p.scale;save();updUndo()}
+ hideHud(900);justDragged=true;setTimeout(()=>justDragged=false,400);renderBoard()}
+window.addEventListener('pointermove',e=>{if(!drag||rz)return;const far=Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>7;
  if(!drag.on){if(!far)return;if(drag.touch&&!arrange){clearTimeout(drag.t);drag=null;return}begin()}
  e.preventDefault();moveTo(e.clientX,e.clientY)});
 function end(){if(!drag)return;clearTimeout(drag.t);const d=drag;drag=null;if(!d.on)return;
@@ -2453,7 +2482,9 @@ board.addEventListener('scroll',()=>{if(!boardRestoring&&board.clientWidth&&!cur
 let glide=0;const tps=new Map();let pinch=null,pinchRaf=0;
 function stopGlide(){cancelAnimationFrame(glide);glide=0}
 board.addEventListener('pointerdown',e=>{if(e.button>0||e.target.closest('button,a,input,textarea,.x'))return;stopGlide();
- if(e.pointerType!=='mouse'){tps.set(e.pointerId,{x:e.clientX,y:e.clientY});if(tps.size===2){const[a,b]=[...tps.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),s:scale};pan=null;if(drag){clearTimeout(drag.t);if(!drag.on)drag=null}return}}
+ if(e.pointerType!=='mouse'){tps.set(e.pointerId,{x:e.clientX,y:e.clientY});if(tps.size===2){const[a,b]=[...tps.values()];pan=null;
+   if(drag&&drag.on){rz={p:drag.p,n:drag.n,s0:+drag.p.scale||1,d0:Math.hypot(a.x-b.x,a.y-b.y),before:drag.before};rz.n.classList.add('sizing');sizeHud(Math.round(rz.s0*100));return}
+   pinch={d:Math.hypot(a.x-b.x,a.y-b.y),s:scale};if(drag){clearTimeout(drag.t);if(!drag.on)drag=null}return}}
  const onNote=e.target.closest('.note');if(onNote&&(e.pointerType==='mouse'||arrange))return;
  pan={x:e.clientX,y:e.clientY,sl:board.scrollLeft,sy:board.scrollTop,on:false,hist:[{t:performance.now(),x:e.clientX,y:e.clientY}]}});
 window.addEventListener('pointermove',e=>{
@@ -2464,7 +2495,7 @@ window.addEventListener('pointermove',e=>{
  if(!pan)return;if(drag&&drag.on){pan=null;return}
  const dx=e.clientX-pan.x,dy=e.clientY-pan.y;if(!pan.on){if(Math.hypot(dx,dy)<6)return;pan.on=true;board.classList.add('panning');if(drag&&!drag.on){clearTimeout(drag.t);drag=null}}
  board.scrollLeft=pan.sl-dx;board.scrollTop=pan.sy-dy;const now=performance.now();pan.hist.push({t:now,x:e.clientX,y:e.clientY});while(pan.hist.length>2&&now-pan.hist[0].t>90)pan.hist.shift();e.preventDefault()});
-function panEnd(e){tps.delete(e.pointerId);if(tps.size<2)pinch=null;if(!pan)return;const p=pan;pan=null;board.classList.remove('panning');if(!p.on)return;
+function panEnd(e){tps.delete(e.pointerId);if(tps.size<2){pinch=null;if(rz){rzEnd();if(drag){drag.on=false;drag.n.classList.remove('lift');drag=null}}}if(!pan)return;const p=pan;pan=null;board.classList.remove('panning');if(!p.on)return;
  justDragged=true;setTimeout(()=>justDragged=false,300);
  const h=p.hist,a=h[0],b=h[h.length-1],dt=b.t-a.t;if(e.pointerType==='mouse'||dt<=0||performance.now()-b.t>80)return;
  let vx=(b.x-a.x)/dt,vy=(b.y-a.y)/dt;let last=performance.now();
