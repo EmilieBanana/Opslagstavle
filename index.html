@@ -183,6 +183,57 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;background:ra
 .subin{flex:1;min-width:0;display:grid;gap:6px}
 .sub.done .sn .spk{display:none}
 .pushmsg{margin:8px 0;padding:10px 12px;border-radius:10px;background:#eef0ea;color:#3f4d3d;font:400 14.5px/1.4 Jost,sans-serif}.pushmsg.bad{background:#f3e6e0;color:#6b3a2c}
+.calpage.wk{max-width:1400px}
+.calbar .cbtns{display:flex;gap:8px}
+.dbody .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.csrc{display:flex;gap:8px;align-items:center;margin-bottom:8px}.csrc input{flex:1;min-width:0}.csrc select{flex:none;max-width:40%}
+.csrc .fname{flex:1;min-width:0;font:italic 400 16px/1.3 'Bodoni Moda',Didot,serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.filebtn{cursor:pointer}
+.wgrid{margin-top:10px;border-top:1.5px solid rgba(60,45,30,.55)}
+.wrow{display:grid;grid-template-columns:104px repeat(var(--n),minmax(0,1fr)) minmax(0,.9fr) minmax(0,.9fr);border-bottom:1px solid rgba(80,60,35,.18)}
+.wrow.hs{grid-template-rows:auto 1fr}
+.wc{padding:7px 8px;border-right:1px solid rgba(80,60,35,.12);min-width:0}
+.wrow>.wc:last-child{border-right:0}
+.whead .wph{font:500 11.5px/1.3 Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:9px 8px;border-bottom:1px solid rgba(80,60,35,.25)}
+.whead .wph[style]{color:var(--c);border-bottom:2px solid var(--c)}
+.wday{grid-row:1/-1;display:flex;flex-direction:column;gap:1px}
+.wday b{font:600 15.5px/1.2 'Bodoni Moda',Didot,serif}
+.wday span{font:400 12px/1.3 Jost,sans-serif;color:var(--muted)}
+.wrow.today{background:rgba(255,255,255,.6)}
+.wrow.today .wday b::after{content:' · i dag';font:500 11px/1 Jost,sans-serif;color:#8c3b2b}
+.wrow.past{opacity:.6}
+.wshared{grid-row:1;border-bottom:1px dashed rgba(80,60,35,.2);background:rgba(236,230,219,.35);display:flex;flex-wrap:wrap;gap:4px 10px}
+.wrow.hs .wp{grid-row:2}
+.wrow.hs .wnote,.wrow.hs .wmealc{grid-row:1/-1}
+.wp{display:flex;flex-direction:column;gap:3px;position:relative;min-height:46px}
+.ev{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:3px 6px 3px 8px;border-left:3px solid var(--c);border-radius:3px;background:rgba(255,255,255,.55);font:400 13.5px/1.3 Jost,sans-serif;color:var(--ink);overflow-wrap:anywhere}
+.wshared .ev{width:auto;flex:0 1 auto}
+.ev .et{font-size:11.5px;color:var(--muted);margin-right:5px;font-variant-numeric:tabular-nums}
+.ev .en b{font-weight:500}
+.ev.man{background:rgba(255,253,249,.9)}
+.ev.task .en{font-style:italic}.ev.rem{--c:#a8382f!important}.ev.rem .en{color:#8b3f33}.ev.done{opacity:.55}.ev.done .en{text-decoration:line-through}
+.calbig li.dn{opacity:.5;text-decoration:line-through}
+.ev:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.wadd{all:unset;cursor:pointer;align-self:flex-start;margin-top:auto;padding:0 6px;font:300 18px/1.2 Jost,sans-serif;color:rgba(60,45,30,.28);border-radius:6px}
+.wadd:hover,.wadd:focus-visible{color:var(--ink);background:rgba(255,255,255,.6)}
+.calnote{width:100%;box-sizing:border-box;border:0;background:transparent;resize:none;font:italic 400 14.5px/1.35 'Bodoni Moda',Didot,serif;color:var(--ink);padding:2px;min-height:44px;field-sizing:content}
+.calnote:focus,.wmeal .mealt:focus{outline:none;background:rgba(255,255,255,.75);box-shadow:0 0 0 1.5px var(--ink);border-radius:4px}
+.wmeal{display:flex;align-items:flex-start;gap:4px}
+.wmeal .mealt{font-size:14.5px;padding:2px;border-bottom:0}
+.mk.sm{min-width:0;padding:0}.mk.sm .cb{width:22px;height:22px;border-radius:6px}.mk.sm .cb svg{width:14px;height:14px}
+.wcards{display:none}
+.wup h3.h{margin-top:30px}
+.wup .dev{display:grid;gap:4px;margin:4px 0 0}
+@media(max-width:820px){.wgrid{display:none}.wcards{display:grid;gap:10px;margin-top:12px}}
+.dcard{padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.35);border:1px solid rgba(80,60,35,.12)}
+.dcard.today{background:rgba(255,255,255,.75);border-color:rgba(60,45,30,.35)}
+.dcard.past{opacity:.6}
+.dcard h4{display:flex;justify-content:space-between;align-items:center;margin:0 0 6px;font:600 16px/1.2 'Bodoni Moda',Didot,serif}
+.dcard .wadd{margin:0;font-size:22px;color:rgba(60,45,30,.45)}
+.dcard .dev{display:grid;gap:4px;margin-bottom:6px}
+.drow{display:grid;grid-template-columns:78px 1fr;gap:8px;align-items:start;padding-top:5px;border-top:1px dashed rgba(80,60,35,.15)}
+.drow label{font:500 11px/2 Jost,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.drow .calnote{min-height:26px}
 .imperr{background:#f3e6e0;border:1px solid #e2cfc6;color:#6b3a2c;border-radius:12px;padding:12px 14px;margin:0 0 16px;font:400 15px/1.4 Jost,sans-serif}.imperr b{font-weight:500}.gate[hidden]{display:none}
 .gate{position:relative;z-index:5;min-height:100svh;display:grid;place-items:center;padding:calc(30px + env(safe-area-inset-top)) 16px calc(30px + env(safe-area-inset-bottom))}
 .gcard{position:relative;width:min(440px,100%);padding:44px clamp(20px,5vw,36px) 26px;background:var(--paper);color:var(--ink);border-radius:3px;box-shadow:0 1px 1px rgba(40,25,10,.18),0 22px 40px -22px rgba(40,25,10,.7)}
@@ -481,13 +532,237 @@ img.full{display:block;max-width:100%;max-height:65svh;margin:0 auto;border-radi
  .acts .btn{min-height:36px;padding:0 12px;font-size:14px}
  .acts .btn.icon{width:36px;padding:0}
  .acts .btn svg{width:18px;height:18px}
-}</style>
+}/* Ugeoverblik i samme typografi som opskriftshæftet */
+.calpage.wk .wgrid{border-top:1.5px solid var(--ink)}
+.calpage.wk .wrow{border-bottom:1px solid rgba(80,60,35,.16)}
+.calpage.wk .wc{border-right:1px solid rgba(80,60,35,.1)}
+.calpage.wk .whead .wph{font:500 12.5px/1.3 Jost,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line)}
+.calpage.wk .whead .wph[style]{color:var(--muted);box-shadow:inset 0 -2px 0 var(--c);border-bottom-color:transparent}
+.calpage.wk .wday b{font:600 17px/1.2 'Bodoni Moda',Didot,serif}
+.calpage.wk .wday span{font:400 13px/1.3 Jost,sans-serif}
+.calpage.wk .wrow.today .wday b::after{content:none}
+.calpage.wk .wrow.today .wday span::after{content:' · i dag';color:#8c3b2b;font-weight:500}
+.calpage.wk .wshared{background:none;border-bottom:1px dashed var(--line)}
+.calpage.wk .ev{padding:2px 0 2px 13px;border-left:0;border-radius:0;background:none;position:relative;font:italic 400 15.5px/1.35 'Bodoni Moda',Didot,serif}
+.calpage.wk .ev::before{content:"";position:absolute;left:1px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--c)}
+.calpage.wk .ev .et{font:400 12.5px/1.35 Jost,sans-serif;font-style:normal;color:var(--muted);margin-right:6px}
+.calpage.wk .ev .en b{font:500 13px/1.35 Jost,sans-serif;font-style:normal}
+.calpage.wk .ev:hover .en{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.calpage.wk .ev.man{background:none}
+.wshared{justify-content:center;text-align:center}.calbig .cbs ul{justify-content:center}.calbig .cbs li{text-align:center}
+.ev.task,.calpage.wk .ev.task{--c:#7f9ab0!important;background:none;color:#6a87a0}
+.ev.task .et{color:#7f9ab0}
+.wp .ev.task,.dev .ev.task{display:block;width:fit-content!important;max-width:100%;margin:1px 0}
+.calbig li.tk{color:#6a87a0}.calbig li.rm{color:#8b3f33}.calbig li.rm i{background:#a8382f!important}.calbig li.tk i{background:#8aa3b8!important}
+.calpage.wk .calnote{font:italic 400 16px/1.4 'Bodoni Moda',Didot,serif}
+.calpage.wk .wmeal .mealt{font:italic 400 16px/1.4 'Bodoni Moda',Didot,serif}
+.calpage.wk .wkbar h2{font:600 23px/1.2 'Bodoni Moda',Didot,serif}
+.calpage.wk .wkbar span,.calpage.wk .calbar .cst{font:400 14px/1.3 Jost,sans-serif;color:var(--muted)}
+.calpage.wk .wup h2{margin:34px 0 6px}
+.calpage.wk .wup h3{margin:20px 0 2px;padding-bottom:5px;border-bottom:1px solid var(--line);font:600 18px/1.2 'Bodoni Moda',Didot,serif}
+.calpage.wk .wup h4{margin:12px 0 4px;font:500 12.5px/1.3 Jost,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.calpage.wk .wup .dev{gap:2px}
+.calpage.wk .dcard{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 2px}
+.calpage.wk .dcard.today{background:rgba(255,255,255,.6);border-radius:8px;padding:12px 10px;border-bottom-color:transparent}
+.calpage.wk .dcard h4{font:600 17px/1.2 'Bodoni Moda',Didot,serif}
+.calpage.wk .drow{border-top:1px dashed var(--line)}
+.calpage.wk .drow label{font:500 11.5px/2 Jost,sans-serif;letter-spacing:.16em}
+.calpage.wk .none{padding:10px 0;font:400 15px/1.4 'Bodoni Moda',Didot,serif;color:var(--muted)}
+.paper.calbig{padding:24px 16px 12px;gap:6px}
+.calbig .cbh{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid rgba(80,60,35,.25);padding-bottom:6px}
+.calbig .cbh .bk{flex:1;font:500 10px/1.2 Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.calbig .cbh b{font:600 19px/1 'Bodoni Moda',Didot,serif}
+.calbig .cbh .cmo{font:italic 400 13px/1 'Bodoni Moda',Didot,serif;color:var(--muted)}
+.calbig .cbg{flex:1;display:grid;grid-template-rows:auto repeat(7,1fr);min-height:0}
+.calbig .cbr{display:grid;grid-auto-rows:auto;border-bottom:1px solid rgba(80,60,35,.13);min-height:0;overflow:hidden}
+.calbig .cbr>div{padding:3px 4px;min-width:0;overflow:hidden}
+.calbig .cbr>div+div{border-left:1px solid rgba(80,60,35,.08)}
+.calbig .cbhd>div{font:500 8.5px/1.4 Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap;text-overflow:ellipsis;padding-bottom:4px}
+.calbig .cbr.today{background:rgba(255,255,255,.55)}
+.calbig .cbd{grid-row:1 / span 2;display:flex;flex-direction:column;line-height:1.1}
+.calbig .cbd b{font:600 11px/1.2 'Bodoni Moda',Didot,serif}
+.calbig .cbd span{font:400 9.5px/1.2 Jost,sans-serif;color:var(--muted)}
+.calbig .cbr.today .cbd b{color:#8c3b2b}
+.calbig .cbs{grid-row:1;border-bottom:1px dashed rgba(80,60,35,.15)}
+.calbig .cbp,.calbig .cbm{grid-row:1 / span 2}
+.calbig .cbs~.cbp{grid-row:2}
+.calbig .cbs~.cbm{grid-row:1 / span 2}
+.calbig ul{list-style:none;margin:0;padding:0;display:grid;gap:1px}
+.calbig .cbs ul{display:flex;flex-wrap:wrap;gap:1px 8px}
+.calbig li{font:italic 400 10.5px/1.25 'Bodoni Moda',Didot,serif;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.calbig li i{display:inline-block;width:4px;height:4px;border-radius:50%;margin-right:3px;vertical-align:2px}
+.calbig li em{font:400 8.5px/1 Jost,sans-serif;font-style:normal;color:var(--muted)}
+.calbig li.more{font:400 8.5px/1.3 Jost,sans-serif;font-style:normal;color:var(--muted)}
+.calbig .cbm{font:italic 400 10px/1.25 'Bodoni Moda',Didot,serif;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+/* Kalender: hvid med brun skrift og brune streger */
+.paper.calbig,.sheet.calpage.wk{--ink:#5a3d2b;--muted:#8b6c55;--line:rgba(110,72,45,.3);background:#fffefc;color:#5a3d2b}
+.sheet.calpage.wk .ttl{color:#5a3d2b}
+.paper.calbig::before{opacity:.35}
+.calbig .cbh{border-bottom:1.5px solid rgba(110,72,45,.55)}
+.calbig .cbr{border-bottom:1px solid rgba(110,72,45,.28)}
+.calbig .cbr>div+div{border-left:1px solid rgba(110,72,45,.2)}
+.calbig .cbs{border-bottom:1px dashed rgba(110,72,45,.3)}
+.calbig .cbhd>div[style]{box-shadow:inset 0 -1.5px 0 rgba(110,72,45,.55)!important}
+.calbig .cbr.today{background:rgba(160,110,70,.07)}
+.calbig .cbr.today .cbd b{color:#8c3b2b}
+.calpage.wk .wgrid{border-top:1.5px solid rgba(110,72,45,.6)}
+.calpage.wk .wrow{border-bottom:1px solid rgba(110,72,45,.28)}
+.calpage.wk .wc{border-right:1px solid rgba(110,72,45,.18)}
+.calpage.wk .whead .wph{border-bottom:1px solid rgba(110,72,45,.4)}
+.calpage.wk .whead .wph[style]{box-shadow:inset 0 -1.5px 0 rgba(110,72,45,.6)}
+.calpage.wk .wshared{border-bottom:1px dashed rgba(110,72,45,.3)}
+.calpage.wk .wrow.today{background:rgba(160,110,70,.06)}
+.calpage.wk .wup h3{border-bottom:1px solid rgba(110,72,45,.3)}
+.calpage.wk .dcard{border-bottom:1px solid rgba(110,72,45,.28)}
+.calpage.wk .dcard.today{background:rgba(160,110,70,.06)}
+.calpage.wk .drow{border-top:1px dashed rgba(110,72,45,.25)}
+.calpage.wk .mk .cb{border-color:rgba(110,72,45,.45)}
+.calpage.wk .mk.on .cb{background:#5a3d2b;border-color:#5a3d2b}
+.calpage.wk .calnote::placeholder,.calpage.wk .mealt::placeholder{color:rgba(110,72,45,.35)}
+/* Indkøbsliste: smal, aflang notesblok med stiplede linjer */
+.padtop{position:absolute;left:0;right:0;top:0;height:22px;background:linear-gradient(180deg,#9c4a3c,#8b3f33);border-radius:2px 2px 0 0;box-shadow:inset 0 -1px 0 rgba(0,0,0,.18)}
+.padtop::after{content:"";position:absolute;left:6px;right:6px;bottom:-7px;height:4px;background:radial-gradient(circle,rgba(110,72,45,.35) 1.3px,transparent 1.6px) 0 0/9px 4px repeat-x}
+.paper.padb{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;place-items:initial;padding:40px 14px 12px;background:#fffdf8;border-radius:2px}
+.padb .bk{text-align:center;font:400 17px/1.1 'Bodoni Moda',Didot,'Times New Roman',serif;letter-spacing:.02em;text-transform:uppercase;color:#2a241e;padding-bottom:6px}
+.padb ul{list-style:none;margin:0;padding:0}
+.padb li{height:27px;line-height:30px;padding:0 2px;border-bottom:1.5px dashed rgba(110,72,45,.32);font:italic 400 14.5px/30px 'Bodoni Moda',Didot,serif;color:#3e2c20;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.padb li.none{color:#8b6c55;text-align:center}
+.padb .more{margin-top:6px;text-align:center;font:400 11.5px/1.3 Jost,sans-serif;color:#8b6c55}
+.sheet.pad{max-width:520px;background:#fffdf8!important;padding:58px clamp(18px,5vw,34px) 34px;border-radius:3px}
+.sheet.pad .padtop{height:30px}.sheet.pad .padtop::after{bottom:-9px;background-size:11px 5px;height:5px}
+.sheet.pad .ttl{text-align:center;font-size:30px;text-transform:uppercase;letter-spacing:.03em;margin-bottom:14px}
+.sheet.pad .cols{display:block}
+.sheet.pad .lh{border-bottom:0;padding:0;margin-top:10px}
+.sheet.pad .lh h2{font:500 11px/1.4 Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8b6c55}
+.sheet.pad .list{margin-top:18px}
+.sheet.pad .it{border-bottom:1.5px dashed rgba(110,72,45,.32);padding:8px 0}
+.sheet.pad .qa.auto input{border-style:solid;background:#fff}
+.sheet.pad .shopsum{text-align:center}
+.sheet.pad .autohelp,.sheet.pad .shopbar{justify-content:center;text-align:center}
+.sheet.pad .side[hidden]{display:none}
+.privl{margin-bottom:8px;padding:14px 16px 6px;border-radius:12px;background:#f6f1e8}.privl .lh{border:0;padding:0}.privl .items{list-style:none;margin:6px 0 0;padding:0}
+.pvi{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px dashed rgba(110,72,45,.25)}.pvi:last-child{border-bottom:0}
+.pvck{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid #8b6c55;background:#fff;color:#5a3d2b;font:600 13px/1 Jost,sans-serif;cursor:pointer;margin-top:1px}.pvi.done .pvck{background:#5a3d2b;color:#fff}
+.pvb{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.pvb b{font:italic 400 16px/1.3 'Bodoni Moda',Didot,serif;color:#2a241e}.pvb small{font:400 12.5px/1.35 Jost,sans-serif;color:#8b6c55;overflow-wrap:anywhere}.pvi.done .pvb b{text-decoration:line-through;opacity:.55}
+.pvx{flex:none;border:0;background:none;color:#a89580;font-size:20px;line-height:1;cursor:pointer;padding:0 4px}
+.mstat{display:flex;gap:8px;margin:10px 0 0}.mstat span{flex:1;padding:10px 8px;border-radius:10px;background:#f3efe6;text-align:center;font:400 12px/1.3 Jost,sans-serif;color:#6b5848}.mstat b{display:block;font:400 24px/1.1 'Bodoni Moda',Didot,serif;color:#2a241e}
+.mhelp{margin:4px 0 10px;font-size:14px}.mhelp summary{cursor:pointer;color:var(--ink);text-decoration:underline;text-underline-offset:3px}.mhelp p{margin:6px 0}
+/* Fra mailen: enkel konvolut som et mailikon */
+.paper.envb{background:none!important;box-shadow:none!important;padding:0;overflow:visible;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;place-items:initial}
+.paper.envb::before,.paper.envb::after{display:none!important}
+.envb .envw{position:relative;width:200px;height:134px;margin-top:14px;filter:drop-shadow(0 2px 3px rgba(60,40,20,.2))}
+.envb .envs{display:block;width:100%;height:100%}
+.envb .badge{position:absolute;right:-9px;bottom:-9px;min-width:26px;height:26px;padding:0 7px;border-radius:13px;background:#a8382f;color:#fff;font:500 13px/26px Jost,sans-serif;text-align:center;box-shadow:0 1px 2px rgba(60,20,10,.3)}
+.envb .bk,.envb .cnt{align-self:stretch;text-align:center}.envb .bk{margin-top:12px;font:400 15px/1 'Bodoni Moda',Didot,'Times New Roman',serif;letter-spacing:.06em;text-transform:uppercase;color:#3e2c20}
+.envb .cnt{margin-top:5px;font:400 11px/1.2 Jost,sans-serif;letter-spacing:.04em;color:#8b6c55}
+.envb>.pin{z-index:4;top:4px!important}
+.qa.auto{margin:0 0 4px}.shopsum{margin:0 0 6px;font:italic 400 17px/1.3 'Bodoni Moda',Didot,serif;color:#5a3d2b}.autohelp{margin:0 0 10px}
+.shopbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:-4px 0 14px}.shopbar .help{margin:0;font-size:13.5px}
+#projv section.list.shop li.it{touch-action:pan-y;background:inherit}
+#projv section.list.shop li.it.swiping{position:relative;z-index:2;background:#fffdf9}
+.swbg{position:absolute;left:0;right:0;z-index:1;display:flex;align-items:center;justify-content:flex-end;padding-right:18px;background:#d9c7bd;color:#fff;font:500 14px/1 Jost,sans-serif;letter-spacing:.06em;border-radius:6px;transition:background .15s}
+.swbg.arm{background:#a5433a}
+.stp{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px}
+.chip.stc{all:unset;box-sizing:border-box;cursor:pointer;padding:8px 13px;border-radius:18px;background:var(--chip);font:400 15px/1.2 Jost,sans-serif;color:var(--ink)}
+.chip.stc.on{background:#e5eee0;color:#3f5b38}
+.chip.stc:focus-visible{outline:2px solid var(--ink)}
+.stnew{display:flex;gap:8px;flex-wrap:wrap}.stnew input{flex:1 1 160px;min-width:0}.stnew select{flex:0 1 160px}
+.chip.bday{background:#f5e9e6;color:#7a4436}.chip.bday.soon{background:#f1dcd5;color:#8c3b2b;font-weight:500}
+.paper.docp{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;place-items:initial}
+.paper.docp .bk{font:500 10px/1.2 Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.paper.docp .money{position:static;margin-top:2px}
+.docbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:2px 0 16px}
+.seg.dflt{flex-wrap:wrap}
+.docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.doc{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:12px;align-items:center;padding:10px;border-radius:10px;background:rgba(255,255,255,.55);border:1px solid var(--line)}
+.doc:focus-visible{outline:2px solid var(--ink)}
+.dth{flex:none;width:58px;height:58px;border-radius:6px;overflow:hidden;display:grid;place-items:center;background:#f3eee6;border:1px solid var(--line)}
+.dth img{width:100%;height:100%;object-fit:cover}
+.pdf{font:600 12px/1 Jost,sans-serif;letter-spacing:.1em;color:#8c3b2b}
+.dtx{display:grid;gap:2px;min-width:0}
+.dtx b{font:italic 400 17px/1.3 'Bodoni Moda',Didot,serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dtx small{font:400 12.5px/1.3 Jost,sans-serif;color:var(--muted)}
+.dtx small.soon{color:#8c6a2b}.dtx small.exp{color:#a5433a}
+.dfiles{display:flex;flex-wrap:wrap;gap:10px}
+.dfile{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px}
+.dfile .dth{all:unset;box-sizing:border-box;cursor:pointer;width:84px;height:84px;border-radius:8px;overflow:hidden;display:grid;place-items:center;background:#f3eee6;border:1px solid var(--line)}
+.dfile.add{cursor:pointer;width:84px;height:84px;border:1.5px dashed rgba(80,60,35,.35);border-radius:8px;justify-content:center;text-align:center;font:400 13px/1.3 Jost,sans-serif;color:var(--muted)}
+/* Arkivmappe på tavlen */
+.folder{position:absolute;inset:0;transform:rotate(var(--rot));filter:drop-shadow(0 1px 1px rgba(40,25,10,.25)) drop-shadow(0 10px 10px rgba(40,25,10,.22))}
+.folder .fback{position:absolute;left:0;right:0;top:14px;bottom:0;background:linear-gradient(170deg,#cdb48d,#bfa47a);border-radius:3px 6px 4px 4px}
+.folder .fback::before{content:"";position:absolute;left:14px;top:-14px;width:84px;height:16px;background:#cdb48d;border-radius:6px 6px 0 0}
+.folder .fsheet{position:absolute;left:12px;right:16px;top:22px;height:60px;background:#fbf8f2;border-radius:2px;box-shadow:0 1px 2px rgba(40,25,10,.18)}
+.folder .fsheet.s1{transform:rotate(-2.5deg);left:16px;right:22px}
+.folder .fsheet.s2{top:26px;transform:rotate(1.8deg);background:#f4efe6}
+.folder .ffront{position:absolute;left:0;right:0;top:44px;bottom:0;background:linear-gradient(175deg,#dcc59f,#cbb086);border-radius:2px 2px 4px 4px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35);display:grid;place-items:center}
+.folder .ffront::after{content:"";position:absolute;inset:0;opacity:.18;border-radius:inherit;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .12 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")}
+.folder .flabel{position:relative;z-index:1;width:76%;padding:10px 10px 9px;background:#fbf8f2;border:1px solid rgba(110,80,45,.35);border-radius:2px;text-align:center;box-shadow:0 1px 1px rgba(40,25,10,.12)}
+.folder .flabel .bk{display:block;font:500 9.5px/1.2 Jost,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#8b6c55}
+.folder .flabel h3{margin:3px 0 2px;font:italic 400 19px/1.15 'Bodoni Moda',Didot,serif;color:#3e2c20}
+.folder .fcount{font:400 11.5px/1.3 Jost,sans-serif;color:#8b6c55}.folder .fcount em{font-style:normal;color:#a5433a}
+.note .folder svg.pin,.note .folder .pinw{z-index:3}
+/* Fødselsdage: smal liste med flagranke */
+.paper.bstrip{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;place-items:initial;padding:30px 12px 12px;gap:4px;background:linear-gradient(175deg,#fff,#fbf8f2)}
+.bstrip .flags{position:absolute;left:0;right:0;top:10px;width:100%;height:auto;overflow:visible}
+.bstrip .bk{margin-top:18px;text-align:center;font:500 10px/1.2 Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#8b6c55}
+.bstrip ul{list-style:none;margin:4px 0 0;padding:0}
+.bstrip li{display:flex;gap:8px;align-items:baseline;padding:5px 0;border-bottom:1px solid rgba(110,72,45,.18)}
+.bstrip .bd{flex:none;width:34px;font:500 11.5px/1.3 Jost,sans-serif;color:#8b6c55;font-variant-numeric:tabular-nums}
+.bstrip .bn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:italic 400 14.5px/1.3 'Bodoni Moda',Didot,serif;color:#3e2c20}
+.bstrip .bn small{font:400 10.5px/1 Jost,sans-serif;font-style:normal;color:#8b6c55}
+.bstrip li.soon .bd,.bstrip li.soon .bn{color:#a5433a}
+.bstrip li.none{border:0;justify-content:center;font:italic 400 13px/1.3 'Bodoni Moda',Didot,serif;color:#8b6c55}
+.folder .fsvg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.folder .ffront{background:none!important;box-shadow:none!important}
+.folder .ffront::after{display:none}
+.folder .flabel{transform:rotate(-.8deg);background:#fbf8f2;border:0;box-shadow:0 1px 1.5px rgba(60,40,20,.25)}
+.bstrip .flags{top:8px}
+.bstrip .bk{margin-top:20px;font:400 17px/1.1 'Bodoni Moda',Didot,'Times New Roman',serif;letter-spacing:.02em;text-transform:uppercase;color:#2a241e}
+.folder .flabel .bk{font:500 9px/1.2 Jost,sans-serif;letter-spacing:.24em}
+.folder .flabel h3{font:400 19px/1.15 'Bodoni Moda',Didot,'Times New Roman',serif;font-style:normal;letter-spacing:.02em;text-transform:uppercase;color:#2a241e;margin:4px 0 3px}
+.folder{transform:rotate(calc(var(--rot) * -1))}
+/* Rejser og drømme: postkort */
+.paper.pcard{display:grid;grid-template-columns:1fr 92px;gap:0;place-items:initial;align-items:stretch;padding:18px 14px 14px 18px;background:linear-gradient(170deg,#fdfbf6,#f6f0e4);border-radius:2px}
+.pcard .pcl{min-width:0;display:flex;flex-direction:column;gap:7px;padding-right:12px;border-right:1px solid rgba(110,72,45,.28);text-align:left}
+.pcard .bk{font:400 16px/1.1 'Bodoni Moda',Didot,'Times New Roman',serif;letter-spacing:.02em;text-transform:uppercase;color:#2a241e}
+.pcard .pnext{display:flex;flex-direction:column;gap:1px}
+.pcard .pnext small{font:500 8.5px/1.2 Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#8b6c55}
+.pcard .pnext b{font:italic 400 17px/1.15 'Bodoni Moda',Didot,serif;color:#3e2c20;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pcard .pnext span{font:400 12px/1.3 Jost,sans-serif;color:#a5433a}
+.pcard ul{list-style:none;margin:0;padding:0}
+.pcard li{font:italic 400 13px/1.25 'Bodoni Moda',Didot,serif;color:#5a3d2b;padding:2px 0 2px 12px;position:relative;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcard li::before{content:"✦";position:absolute;left:0;top:3px;font-size:8px;color:#8aa3b8}
+.pcard .pcr{position:relative;padding-left:12px;display:flex;flex-direction:column;align-items:flex-end}
+.pcard .stamp{width:52px;height:64px;filter:drop-shadow(0 .5px .8px rgba(60,40,20,.3));transform:rotate(2.5deg)}
+.pcard .pmark{position:absolute;right:26px;top:78px;width:74px;height:36px;transform:rotate(-8deg)}
+.pcard .pcr i{display:block;align-self:stretch;height:0;border-bottom:1px solid rgba(110,72,45,.3);margin-top:16px}
+.pcard .pcr i:first-of-type{margin-top:auto}
+.folder>.pin{left:24%!important;top:-6px}
+.folder .flabel{transform:rotate(.8deg);padding:12px 10px 13px}
+/* Mindevæg: fotosnor med polaroids */
+.memw{position:absolute;inset:0;transform:rotate(var(--rot))}
+.memw .mstring{position:absolute;left:0;right:0;top:4px;width:100%;height:40px;overflow:visible}
+.memw .mtitle{position:absolute;left:0;right:0;bottom:-2px;text-align:center;font:400 15px/1.1 'Bodoni Moda',Didot,'Times New Roman',serif;letter-spacing:.02em;text-transform:uppercase;color:#2a241e;opacity:.85}
+.memw .polas{position:absolute;left:14px;right:14px;top:14px;bottom:22px;display:flex;justify-content:space-around;align-items:flex-start}
+.pola{position:relative;width:30%;margin-top:calc(14px + var(--y));padding:7px 7px 6px;background:#fdfcf8;box-shadow:0 1px 1.5px rgba(40,25,10,.25),0 8px 12px -6px rgba(40,25,10,.35);transform:rotate(var(--t));transform-origin:50% 0;transition:opacity .45s}
+.pola.swap{opacity:0}
+.pola .peg{position:absolute;left:50%;top:-16px;width:10px;height:26px;margin-left:-5px;z-index:2}
+.pola .pimg,.mpol .pimg{display:block;aspect-ratio:1/1;background:#e9e3d8;overflow:hidden}
+.pola .pimg img,.mpol .pimg img{width:100%;height:100%;object-fit:cover;display:block}
+.pola .pempty{display:grid;place-items:center;height:100%;font:300 28px/1 Jost,sans-serif;color:#b9ab95}
+.pola .pcap{display:block;min-height:14px;margin-top:4px;text-align:center;font:italic 400 11px/1.25 'Bodoni Moda',Didot,serif;color:#3e2c20;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.memgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px;margin-top:8px}
+.mpol{all:unset;box-sizing:border-box;cursor:pointer;display:block;padding:8px 8px 10px;background:#fdfcf8;box-shadow:0 1px 2px rgba(40,25,10,.22),0 10px 16px -10px rgba(40,25,10,.4);transform:rotate(var(--t))}
+.mpol:focus-visible{outline:2px solid var(--ink)}
+.mpol .pcap{display:block;margin-top:6px;text-align:center;font:italic 400 14px/1.3 'Bodoni Moda',Didot,serif;min-height:18px}
+.mpol small{display:block;text-align:center;font:400 11.5px/1.3 Jost,sans-serif;color:var(--muted)}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <radialGradient id="pg" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".38" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></radialGradient>
 <filter id="pb" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="1.7"/></filter>
-<radialGradient id="cg" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".22" stop-color="#eef0f2"/><stop offset=".55" stop-color="#b9bdc2"/><stop offset=".82" stop-color="#7e838a"/><stop offset="1" stop-color="#5a5f66"/></radialGradient><linearGradient id="cr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdfdfd"/><stop offset=".5" stop-color="#9aa0a6"/><stop offset="1" stop-color="#e6e8ea"/></linearGradient><radialGradient id="bh" cx=".34" cy=".3" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".25" stop-color="#fff" stop-opacity=".12"/><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></radialGradient><pattern id="weave" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#f4efe5"/><rect width="5" height="5" fill="#a2453d"/><rect x="5" y="5" width="5" height="5" fill="#a2453d"/></pattern><filter id="wc" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="3" result="n1"/><feDisplacementMap in="SourceGraphic" in2="n1" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="9" result="n2"/><feColorMatrix in="n2" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 .42" result="gr"/><feComposite in="d" in2="gr" operator="in" result="g"/><feMorphology in="d" operator="erode" radius="1" result="er"/><feComposite in="d" in2="er" operator="out" result="rim"/><feColorMatrix in="rim" type="matrix" values=".72 0 0 0 0  0 .72 0 0 0  0 0 .72 0 0  0 0 0 .5 0" result="rd"/><feMerge><feMergeNode in="g"/><feMergeNode in="rd"/></feMerge></filter><symbol id="pin" viewBox="0 0 30 36"><ellipse cx="18.5" cy="19.5" rx="6.2" ry="3.4" fill="#28190a" opacity=".32" filter="url(#pb)"/><circle cx="15" cy="15" r="6.6" fill="url(#cr)"/><circle cx="15" cy="15" r="5.8" fill="url(#cg)"/><ellipse cx="13.2" cy="12.9" rx="2.1" ry="1.3" fill="#fff" opacity=".9" transform="rotate(-35 13.2 12.9)"/><path d="M10.6 17.6a5.6 5.6 0 0 0 8.4 1" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width=".8"/></symbol>
+<radialGradient id="cg" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".22" stop-color="#eef0f2"/><stop offset=".55" stop-color="#b9bdc2"/><stop offset=".82" stop-color="#7e838a"/><stop offset="1" stop-color="#5a5f66"/></radialGradient><linearGradient id="cr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdfdfd"/><stop offset=".5" stop-color="#9aa0a6"/><stop offset="1" stop-color="#e6e8ea"/></linearGradient><radialGradient id="bh" cx=".34" cy=".3" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".25" stop-color="#fff" stop-opacity=".12"/><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></radialGradient><pattern id="weave" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#f4efe5"/><rect width="5" height="5" fill="#a2453d"/><rect x="5" y="5" width="5" height="5" fill="#a2453d"/></pattern><filter id="wc" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="3" result="n1"/><feDisplacementMap in="SourceGraphic" in2="n1" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="9" result="n2"/><feColorMatrix in="n2" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 .42" result="gr"/><feComposite in="d" in2="gr" operator="in" result="g"/><feMorphology in="d" operator="erode" radius="1" result="er"/><feComposite in="d" in2="er" operator="out" result="rim"/><feColorMatrix in="rim" type="matrix" values=".72 0 0 0 0  0 .72 0 0 0  0 0 .72 0 0  0 0 0 .5 0" result="rd"/><feMerge><feMergeNode in="g"/><feMergeNode in="rd"/></feMerge></filter><filter id="wcx" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="3" result="n1"/><feDisplacementMap in="SourceGraphic" in2="n1" scale="1.1" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="9" result="n2"/><feColorMatrix in="n2" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .3 .74" result="gr"/><feComposite in="d" in2="gr" operator="in" result="g"/><feMorphology in="d" operator="erode" radius="1" result="er"/><feComposite in="d" in2="er" operator="out" result="rim"/><feColorMatrix in="rim" type="matrix" values=".72 0 0 0 0  0 .72 0 0 0  0 0 .72 0 0  0 0 0 .5 0" result="rd"/><feMerge><feMergeNode in="g"/><feMergeNode in="rd"/></feMerge></filter><filter id="wcs" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="5" result="n1"/><feDisplacementMap in="SourceGraphic" in2="n1" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="9" result="n2"/><feColorMatrix in="n2" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .35 .7" result="gr"/><feComposite in="d" in2="gr" operator="in" result="g"/><feMorphology in="d" operator="erode" radius="1" result="er"/><feComposite in="d" in2="er" operator="out" result="rim"/><feColorMatrix in="rim" type="matrix" values=".72 0 0 0 0  0 .72 0 0 0  0 0 .72 0 0  0 0 0 .5 0" result="rd"/><feMerge><feMergeNode in="g"/><feMergeNode in="rd"/></feMerge></filter><symbol id="pin" viewBox="0 0 30 36"><ellipse cx="18.5" cy="19.5" rx="6.2" ry="3.4" fill="#28190a" opacity=".32" filter="url(#pb)"/><circle cx="15" cy="15" r="6.6" fill="url(#cr)"/><circle cx="15" cy="15" r="5.8" fill="url(#cg)"/><ellipse cx="13.2" cy="12.9" rx="2.1" ry="1.3" fill="#fff" opacity=".9" transform="rotate(-35 13.2 12.9)"/><path d="M10.6 17.6a5.6 5.6 0 0 0 8.4 1" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width=".8"/></symbol>
 </defs></svg>
 <div id="deco" aria-hidden="true"></div>
 
@@ -524,14 +799,14 @@ const uid=()=>(window.crypto&&crypto.randomUUID)?crypto.randomUUID():'x'+Date.no
 const PINS={krom:'#b9bdc2'};
 const PINNAMES={krom:'Krom',tape:'Tape'};
 const FILTERS={'':'Original',sh:'Sort/hvid',sepia:'Sepia',falmet:'Falmet',varm:'Varm',kold:'Kølig',blid:'Blød'};
-const KINDS={project:'Projekt',note:'Lille seddel',photo:'Billede',label:'Overskrift',deco:'Pynt',book:'Opskriftshæfte',sheet:'Regneark',cal:'Kalender',meal:'Madplan'};
+const KINDS={project:'Projekt',note:'Lille seddel',photo:'Billede',label:'Overskrift',deco:'Pynt',book:'Opskriftshæfte',sheet:'Regneark',cal:'Kalender',meal:'Madplan',docs:'Dokumentskuffe',mem:'Mindevæg'};
 const kindOf=p=>p&&p.kind||'project';
 const TAPES=['rgba(228,219,200,.88)','rgba(206,214,200,.88)','rgba(222,204,200,.88)','rgba(204,212,220,.88)','rgba(216,206,214,.88)'];
 const PAPERS={white:['Hvid','#f8f6f1','#f3f0e9','#ebe7de'],beige:['Sand','#ece6db','#e4dccd','#dbd1bf'],gul:['Okker','#e9e3d3','#e0d7c1','#d6cbb2'],fersken:['Terrakotta','#eae1d9','#e0d4ca','#d6c7bb'],rosa:['Gammelrosa','#eae2e0','#dfd5d3','#d5c8c6'],lavendel:['Lyng','#e5e0e4','#dad3d8','#cfc7cd'],blaa:['Dueblå','#e1e4e6','#d5dadd','#c9cfd3'],mint:['Eukalyptus','#e2e5e0','#d6dbd4','#cad0c8'],salvie:['Salvie','#e4e4db','#d9dacd','#cdcfbf']};
 const paperVars=p=>{const c=PAPERS[p.paper]||PAPERS.white;return `--p1:${c[1]};--p2:${c[2]};--p3:${c[3]};`};
 let PEOPLE=['Mig','Martin','Begge'];
 const STATES={'':'Ikke startet',igang:'I gang',venter:'Venter'};
-const FIELDS={desc:'Beskrivelse',owner:'Ansvarlig',state:'Status (i gang)',deadline:'Deadline',price:'Pris',budget:'Budget',link:'Link',pickup:'Afhentning af pakke',notes:'Noter'};
+const FIELDS={desc:'Beskrivelse',owner:'Ansvarlig',state:'Status (i gang)',deadline:'Deadline',price:'Pris',budget:'Budget',link:'Link',pickup:'Afhentning af pakke',bday:'Fødselsdato',notes:'Noter'};
 const hasPickup=l=>l.fields.includes('pickup')||l.checks.some(c=>/lever|købt|bestilt/i.test(c.label));
 const TICK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const UNDO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>';
@@ -545,7 +820,7 @@ function L(name,itemLabel,fields,checks,items){const cs=checks.map(label=>({id:u
 function P(title,paper,pin,lists,notes){return{id:uid(),title,paper,pin,lists,notes:notes||'',images:[]}}
 const GIFT=['desc','owner','price','budget','link','notes'],TASK=['owner','state','deadline','notes'];
 const MOOD=()=>({id:uid(),kind:'mood',name:'Moodboard',itemLabel:'Stikord',fields:[],checks:[],items:[]});
-const TPL={mood:()=>[MOOD()],opg:()=>[L('Opgaver','Opgave',TASK,['Færdig'],[])],gave:()=>[L('Gaver','Modtager',GIFT,['Købt','Leveret/afhentet','Indpakket'],[])],ind:()=>[L('Indkøb','Vare',['owner','notes'],['Købt'],[])],fast:()=>[L('Faste opgaver','Opgave',['owner','deadline','notes'],['Klaret'],[])],blank:()=>[]};
+const TPL={mood:()=>[MOOD()],opg:()=>[L('Opgaver','Opgave',TASK,['Færdig'],[])],gave:()=>[L('Gaver','Modtager',GIFT,['Købt','Leveret/afhentet','Indpakket'],[])],ind:()=>[L('Indkøb','Vare',['owner','notes'],['Købt'],[])],fast:()=>[L('Faste opgaver','Opgave',['owner','deadline','notes'],['Klaret'],[])],rengoring:()=>TPL_CLEAN(),vedl:()=>TPL_MAINT(),rejser:()=>TPL_TRAVEL(),bday:()=>[L('Fødselsdage','Person',['bday','owner','notes'],['Gave klar'],[])],blank:()=>[]};
 function seed(){return{v:1,posts:[
  P('Julegaver 2026','white','rod',[
   L('Familie','Modtager',GIFT,['Købt','Leveret','Indpakket'],[
@@ -599,8 +874,8 @@ const BRAND={k:'Vores',s:'Opslagstavle',h:'Alt det, vi skal nå, samlet ét sted
 function brand(){return Object.assign({},BRAND,S.brand||{})}
 function renderBrand(){const b=brand(),el=$('#brand');el.querySelector('.k').textContent=b.k||'';el.querySelector('.s').textContent=b.s||'';el.querySelector('.h').textContent=b.h||''}
 function openBrand(){if(!S.brand)S.brand=brand();const b=S.brand;openDlg(`<div class="dbody"><h2 class="dh">Overskrift på tavlen</h2>${fld('Lille ord foran',`<input data-k="k" value="${esc(b.k||'')}" placeholder="Fx Vores" autocomplete="off">`)}${fld('Overskrift',`<input data-k="title" data-real="s" value="${esc(b.s||'')}" placeholder="Fx Opslagstavle" autocomplete="off">`)}${fld('Undertekst i håndskrift',`<input data-k="h" value="${esc(b.h||'')}" placeholder="Fx Martin &amp; mig" autocomplete="off">`)}<p class="help">Lad et felt stå tomt, hvis det ikke skal vises.</p></div><div class="dfoot"><button class="btn flat" data-act="resetbrand">Gendan standard</button><button class="btn dark" data-act="close">Færdig</button></div>`,{type:'brand',obj:()=>S.brand})}
-function migrateLabels(){if(!S)return;let ch=false;for(const p of S.posts)for(const l of p.lists||[])for(const c of l.checks||[])if(c.label==='Leveret'){c.label='Leveret/afhentet';ch=true}if(ch)save()}
-function render(){if(!READY)return;migrateLabels();applyTheme();renderBrand();visitTrack();const p=cur();document.body.classList.toggle('inproj',!!p);$('#boardv').hidden=!!p;$('#projv').hidden=!p;setTimeout(()=>{const c=cur();if(c&&c.archived&&!$('#projv .archbar')){const a=$('#projv .sheet');if(a)a.insertAdjacentHTML('afterbegin',`<div class="imperr archbar"><b>Ligger i arkivet.</b> Det vises ikke på tavlen. <button class="lnk" data-act="unarch" data-id="${c.id}">Hæng op igen</button></div>`)}},0);if(p){const rc=curRecipe();if(rc){renderRecipe(rc.p,rc.l);document.title=rc.l.name||'Opskrift'}else if(kindOf(p)==='meal'){renderMeal(p)}else if(kindOf(p)==='cal'){renderCal(p);document.title=p.title||'Kalender'}else if(kindOf(p)==='sheet'){renderSheet(p);document.title=p.title||'Regneark'}else if(kindOf(p)==='book'){renderBook(p);document.title=p.title||'Opskrifter'}else renderProj(p);if(!rc)document.title=p.title||'Opslag'}else{renderBoard();document.title=[brand().k,brand().s].filter(Boolean).join(' ')||'Opslagstavle'}updUndo()}
+function migrateLabels(){if(!S)return;let ch=false;for(const p of S.posts)for(const l of p.lists||[])if(l.travel&&l.checks.length===2&&l.checks[1].label==='Rejst'){l.checks=[{id:uid(),label:'Planlagt'},l.checks[0],{id:uid(),label:'Pakket'}];ch=true}for(const p of S.posts){if(kindOf(p)!=='project'||!/fødselsdag/i.test(p.title||''))continue;for(const l of p.lists){if(l.kind||l.fields.includes('bday'))continue;const i=l.fields.indexOf('deadline');if(i>=0)l.fields.splice(i,1,'bday');else l.fields.unshift('bday');for(const it of l.items)if(!it.bday&&it.deadline){it.bday=it.deadline;delete it.deadline}ch=true}}for(const p of S.posts)for(const l of p.lists||[])for(const c of l.checks||[])if(c.label==='Leveret'){c.label='Leveret/afhentet';ch=true}if(ch)save()}
+function render(){if(!READY)return;migrateLabels();offSave();applyTheme();renderBrand();visitTrack();const p=cur();document.body.classList.toggle('inproj',!!p);$('#boardv').hidden=!!p;$('#projv').hidden=!p;setTimeout(()=>{const c=cur();if(c&&c.archived&&!$('#projv .archbar')){const a=$('#projv .sheet');if(a)a.insertAdjacentHTML('afterbegin',`<div class="imperr archbar"><b>Ligger i arkivet.</b> Det vises ikke på tavlen. <button class="lnk" data-act="unarch" data-id="${c.id}">Hæng op igen</button></div>`)}},0);if(p){const rc=curRecipe();if(rc){renderRecipe(rc.p,rc.l);document.title=rc.l.name||'Opskrift'}else if(kindOf(p)==='mem'){renderMem(p)}else if(kindOf(p)==='docs'){renderDocs(p)}else if(kindOf(p)==='meal'){renderMeal(p)}else if(kindOf(p)==='cal'){renderCal(p);document.title=p.title||'Kalender'}else if(kindOf(p)==='sheet'){renderSheet(p);document.title=p.title||'Regneark'}else if(kindOf(p)==='book'){renderBook(p);document.title=p.title||'Opskrifter'}else renderProj(p);if(!rc)document.title=p.title||'Opslag'}else{renderBoard();document.title=[brand().k,brand().s].filter(Boolean).join(' ')||'Opslagstavle'}updUndo()}
 
 const BW=1200,PW=210,ZKEY='opslagstavle-zoom',XMIN=-1200,XMAX=2400,YMIN=-900;
 const SEEDPOS={'Julegaver 2026':[70,70],'Fødselsdage':[245,175],'Idéer og ønsker':[95,345],'Projekter i hjemmet':[560,80],'Have og terrasse':[775,130],'Ting vi mangler':[625,330],'Indkøbsliste':[960,60],'Ferie 2027':[950,360]};
@@ -614,8 +889,14 @@ function dims(p){const k=kindOf(p),t=String(p.title||'');
  if(k==='photo')return{w:200,h:t?240:212};
  if(k==='book')return{w:170,h:250};
  if(k==='sheet')return{w:210,h:178};
- if(k==='cal')return{w:220,h:238};
+ if(k==='cal')return{w:470,h:500};
  if(k==='meal')return{w:220,h:214};
+ if(k==='docs')return{w:240,h:190};
+ if(k==='mem')return{w:400,h:230};
+ if(k==='project'&&p.mailbox)return{w:224,h:205};
+ if(k==='project'&&isShop(p)){const n=Math.min(10,shopOpen(p).length);return{w:178,h:Math.min(430,Math.max(250,128+n*27+(shopOpen(p).length>10?24:0)))}}
+ if(k==='project'&&isTravelPost(p))return{w:300,h:210};
+ if(k==='project'&&isBdayPost(p))return{w:172,h:Math.min(380,Math.max(250,150+Math.min(7,bdayList(p).length)*30))};
  if(k==='deco'){const o=ORN[p.deco]||ORN.kugle_rod;return{w:Math.round(o.w*1.3),h:Math.round(o.h*1.3)}}
  if(k==='label')return{w:Math.min(480,Math.max(130,Math.round(t.length*14.5+60))),h:54};
  const ar=[1.25,1.05,1.33,1.25,1.18][Math.floor(hr(p.id,'a')*5)];return{w:PW,h:Math.round(PW/ar)}}
@@ -651,17 +932,23 @@ function renderBoard(){
    :k==='sheet'?sheetBoardHtml(p,t,rot,r,fast)
    :k==='cal'?calBoardHtml(p,t,rot,r,fast)
    :k==='meal'?mealBoardHtml(p,t,rot,r,fast)
+   :k==='docs'?docsBoardHtml(p,t,rot,r,fast)
+   :k==='mem'?memBoardHtml(p,t,rot,r)
+   :k==='project'&&p.mailbox?envBoardHtml(p,t,rot,r,fast)
+   :k==='project'&&isShop(p)?padBoardHtml(p,t,rot,r)
+   :k==='project'&&isTravelPost(p)?travelBoardHtml(p,t,rot,r,fast)
+   :k==='project'&&isBdayPost(p)?bdayBoardHtml(p,t,rot,r,fast)
    :k==='deco'?`<div class="paper deco" style="--rot:${((ORN[p.deco]||{}).hang?r('r')*6-3:r('r')*30-15).toFixed(1)}deg;--d:${(-r('d')).toFixed(2)}s">${ornSvg(p.deco,p.id)}</div>`
    :k==='photo'?`<div class="paper photo" style="--rot:${rot}deg;--d:${(-r('d')).toFixed(2)}s">${fast}<div class="ph ${FILTERS[p.filter]?'flt-'+p.filter:''}"><img data-path="${esc(p.image||'')}" src="${esc(imgSrc(p.image||''))}" alt=""></div>${t?`<p class="cap">${t}</p>`:''}</div>`
    :k==='note'?`<div class="paper slip" style="${paperVars(p)}--rot:${rot}deg;--d:${(-r('d')).toFixed(2)}s">${(tp=>`<i class="tear" style="-webkit-clip-path:${tp};clip-path:${tp}"></i>`)(tearPoly(p.id,w,h))}${fast}<p class="ntext">${t}</p></div>`
    :k==='label'?`<div class="paper label" style="${paperVars(p)}--rot:${rot}deg;--d:${(-r('d')).toFixed(2)}s">${fast}<span>${t}</span></div>`
-   :`<div class="paper" style="${paperVars(p)}--rot:${rot}deg;--d:${(-r('d')).toFixed(2)}s">${fast}<h3>${t||'Uden titel'}</h3>${moneyLine(p)}</div>`;
+   :`<div class="paper" style="${paperVars(p)}--rot:${rot}deg;--d:${(-r('d')).toFixed(2)}s">${fast}<h3>${t||'Uden titel'}</h3>${moneyLine(p)||bdayLine(p)}</div>`;
   return `<div class="note" data-id="${esc(p.id)}" role="button" tabindex="0" aria-label="${esc(p.title||KINDS[k])}" style="left:${+vx}px;top:${+vy}px;width:${w}px;height:${h}px;z-index:${+p.z||1}">${inner}${newsBadge(p)}<button class="x" data-act="delpost" data-id="${esc(p.id)}" aria-label="Slet ${esc(p.title||KINDS[k])}"><span>✕</span></button></div>`}).join('')}</div></div>`;
  if(board.clientWidth){if(viewCX==null)viewCX=homeW()/2-XMIN;boardRestoring=true;board.scrollLeft=Math.max(0,viewCX*scale-board.clientWidth/2);board.scrollTop=Math.max(0,viewCY==null?(-YMIN)*scale:viewCY*scale-board.clientHeight/2);requestAnimationFrame(()=>boardRestoring=false)}
  hydrateImgs();
 }
 
-function summary(p){
+function summary(p){if(isTravelPost(p))return'';if(isShop(p)){const xs=p.lists.filter(l=>!l.kind).flatMap(l=>l.items.map(i=>allDone(l,i)));return xs.length?`<p class="shopsum">${xs.filter(Boolean).length} ud af ${xs.length} er streget ud</p>`:''}
  const m=new Map(),items=p.lists.flatMap(l=>l.items);
  p.lists.forEach(l=>l.checks.forEach(c=>{const e=m.get(c.label)||{n:0,d:0};l.items.forEach(it=>{e.n++;if(it.done[c.id])e.d++});m.set(c.label,e)}));
  const row=(lab,pct,txt,over)=>`<div class="srow"><span>${esc(lab)}</span><div class="bar ${over?'over':''}"><i style="width:${Math.min(100,pct).toFixed(1)}%"></i></div><b>${txt}</b></div>`;
@@ -669,17 +956,19 @@ function summary(p){
  const priced=p.lists.filter(l=>l.fields.includes('price')||l.fields.includes('budget'));
  if(priced.length||+p.budget){const its=priced.flatMap(l=>l.items);const spent=its.reduce((a,i)=>a+(+i.price||0),0),bud=+p.budget||its.reduce((a,i)=>a+(+i.budget||0),0);
   if(bud)rows.push(row('Budget',spent/bud*100,`${kr(spent)} af ${kr(bud)}`,spent>bud));else if(spent)rows.push(row('Brugt',100,kr(spent)))}
- const sl=p.lists.filter(l=>l.fields.includes('state'));if(sl.length){const open=sl.flatMap(l=>l.items.filter(i=>!allDone(l,i)));const c={igang:0,venter:0,'':0};open.forEach(i=>c[i.state||'']++);const parts=[['igang','i gang'],['venter','venter'],['','ikke startet']].filter(([k])=>c[k]).map(([k,t])=>`<span class="chip st st-${k||'ny'}">${c[k]} ${t}</span>`);if(parts.length)rows.push(`<div class="sline">${parts.join('')}</div>`)}
+ const sl=isShop(p)?[]:p.lists.filter(l=>l.fields.includes('state'));if(sl.length){const open=sl.flatMap(l=>l.items.filter(i=>!allDone(l,i)));const c={igang:0,venter:0,'':0};open.forEach(i=>c[i.state||'']++);const parts=[['igang','i gang'],['venter','venter'],['','ikke startet']].filter(([k])=>c[k]).map(([k,t])=>`<span class="chip st st-${k||'ny'}">${c[k]} ${t}</span>`);if(parts.length)rows.push(`<div class="sline">${parts.join('')}</div>`)}
  return rows.length&&items.length?`<div class="sum" aria-label="Fremgang">${rows.join('')}</div>`:'';
 }
 
 function itemHtml(p,l,it){
  const f=l.fields,ch=[],one=l.checks.length===1,all=allDone(l,it);
- if(f.includes('state')&&!all){const st=it.state||'';ch.unshift(`<button type="button" class="chip st st-${st||'ny'}" data-act="cyc" data-i="${it.id}" aria-label="Status: ${STATES[st]}. Tryk for at skifte">${STATES[st]}</button>`)}
+ if(f.includes('state')&&!all&&!isShop(p)){const st=it.state||'';ch.unshift(`<button type="button" class="chip st st-${st||'ny'}" data-act="cyc" data-i="${it.id}" aria-label="Status: ${STATES[st]}. Tryk for at skifte">${STATES[st]}</button>`)}
  if(f.includes('owner')&&it.owner)ch.push(`<span class="chip"><i>${esc(it.owner[0])}</i>${esc(it.owner)}</span>`);
- if(it.rep&&REPTXT[it.rep])ch.push(`<span class="chip rep">↻ ${REPTXT[it.rep]}</span>`);
+ if(f.includes('bday')&&it.bday)ch.push(bdayChip(it));
+ if(it.rep&&REPTXT[it.rep])ch.push(`<span class="chip rep">↻ ${REPTXT[it.rep]}${it.wd&&(it.rep==='w'||it.rep==='2w')?' · '+WDN[(+it.wd)%7].toLowerCase():''}</span>`);
  if(itemIsNew(it))ch.push(`<span class="chip nytc">Nyt · ${esc(whoName(it._by))}</span>`);
- if((f.includes('deadline')||it.rep)&&it.deadline){const late=it.deadline<today()&&!all;ch.push(`<span class="chip ${late?'bad':''}">${late?'Overskredet':'Frist'} ${esc(fd(it.deadline))}</span>`)}
+ if(l.travel&&it.deadline){const n=daysTo(it.deadline),back=it.home||it.deadline;ch.push(`<span class="chip">✈ ${esc(fd(it.deadline))}${it.home?' – '+esc(fd(it.home)):''}${n>0?' · om '+n+' dage':back>=today()?' · på rejse nu':''}</span>`)}
+ else if((f.includes('deadline')||it.rep)&&it.deadline){const late=it.deadline<today()&&!all;ch.push(`<span class="chip ${late?'bad':''}">${late?'Overskredet':'Frist'} ${esc(fd(it.deadline))}</span>`)}
  const pr=f.includes('price')&&it.price!=null,bu=f.includes('budget')&&it.budget!=null;
  if(pr||bu)ch.push(`<span class="chip ${pr&&bu&&it.price>it.budget?'bad':''}">${pr?esc(kr(it.price)):''}${pr&&bu?' af ':''}${bu?(pr?'':'Budget ')+esc(kr(it.budget)):''}</span>`);
  if(it.pickup&&hasPickup(l))ch.push(`<span class="chip pick">📦 ${esc(it.pickup)}</span>`);
@@ -691,12 +980,13 @@ function itemHtml(p,l,it){
 
 function listHtml(p,l){
  if(l.kind==='mood')return moodHtml(p,l);
- const one=l.checks.length===1,n=l.items.length;
+ const shopL=isShop(p)&&!l.kind;if(shopL&&!l.items.length)return'';
+ const one=l.checks.length===1,n=l.items.length;const shown=l.fields.includes('bday')?[...l.items].sort((a,b)=>((nextBday(a.bday)||{days:9999}).days)-((nextBday(b.bday)||{days:9999}).days)):l.items;
  const cnt=one?`${l.items.filter(i=>i.done[l.checks[0].id]).length} af ${n} ${esc(l.checks[0].label.toLowerCase())}`:`${n} ${n===1?'punkt':'punkter'}`;
  const lab=(l.itemLabel||'punkt').toLowerCase();
- return `<section class="list"><div class="lh"><h2>${esc(l.name)||'Liste'}</h2><span class="cnt">${cnt}</span><button class="btn icon flat" data-act="listset" data-l="${l.id}" aria-label="Indstillinger for ${esc(l.name)}">${DOTS}</button></div>
- <ul>${l.items.map(it=>itemHtml(p,l,it)).join('')||'<li class="none">Ingen punkter endnu.</li>'}</ul>
- <form class="qa" data-l="${l.id}"><input name="t" placeholder="Tilføj ${esc(lab)} …" aria-label="Tilføj ${esc(lab)}" autocomplete="off" enterkeyhint="done"><button class="btn small dark">Tilføj</button></form></section>`;
+ return `<section class="list ${isShop(p)?'shop':''}"><div class="lh"><h2>${esc(l.name)||'Liste'}</h2>${shopL?'':`<span class="cnt">${cnt}</span>`}<button class="btn icon flat" data-act="listset" data-l="${l.id}" aria-label="Indstillinger for ${esc(l.name)}">${DOTS}</button></div>
+ <ul>${shown.map(it=>itemHtml(p,l,it)).join('')||'<li class="none">Ingen punkter endnu.</li>'}</ul>
+ ${shopL?'':`<form class="qa" data-l="${l.id}"><input name="t" placeholder="Tilføj ${esc(lab)} …" aria-label="Tilføj ${esc(lab)}" autocomplete="off" enterkeyhint="done"><button class="btn small dark">Tilføj</button></form>`}</section>`;
 }
 
 const MW=600;
@@ -719,10 +1009,11 @@ function openMood(pid,lid,iid){const l=post(pid)?.lists.find(x=>x.id===lid),it=l
 function renderProj(p){
  const v=$('#projv');
  v.innerHTML=`<div class="top"><a class="btn" href="#">‹ Opslagstavlen</a><span class="sp"></span><button class="btn icon" data-act="undo" aria-label="Fortryd seneste ændring">${UNDO}</button><button class="btn icon" data-act="editpost" data-id="${p.id}" aria-label="Rediger opslaget">${DOTS}</button></div>
- <article class="sheet" style="${paperVars(p)}">${pinSvg(p)}
+ <article class="sheet${isShop(p)?' pad':''}" style="${paperVars(p)}">${isShop(p)?'<i class="padtop"></i>':pinSvg(p)}
   <input class="ttl" data-f="title" value="${esc(p.title)}" aria-label="Overskrift" autocomplete="off">
-  <div class="cols"><div class="main">${summary(p)}${p.lists.map(l=>listHtml(p,l)).join('')}<div class="addrow"><button class="btn addlist" data-act="newlist">+ Ny liste</button><button class="btn addlist" data-act="newmood">+ Nyt moodboard</button></div></div>
-  <aside class="side"><section><h2>Noter</h2><textarea class="notes" data-f="notes" aria-label="Noter" placeholder="Skriv noter til hinanden …">${esc(p.notes)}</textarea></section>
+  ${isShop(p)?`<form class="qa auto"><input name="t" placeholder="Skriv en vare, fx mælk, bananer, opvasketabs …" aria-label="Tilføj vare" autocomplete="off" enterkeyhint="done"><button class="btn small dark">Tilføj</button></form><p class="help autohelp">Varen havner selv i den rigtige kategori. Skriv flere med komma imellem.</p><div class="shopbar"><button class="btn small dark" data-act="staples">☆ Faste varer</button><span class="help">Swipe en vare til venstre for at fjerne den.</span></div>`:''}
+  <div class="cols"><div class="main">${p.mailbox?privHtml():''}${summary(p)}${p.lists.map(l=>listHtml(p,l)).join('')}${isShop(p)?'':`<div class="addrow"><button class="btn addlist" data-act="newlist">+ Ny liste</button><button class="btn addlist" data-act="newmood">+ Nyt moodboard</button></div>`}</div>
+  ${isShop(p)&&!String(p.notes||'').trim()&&!p.images.length?'<aside class="side" hidden>':'<aside class="side">'}<section><h2>Noter</h2><textarea class="notes" data-f="notes" aria-label="Noter" placeholder="Skriv noter til hinanden …">${esc(p.notes)}</textarea></section>
   <section><h2>Billeder</h2><div class="imgs">${p.images.map((s,i)=>`<button class="thumb" data-act="img" data-i="${i}" aria-label="Vis billede ${i+1}"><img data-path="${esc(s)}" src="${esc(imgSrc(s))}" alt=""></button>`).join('')}<label class="thumb addimg"><input type="file" accept="image/*" multiple id="imgin" hidden>+ Tilføj billede</label></div></section></aside></div>
  </article><p class="foot"><a class="btn" href="#">‹ Tilbage til opslagstavlen</a></p>`;
  autosize(v.querySelector('.notes'));hydrateImgs();
@@ -819,7 +1110,7 @@ function undo(){if(!hist.length)return;const e=hist.pop(),before=rowsFromState(J
  for(const k of new Set([...before.keys(),...now.keys()])){if(e.remote.has(k))continue;const b=before.get(k);if(b)now.set(k,b);else now.delete(k)}
  S=stateFromRows(now);save();if(dlg.open){D=null;dlg.close()}render();toast('Ændringen er fortrudt')}
 function save(){if(!CLOUD){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Browserens lager er fuldt.')}return}
- if(!HID)return;wantSync=true;clearTimeout(syncT);syncT=setTimeout(flush,350);syncState('saving')}
+ if(!HID)return;wantSync=true;clearTimeout(syncT);syncT=setTimeout(flush,350);syncState(OFFLINE?'offline':'saving');offSave()}
 
 let sb=null,USER=null,HID=null,HHS=[],MEMBERS=[],READY=!CLOUD,synced=new Map(),pushed=new Map(),wantSync=false,syncing=false,syncT=0,chan=null,pendingRender=false,failCount=0;
 const ORDER_UP=['posts','lists','items'],ORDER_DEL=['items','lists','posts'];
@@ -865,21 +1156,23 @@ async function fetchRows(){
  const m=new Map();m.set('households:'+h.id,{t:'households',row:pickRow('households',h)});
  p.forEach(r=>m.set('posts:'+r.id,{t:'posts',row:pickRow('posts',r)}));l.forEach(r=>m.set('lists:'+r.id,{t:'lists',row:pickRow('lists',r)}));i.forEach(r=>m.set('items:'+r.id,{t:'items',row:pickRow('items',r)}));
  return m}
-async function loadMembers(){const{data,error}=await sb.from('members').select('user_id,display_name,role').eq('household_id',HID);if(error)throw error;MEMBERS=data||[];
+async function loadMembers(){const{data,error}=await sb.from('members').select('user_id,display_name,role').eq('household_id',HID);if(error)throw error;setMembers(data||[])}
+function setMembers(data){MEMBERS=data||[];
  const me=MEMBERS.find(m=>m.user_id===USER.id),names=[...(me?[me.display_name]:[]),...MEMBERS.filter(m=>m!==me).map(m=>m.display_name).sort((a,b)=>a.localeCompare(b,'da'))];
  PEOPLE=names.length>1?[...names,names.length===2?'Begge':'Alle']:names}
 async function loadHH(id,withExamples){
  READY=false;showGate('loading');
  if(chan){try{await sb.removeChannel(chan)}catch(e){}chan=null}
  HID=id;try{localStorage.setItem('opslagstavle-hh',id)}catch(e){}
- let rows;try{rows=await fetchRows();await loadMembers()}catch(e){console.warn(e);$('#gate').innerHTML=`<div class="gcard">${gateHead}<p class="gmsg">Tavlen kunne ikke hentes: ${esc(authErr(e))}</p><button class="btn dark wide" onclick="location.reload()">Prøv igen</button></div>`;return}
+ let rows;try{rows=await fetchRows();await loadMembers()}catch(e){console.warn(e);if(USER&&offLoad(USER))return;$('#gate').innerHTML=`<div class="gcard">${gateHead}<p class="gmsg">Tavlen kunne ikke hentes: ${esc(authErr(e))}</p><button class="btn dark wide" onclick="location.reload()">Prøv igen</button></div>`;return}
  synced=new Map([...rows].map(([k,o])=>[k,canon(o.row)]));pushed=new Map();hist=[];
  S=stateFromRows(rows);
  if(withExamples&&!S.posts.length){S.posts=seedFor().posts;save()}
- subscribe();READY=true;showGate(null);render();
+ subscribe();READY=true;OFFLINE=false;showGate(null);render();mailPrivLoad();
 }
 function subscribe(){
  chan=sb.channel('hh-'+HID);
+ chan.on('postgres_changes',{event:'INSERT',schema:'public',table:'items',filter:'household_id=eq.'+HID},p=>{if(p.new&&p.new.data&&p.new.data._by==='mail')mailPrivSoon()});
  ['posts','lists','items'].forEach(t=>{chan.on('postgres_changes',{event:'*',schema:'public',table:t,filter:'household_id=eq.'+HID},p=>onRemote(t,p));chan.on('postgres_changes',{event:'DELETE',schema:'public',table:t},p=>onRemote(t,p))});
  chan.on('postgres_changes',{event:'UPDATE',schema:'public',table:'households',filter:'id=eq.'+HID},p=>onRemote('households',p));
  chan.on('postgres_changes',{event:'*',schema:'public',table:'members',filter:'household_id=eq.'+HID},()=>loadMembers().then(scheduleRender).catch(()=>{}));
@@ -891,7 +1184,7 @@ async function resync(){if(!READY||!sb||!HID)return;if(syncing||wantSync){flush(
   for(const k of[...synced.keys()])if(!rows.has(k)){synced.delete(k);local.delete(k);markRemote(k);ch=true}
   if(ch){S=stateFromRows(local);scheduleRender()}loadMembers().catch(()=>{})}catch(e){console.warn(e)}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&CLOUD)resync()});
-window.addEventListener('online',()=>{if(CLOUD){flush();resync()}});
+window.addEventListener('online',()=>{if(!CLOUD)return;if(OFFLINE)return goOnline();flush();resync()});
 document.addEventListener('focusout',()=>setTimeout(()=>{if(pendingRender&&!busy()){pendingRender=false;render()}},50));
 
 /* ===== Images ===== */
@@ -942,9 +1235,9 @@ async function authSubmit(f){const mode=f.dataset.mode,v=id=>(f.querySelector('#
  }catch(e){err.textContent=authErr(e)}finally{b.disabled=false}}
 async function afterLogin(){
  showGate('loading');
- const{data:{user}}=await sb.auth.getUser();USER=user;if(!user)return showAuth();
+ const{data:{user}}=await sb.auth.getUser();USER=user;if(!user){const{data:{session:ss}}=await sb.auth.getSession();if(ss&&offLoad(ss.user))return;return showAuth()}
  const{data,error}=await sb.from('members').select('household_id,display_name,role,households(id,name)').eq('user_id',user.id);
- if(error){showAuth('login','Kunne ikke hente dine data: '+authErr(error));return}
+ if(error){if(offLoad(user))return;showAuth('login','Kunne ikke hente dine data: '+authErr(error));return}
  HHS=(data||[]).map(m=>({id:m.household_id,name:m.households?.name||'Husstand',display_name:m.display_name}));
  if(!HHS.length)return showJoin();
  let want=null;try{want=localStorage.getItem('opslagstavle-hh')}catch(e){}
@@ -986,11 +1279,12 @@ function openMenu(){
   <div id="invout"></div>
   ${others.length?`<h3 class="lab" style="margin-top:18px">Skift tavle</h3><div class="mbtns">${others.map(o=>`<button class="btn small" data-act="switchhh" data-v="${esc(o.id)}">${esc(o.name)}</button>`).join('')}</div>`:''}</section>`:''}
  ${CLOUD?`<section class="msec"><h3 class="lab">Påmindelser</h3><div id="pushbox"><p class="help">Tjekker …</p></div></section>`:''}
+ ${CLOUD?`<section class="msec"><h3 class="lab">Læs min mail</h3><div id="mailbox"><p class="help">Tjekker …</p></div></section>`:''}
  <section class="msec"><h3 class="lab">Arkiv</h3><div class="mbtns"><button class="btn small" data-act="openarch">Åbn arkivet (${S.posts.filter(x=>x.archived).length})</button></div></section>
  <section class="msec"><h3 class="lab">Udseende</h3><div class="mbtns"><button class="btn small" data-act="themes">Tema og pynt</button><button class="btn small" data-act="editbrand">Overskrift</button></div></section>
  ${CLOUD?`<section class="msec"><h3 class="lab">Konto og data</h3><p class="help">Logget ind som ${esc(USER?.email||'')}</p><div class="mbtns"><button class="btn small" data-act="export">Gem en sikkerhedskopi (backup)</button><button class="btn small" data-act="logout">Log ud</button></div></section>`:'<p class="help">Prøveversion. Når databasen er koblet på, finder du husstand, invitationer og log ud her.</p>'}
  </div><div class="dfoot"><span></span><button class="btn dark" data-act="close">Færdig</button></div>`;
- openDlg(h,{type:'menu',obj:()=>S});pushMenu();
+ openDlg(h,{type:'menu',obj:()=>S});pushMenu();mailMenu();
 }
 async function renameMe(v){v=v.trim();const old=myName();if(!v||v===old)return;
  const{error}=await sb.from('members').update({display_name:v}).eq('household_id',HID).eq('user_id',USER.id);if(error){toast('Navnet kunne ikke gemmes');return}
@@ -1009,7 +1303,8 @@ async function boot(){
  const{data:{session}}=await sb.auth.getSession();
  if(recovery){showAuth('newpw','Vælg en ny adgangskode.');return}
  if(!session)return showAuth();
- try{await afterLogin()}catch(e){console.warn(e);showAuth('login','Kunne ikke hente tavlen: '+authErr(e))}
+ if(navigator.onLine===false&&offLoad(session.user))return;
+ try{await afterLogin()}catch(e){console.warn(e);if(offLoad(session.user))return;showAuth('login','Kunne ikke hente tavlen: '+authErr(e))}
 }
 
 /* Ornaments: small decorations to pin on the board (watercolour style) */
@@ -1252,9 +1547,18 @@ function shPaste(inp,text){const p=cur(),l=sheetOf(p);const lines=text.replace(/
  mut(()=>{while(l.ncol<c0+w){l.ncol++;(l.w=l.w||[]).push(110)}l.items.forEach(row=>{while(row.c.length<l.ncol)row.c.push('')});while(l.items.length<r0+grid.length)l.items.push(shRow(l.ncol));
   grid.forEach((g,i)=>g.forEach((s,j)=>{l.items[r0+i].c[c0+j]=s.trim()}))},grid.length*w>1?'Indsat':null)}
 document.addEventListener('focusin',e=>{const t=e.target;if(!t.classList||!t.classList.contains('cell'))return;const p=cur();if(!p)return;const l=sheetOf(p),r=+t.dataset.r,c=+t.dataset.c;t.value=String(l.items[r]?.c[c]??'');t.parentElement.classList.add('ed');requestAnimationFrame(()=>{try{t.setSelectionRange(t.value.length,t.value.length)}catch(e){}})});
-document.addEventListener('focusout',e=>{const t=e.target;if(!t.classList||!t.classList.contains('mealt'))return;const p=cur();if(!p)return;const m=mealOf(mealList(p),t.dataset.date),v=t.value.trim();if(String(m?.t||'')===v)return;snap();mealSet(p,t.dataset.date,x=>{x.t=v});save();setTimeout(()=>{if(!document.activeElement||!document.activeElement.classList||!document.activeElement.classList.contains('mealt'))render()},0)});
+document.addEventListener('focusout',e=>{const t=e.target;if(!t.classList||!t.classList.contains('mealt'))return;const p=t.dataset.host?post(t.dataset.host):cur();if(!p)return;const m=mealOf(mealList(p),t.dataset.date),v=t.value.trim();if(String(m?.t||'')===v)return;snap();mealSet(p,t.dataset.date,x=>{x.t=v});save();setTimeout(()=>{if(!document.activeElement||!document.activeElement.classList||!document.activeElement.classList.contains('mealt'))render()},0)});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('mealt')){e.preventDefault();e.target.blur()}});
 document.addEventListener('input',e=>{if(e.target.id==='sq')runSearch(e.target.value)});
+document.addEventListener('focusout',e=>{const t=e.target;if(!t.classList||!t.classList.contains('calnote'))return;const p=cur();if(!p)return;const l=calSub(p,'calnote'),v=t.value.trim();let n=l.items.find(x=>x.date===t.dataset.date);if(String(n?.t||'')===v)return;snap();if(!n){n={id:uid(),date:t.dataset.date,t:'',done:{}};l.items.push(n)}n.t=v;const lim=addD(today(),-60);l.items=l.items.filter(x=>x.t&&x.date>=lim);save()});
+document.addEventListener('change',async e=>{const t=e.target;if(t.id!=='memin'||!t.files||!t.files.length)return;const p=cur();if(!p)return;const files=[...t.files];toast('Gemmer billeder …');const added=[];
+ for(const f of files){try{const path=await storeImage(f);added.push({id:uid(),image:path,caption:'',date:new Date(f.lastModified||Date.now()).toISOString().slice(0,10),done:{}})}catch(err){toast('Et billede kunne ikke gemmes');}}
+ if(added.length)mut(()=>memList(p).items.push(...added),`${added.length} ${added.length===1?'billede':'billeder'} tilføjet`)});
+document.addEventListener('change',async e=>{const t=e.target;if(t.id!=='docin'||!t.files||!t.files.length||!D||D.type!=='doc')return;const pid=D.pid,iid=D.iid,it=D.obj();const files=[...t.files];toast('Gemmer …');
+ for(const f of files){try{const r=await storeDoc(f);it.files=it.files||[];it.files.push(r);if(!it.title)it.title=f.name.replace(/\.[a-z0-9]+$/i,'')}catch(err){toast(String(err.message||err));break}}
+ snap();save();render();if(D&&D.type==='doc'&&D.iid===iid)openDoc(pid,iid)});
+document.addEventListener('change',async e=>{const t=e.target;if(t.id!=='calfile'||!t.files||!t.files[0]||!D||D.type!=='post')return;const f=t.files[0],q=D.obj();if(f.size>1500000)return toast('Filen er for stor (højst 1,5 MB)');const txt=await f.text();if(!/BEGIN:VCALENDAR/i.test(txt))return toast('Det er ikke en kalenderfil (.ics)');
+ let n=0;try{n=expandICS(txt,Date.now()-864e5*30,Date.now()+864e5*365,0).length}catch(err){}touch();calSub(q,'calfile').items.push({id:uid(),name:f.name.replace(/\.ics$/i,''),who:'',ics:txt,done:{}});save();toast(`Skemaet er importeret (${n} aftaler det næste år)`);openPost(q.id)});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='subnew'){e.preventDefault();dlg.querySelector('[data-act=subadd]')?.click()}});
 document.addEventListener('focusout',e=>{const t=e.target;if(!t.classList||!t.classList.contains('cell'))return;t.parentElement.classList.remove('ed');shCommit(t);refreshSheet();setTimeout(()=>{if(!document.activeElement||!document.activeElement.closest||!document.activeElement.closest('#projv'))render()},0)});
 document.addEventListener('keydown',e=>{const t=e.target;if(!t.classList||!t.classList.contains('cell'))return;
@@ -1320,7 +1624,7 @@ function expandICS(text,from,to,cal){const evs=parseICS(text),out=[],over=new Se
  return out}
 /* --- data, cache and fetching --- */
 const CALMEM=new Map(),CALBUSY=new Set();
-function calUrls(p){return String(p.calUrls||'').split(/\s+/).map(s=>s.trim()).filter(s=>/^(webcals?|https?):\/\//i.test(s))}
+function calUrls(p){return calSources(p).map(s=>String(s.url).trim())}
 function calState(p){const key=calUrls(p).join(' ');if(CALMEM.has(p.id)){const m=CALMEM.get(p.id);if(m.key===key)return m;CALMEM.delete(p.id)}let st=null;try{st=JSON.parse(localStorage.getItem('opslag-cal-'+p.id)||'null')}catch(e){}if(st&&st.key!==key)st=null;if(st)CALMEM.set(p.id,st);return st}
 async function fnCall(name,body){const{data,error}=await sb.functions.invoke(name,{body});
  if(error){let msg='',st=error.context&&error.context.status;try{const b=await error.context.clone().json();msg=b&&(b.error||b.msg||b.message)}catch(e){}
@@ -1344,47 +1648,25 @@ function dayLabel(t,short){const d0=dayStart(Date.now()),d=dayStart(t);if(d===d0
 const onDay=(e,d)=>e.t0<addDays(d,1)&&(e.t1>d||e.t0>=d);
 function evTime(e,d){if(e.allDay)return 'Hele dagen';const s=e.t0<d?'':hm(e.t0),en=e.t1>=addDays(d,1)?'':hm(e.t1);return s&&en&&e.t1>e.t0?`${s}–${en}`:s?s:en?'til '+en:'Hele dagen'}
 function upcoming(st,n){const now=Date.now(),d0=dayStart(now);return(st&&st.ev||[]).filter(e=>e.t1>now||(e.allDay&&e.t1>d0)).slice(0,n)}
-function calBoardHtml(p,t,rot,r,fast){const st=calState(p),up=upcoming(st,4),urls=calUrls(p);
- const body=!urls.length?'<p class="cm">Tryk for at tilføje jeres kalenderlink.</p>':!st?'<p class="cm">Henter aftaler …</p>':up.length?up.map(e=>`<li><span class="cd">${esc(dayLabel(e.t0,true))}${e.allDay?'':' · '+hm(e.t0)}</span><span class="ct"><i style="background:${CALCOL[e.cal%CALCOL.length]}"></i>${esc(e.title)}</span></li>`).join(''):'<p class="cm">Ingen kommende aftaler.</p>';
- const td=new Date();
- return `<div class="paper calp" style="${paperVars(p)}--rot:${rot}deg;--d:${(-r('d')).toFixed(2)}s">${fast}<div class="chd"><span class="bk">${esc(t||'Kalender')}</span><b>${td.getDate()}</b><span class="cmo">${MON[td.getMonth()]}</span></div>${up.length?`<ul class="cl">${body}</ul>`:body}</div>`}
+function calBoardHtml(p,t,rot,r,fast){const td=today(),w0=mondayOf(td),w0t=new Date(w0+'T00:00:00').getTime(),ppl=calPeople(p),cols=ppl.length?ppl:[''],N=cols.length;
+ let ev=[];try{ev=allEvents(p,w0t,addDays(w0t,7))}catch(e){}
+ const host=mealHost(p),ml=(host.lists||[]).find(x=>x.kind==='meal');
+ const evh=(e,d)=>`<li class="${e.done?'dn':''} ${e.src==='task'?'tk':''} ${e.rem?'rm':''}"><i style="background:${e.people.length===1?PCOL[ppl.indexOf(e.people[0])%PCOL.length]:'#6d6258'}"></i>${e.allDay?'':`<em>${hm(e.t0).replace(/\.00$/,'')}</em> `}${esc(e.show)}</li>`;
+ const cell=(es,d)=>{const sh=es.slice(0,3);return `<ul>${sh.map(e=>evh(e,d)).join('')}${es.length>3?`<li class="more">+${es.length-3} mere</li>`:''}</ul>`};
+ let rows='';for(let i=0;i<7;i++){const d=addDays(w0t,i),ds=ymd(d),dd=new Date(d),es=ev.filter(e=>onDay(e,d)),shared=es.filter(e=>!e.people.length||!ppl.length),m=ml&&mealOf(ml,ds);
+  rows+=`<div class="cbr ${ds===td?'today':''}" style="grid-template-columns:44px repeat(${N},minmax(0,1fr)) 74px"><div class="cbd"><b>${WDN[dd.getDay()].slice(0,3)}</b><span>${dd.getDate()}</span></div>
+  ${shared.length&&ppl.length?`<div class="cbs" style="grid-column:2 / span ${N}">${cell(shared,d)}</div>`:''}
+  ${cols.map((n,ci)=>`<div class="cbp" style="grid-column:${ci+2}">${cell(ppl.length?es.filter(e=>e.people.includes(n)):shared,d)}</div>`).join('')}
+  <div class="cbm" style="grid-column:${N+2}">${m&&m.t?esc(m.t):''}</div></div>`}
+ const d6=new Date(addDays(w0t,6));
+ return `<div class="paper calp calbig" style="${paperVars(p)}--rot:${rot}deg;--d:${(-r('d')).toFixed(2)}s">${fast}<div class="cbh"><span class="bk">${esc(t||'Kalender')}</span><b>Uge ${weekNo(w0)}</b><span class="cmo">${new Date(w0t).getDate()}.–${d6.getDate()}. ${MON[d6.getMonth()]}</span></div>
+ <div class="cbg"><div class="cbr cbhd" style="grid-template-columns:44px repeat(${N},minmax(0,1fr)) 74px"><div></div>${cols.map((n,ci)=>`<div style="box-shadow:inset 0 -2px 0 ${PCOL[ci%PCOL.length]}">${n?esc(n):'Aftaler'}</div>`).join('')}<div>Mad</div></div>${rows}</div></div>`}
 let calView={};
-function renderCal(p){const v=$('#projv'),st=calState(p),urls=calUrls(p);calRefresh(p,false);
- const today=dayStart(Date.now()),cv=calView[p.id]||(calView[p.id]={y:new Date().getFullYear(),m:new Date().getMonth(),sel:today});
- const first=new Date(cv.y,cv.m,1),off=(first.getDay()+6)%7,start=addDays(first.getTime(),-off),ev=st&&st.ev||[];
- let cells='';for(let i=0;i<42;i++){const d=addDays(start,i),dd=new Date(d),inM=dd.getMonth()===cv.m;if(i>=35&&!inM&&dd.getDate()<8&&i%7===0)break;
-  const es=ev.filter(e=>onDay(e,d)),cols=[...new Set(es.map(e=>e.cal))].slice(0,3);
-  cells+=`<button type="button" class="cday ${inM?'':'out'} ${d===today?'today':''} ${d===cv.sel?'sel':''}" data-act="calday" data-t="${d}" aria-label="${dayLabel(d)}${es.length?', '+es.length+' aftaler':''}"><span>${dd.getDate()}</span><i>${es.slice(0,3).map(e=>`<em style="background:${CALCOL[e.cal%CALCOL.length]}"></em>`).join('')}</i></button>`}
- const list=(d)=>{const es=ev.filter(e=>onDay(e,d));return es.length?es.map(e=>`<li><span class="et">${esc(evTime(e,d))}</span><span class="en"><i style="background:${CALCOL[e.cal%CALCOL.length]}"></i>${esc(e.title)}${e.loc?`<small>${esc(e.loc)}</small>`:''}</span></li>`).join(''):'<li class="none">Ingen aftaler.</li>'};
- const row=(e,d)=>`<li><span class="et">${esc(evTime(e,d))}</span><span class="en"><i style="background:${CALCOL[e.cal%CALCOL.length]}"></i>${esc(e.title)}${e.loc?`<small>${esc(e.loc)}</small>`:''}</span></li>`;
- const inRange=(a,b)=>ev.filter(e=>e.t0<b&&(e.t1>a||(e.t1<=e.t0&&e.t0>=a)));
- const grouped=(a,b,max)=>{const gs=[];let n=0;for(const e of inRange(a,b)){if(max&&n>=max)break;const d=Math.max(dayStart(e.t0),a);let g=gs.find(x=>x.d===d);if(!g)gs.push(g={d,es:[]});g.es.push(e);n++}gs.sort((x,y)=>x.d-y.d);
-  return gs.map(g=>`<h4>${esc(dayLabel(g.d))}</h4><ul class="evs">${g.es.map(e=>row(e,g.d)).join('')}</ul>`).join('')};
- const tomorrow=addDays(today,1),dow=(new Date(today).getDay()+6)%7,nextMon=addDays(today,7-dow),monAfter=addDays(nextMon,7);
- const todayEv=inRange(today,tomorrow);
- const wk=grouped(tomorrow,nextMon),nwk=grouped(nextMon,monAfter),later=grouped(monAfter,Infinity,30);
- const upHtml=`<h3>I dag</h3>${todayEv.length?`<ul class="evs">${todayEv.map(e=>row(e,today)).join('')}</ul>`:'<p class="none">I har ingen aftaler i dag.</p>'}
-  <h3>I denne uge</h3>${wk||`<p class="none">${dow===6?'Ugen slutter i dag.':'Ingen flere aftaler i denne uge.'}</p>`}
-  <h3>Den kommende uge</h3>${nwk||'<p class="none">Ingen aftaler i den kommende uge.</p>'}
-  <h3>Kommende aftaler</h3>${later||'<p class="none">Ingen aftaler længere ude endnu.</p>'}`;
- const stat=!urls.length?'':CALBUSY.has(p.id)?'Henter aftaler …':st?`Opdateret kl. ${hm(st.t)}`:'';
- v.innerHTML=`<div class="top"><a class="btn" href="#">‹ Opslagstavlen</a><span class="sp"></span><button class="btn icon" data-act="editpost" data-id="${p.id}" aria-label="Indstillinger for kalenderen">${DOTS}</button></div>
- <article class="sheet calpage" style="${paperVars(p)}">${pinSvg({id:p.id,pin:p.pin||'krom'})}
-  <input class="ttl" data-f="title" value="${esc(p.title)}" aria-label="Kalenderens navn" autocomplete="off">
-  ${!urls.length?`<div class="imperr calnone"><b>Kalenderen er ikke koblet til endnu.</b><br>Tryk på ••• øverst og indsæt jeres kalenderlink.</div>`:''}
-  ${st&&st.err?`<div class="imperr"><b>Kalenderen kunne ikke opdateres.</b><br>${esc(st.err)}</div>`:''}
-  <div class="calbar"><span class="cst">${esc(stat)}</span>${urls.length?`<button class="btn small" data-act="calref">Opdater nu</button>`:''}</div>
-  <div class="calgrid2"><section class="mon"><div class="mh"><button class="btn icon flat" data-act="calmv" data-d="-1" aria-label="Forrige måned">‹</button><h2>${MON[cv.m][0].toUpperCase()+MON[cv.m].slice(1)} ${cv.y}</h2><button class="btn icon flat" data-act="calmv" data-d="1" aria-label="Næste måned">›</button></div>
-   <div class="wd">${['Man','Tir','Ons','Tor','Fre','Lør','Søn'].map(x=>`<span>${x}</span>`).join('')}</div><div class="days">${cells}</div>
-   ${cv.sel!==today?`<h3 class="selh">${esc(dayLabel(cv.sel))}</h3><ul class="evs">${list(cv.sel)}</ul>`:''}</section>
-   <section class="upc">${upHtml}</section></div>
-  <p class="help calhelp">Aftaler oprettes og rettes i Kalender-appen på jeres telefoner. Tavlen henter dem automatisk hvert 10. minut.</p>
- </article><p class="foot"><a class="btn" href="#">‹ Tilbage til opslagstavlen</a></p>`}
 setInterval(()=>{if(document.hidden)return;for(const p of S.posts)if(kindOf(p)==='cal')calRefresh(p,false)},60*1000);
 
 /* ===== Opslag på tavlen (ikke arkiverede) ===== */
 const BP=()=>S.posts.filter(p=>!p.archived);
-const PAGEK=['project','book','sheet','cal','meal'];
+const PAGEK=['project','book','sheet','cal','meal','docs','mem'];
 
 /* ===== Datoer ===== */
 function ymd(d){d=new Date(d);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
@@ -1395,12 +1677,12 @@ const WDN=['Søndag','Mandag','Tirsdag','Onsdag','Torsdag','Fredag','Lørdag'],M
 function relDay(s){const t=today();if(s===t)return 'I dag';if(s===addD(t,1))return 'I morgen';const d=new Date(s+'T12:00:00');return WDN[d.getDay()]}
 
 /* ===== Faste opgaver (gentagelse) ===== */
-const REPS=[['','Nej'],['d','Hver dag'],['w','Hver uge'],['2w','Hver 2. uge'],['m','Hver måned'],['y','Hvert år']];
-const REPTXT={d:'hver dag',w:'hver uge','2w':'hver 2. uge',m:'hver måned',y:'hvert år'};
-function repNext(rep,s){const d=new Date(s+'T12:00:00');if(rep==='d')d.setDate(d.getDate()+1);else if(rep==='w')d.setDate(d.getDate()+7);else if(rep==='2w')d.setDate(d.getDate()+14);else if(rep==='m'){const day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+1);d.setDate(Math.min(day,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()))}else if(rep==='y')d.setFullYear(d.getFullYear()+1);return ymd(d)}
+const REPS=[['','Nej'],['d','Hver dag'],['w','Hver uge'],['2w','Hver 2. uge'],['m','Hver måned'],['q','Hver 3. måned'],['h','Hvert halve år'],['y','Hvert år']];
+const REPTXT={d:'hver dag',w:'hver uge','2w':'hver 2. uge',m:'hver måned',q:'hver 3. måned',h:'hvert halve år',y:'hvert år'};
+function repNext(rep,s){const d=new Date(s+'T12:00:00');if(rep==='d')d.setDate(d.getDate()+1);else if(rep==='w')d.setDate(d.getDate()+7);else if(rep==='2w')d.setDate(d.getDate()+14);else if(rep==='m'||rep==='q'||rep==='h'){const day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+(rep==='q'?3:rep==='h'?6:1));d.setDate(Math.min(day,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()))}else if(rep==='y')d.setFullYear(d.getFullYear()+1);return ymd(d)}
 /* When a repeating item is completed it comes back straight away with the next date */
 function repCheck(l,it){if(!it||!it.rep||!REPTXT[it.rep]||!allDone(l,it))return false;const t=today();let n=repNext(it.rep,it.deadline||t);let g=0;while(n<=t&&g++<800)n=repNext(it.rep,n);
- it.done={};if(it.state)it.state='';it.deadline=n;it.lastDone=t;toast(`Klaret – kommer igen ${fd(n)}`);return true}
+ it.done={};if(it.state)it.state='';it.deadline=n;it.lastDone=t;let who='';if(it.rot){const ns=PEOPLE.filter(x=>!/^(Begge|Alle)$/.test(x));if(ns.length>1){it.owner=ns[(ns.indexOf(it.owner)+1)%ns.length];who=` – nu er det ${it.owner}s tur`}}toast(`Klaret – kommer igen ${fd(n)}${who}`);return true}
 
 /* ===== Nyt siden sidst ===== */
 let SEEN=null,VISIT=null;
@@ -1410,7 +1692,7 @@ function seenOf(pid){const s=seenStore();return s.p[pid]||s._0}
 function markSeen(pid){if(!CLOUD||!USER)return;const s=seenStore();s.p[pid]=Date.now();saveSeen()}
 const isNews=(o,since)=>o&&o._by&&USER&&o._by!==USER.id&&(+o._at||0)>since;
 function newsOf(p,since){if(!CLOUD||!USER)return null;let best=null;const chk=o=>{if(isNews(o,since)&&(!best||o._at>best._at))best=o};chk(p);for(const l of p.lists||[]){chk(l);for(const it of l.items||[])chk(it)}return best}
-function whoName(id){const m=MEMBERS.find(x=>x.user_id===id);return m?m.display_name:'en anden'}
+function whoName(id){if(id==='mail')return 'mailen';const m=MEMBERS.find(x=>x.user_id===id);return m?m.display_name:'en anden'}
 function newsBadge(p){const n=newsOf(p,seenOf(p.id));return n?`<span class="nyt" aria-label="Nyt fra ${esc(whoName(n._by))}">Nyt</span>`:''}
 function itemIsNew(it){return VISIT&&isNews(it,VISIT.prev)}
 function visitTrack(){if(!CLOUD||!USER||!S)return;const c=cur();const id=c?c.id:null;if(VISIT&&VISIT.pid!==id){markSeen(VISIT.pid);VISIT=null}if(c&&!VISIT){VISIT={pid:c.id,prev:seenOf(c.id)};markSeen(c.id)}}
@@ -1443,7 +1725,7 @@ function shopGo(){if(!D||D.type!=='shop')return;const groups=D.groups,sel=$('#sh
  let added=0,skipped=0,target=null,newPost=null;
  mut(()=>{let p,l;if(sel==='new'){newPost=P('Indkøbsliste','white','krom',TPL.ind());S.posts.push(newPost);p=newPost;l=newPost.lists[0]}else{const[pid,lid]=sel.split('|');p=post(pid);l=p&&p.lists.find(x=>x.id===lid)}
   if(!l)return;target=p;const open=new Set(l.items.filter(i=>!allDone(l,i)).map(i=>String(i.title).trim().toLowerCase()));
-  for(const x of picked){if(open.has(x.text.toLowerCase())){skipped++;continue}const it={id:uid(),title:x.text,done:{}};if(l.fields.includes('notes'))it.notes='Til '+x.from;l.items.push(it);open.add(x.text.toLowerCase());added++}});
+  const dist=isShop(p);for(const x of picked){if(open.has(x.text.toLowerCase())||(dist&&onList(p,x.text))){skipped++;continue}const it={id:uid(),title:x.text,done:{}};const tl=dist?autoList(p,guessCat(p,x.text)||'Diverse'):l;if(tl.fields.includes('notes'))it.notes='Til '+x.from;tl.items.push(it);open.add(x.text.toLowerCase());added++}});
  D=null;dlg.close();if(target)toast(`${added} ${added===1?'vare':'varer'} lagt på »${target.title}«${skipped?` (${skipped} stod der allerede)`:''}`)}
 
 /* ===== Madplan ===== */
@@ -1491,6 +1773,8 @@ function searchIndex(){const out=[],add=(text,label,sub,go)=>{if(String(text||''
    if(l.kind==='meal'){for(const m of l.items)add(m.t,m.t,`Madplan · ${relDay(m.date)} ${fd(m.date)}${arc}`,`h|#p-${p.id}`);continue}
    if(l.kind==='sheet'){for(const r of l.items)for(const c of r.c||[])if(c&&!String(c).startsWith('='))add(c,c,`Regneark: ${pt}${arc}`,`h|#p-${p.id}`);continue}
    if(l.kind==='mood'){for(const it of l.items)add(it.title,it.title,`Moodboard i ${pt}${arc}`,`h|#p-${p.id}`);continue}
+   if(l.kind==='docs'){for(const it of l.items)add([it.title,it.cat,it.notes].join(' '),it.title||'Dokument',`${it.cat||'Dokument'} i ${pt}${arc}`,`h|#p-${p.id}`);continue}
+   if(l.kind)continue;
    if(l.name&&!/^(opgaver|indkøb|gaver|liste)$/i.test(l.name))add(l.name,l.name,`Liste i ${pt}${arc}`,`h|#p-${p.id}`);
    for(const it of l.items)add([it.title,it.desc,it.notes,it.owner,it.pickup,...(it.subs||[]).map(x=>x.title+' '+(x.pickup||''))].join(' '),it.title||'Uden navn',`${pt} › ${l.name}${allDone(l,it)?' · klaret':''}${arc}`,`i|${p.id}|${it.id}`)}}
  return out}
@@ -1506,6 +1790,44 @@ function searchGo(go){const[t,a,b]=go.split('|');D=null;dlg.close();
 function openArchive(){const ar=S.posts.filter(p=>p.archived);
  const h=`<div class="dbody"><h2 class="dh">Arkiv</h2>${ar.length?`<ul class="arch">${ar.map(p=>`<li><div><b>${esc(p.title||KINDS[kindOf(p)])}</b><span>${esc(KINDS[kindOf(p)])}</span></div><div class="mbtns">${PAGEK.includes(kindOf(p))?`<a class="btn small" href="#p-${p.id}" data-act="close">Åbn</a>`:''}<button class="btn small dark" data-act="unarch" data-id="${p.id}">Hæng op igen</button></div></li>`).join('')}</ul>`:'<p class="help">Arkivet er tomt. Du kan lægge et opslag i arkivet fra dets indstillinger (•••).</p>'}
  </div><div class="dfoot"><span></span><button class="btn dark" data-act="close">Luk</button></div>`;openDlg(h,{type:'archive'})}
+
+/* ===== Læs min mail: pakker, regninger og aftaler fra indbakken ===== */
+const MAILHOST=[[/@(icloud|me|mac)\.com$/i,'iCloud'],[/@(gmail|googlemail)\.com$/i,'Gmail'],[/@(outlook|hotmail|live|msn)\.(com|dk)$/i,'Outlook'],[/@yahoo\./i,'Yahoo']];
+const mailKind=e=>{const h=MAILHOST.find(([re])=>re.test(e||''));return h?h[1]:''};
+function mailMsg(t,bad){const b=$('#mailmsg');if(b){b.className='pushmsg'+(bad?' bad':'');b.innerHTML=t;b.hidden=!t}}
+const hhmm=iso=>{if(!iso)return'';const d=new Date(iso),td=new Date();return(d.toDateString()===td.toDateString()?'i dag':d.getDate()+'/'+(d.getMonth()+1))+' kl. '+String(d.getHours()).padStart(2,'0')+'.'+String(d.getMinutes()).padStart(2,'0')};
+const MAILHELP=`<details class="mhelp"><summary>Sådan laver du en app-adgangskode</summary>
+ <p><b>iCloud:</b> Gå til <a href="https://account.apple.com" target="_blank" rel="noopener">account.apple.com</a> → Log ind og sikkerhed → App-specifikke adgangskoder → +. Kald den »Opslagstavle«.</p>
+ <p><b>Gmail:</b> Slå totrinsbekræftelse til, og gå til <a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noopener">myaccount.google.com/apppasswords</a>. Kald den »Opslagstavle«.</p>
+ <p>Koden er på 16 tegn. Den kan kun læse mail, og du kan slette den igen når som helst.</p></details>`;
+async function mailMenu(st){const box=$('#mailbox');if(!box)return;
+ if(!st){try{st=await withTimeout(fnCall('laes-mail',{action:'status'}),15000,'Supabase svarede ikke.')}catch(e){box.innerHTML=`<p class="help">${/ikke fundet/.test(e.message)?'Funktionen »laes-mail« er ikke sat op i Supabase endnu. Følg guiden.':esc(e.message)}</p>`;return}}
+ if(!$('#mailbox'))return;
+ if(st.connected){box.innerHTML=`<p class="help">Forbundet til <b>${esc(st.email)}</b>. Appen tjekker indbakken hvert kvarter, sorterer reklamer fra og laver pakker, regninger og aftaler om til punkter på tavlen. Den ændrer, sletter og sender aldrig noget.</p>
+  ${st.today?`<div class="mstat"><span><b>${st.today.imp}</b>vigtige</span><span><b>${st.today.ads}</b>reklamer sorteret fra</span><span><b>${st.today.other}</b>andre</span></div><p class="help" style="margin-top:4px">I dag${st.last_run?' · sidst tjekket '+hhmm(st.last_run):''}</p>`:''}
+  ${fld('Personlige mails og digital post',`<div class="seg">${[['mig','Vis kun for mig'],['fra','Ingen']].map(([v,t])=>`<button type="button" data-act="mailvig" data-v="${v}" class="${(st.vigtige||'mig')===v?'on':''}">${t}</button>`).join('')}</div>`)}
+  ${fld('Mine aftaler (læge, frisør m.m.)',`<div class="seg">${[['kalender','I den fælles kalender under mit navn'],['privat','Kun for mig']].map(([v,t])=>`<button type="button" data-act="mailapt" data-v="${v}" class="${(st.aftaler||'kalender')===v?'on':''}">${t}</button>`).join('')}</div>`)}
+  <p class="help" style="margin:6px 0 0">Pakker og regninger deles altid med husstanden og kommer som påmindelse i kalenderen. Aftaler hos fx læge og frisør kommer i kalenderen under dit navn. Det, der er »kun for mig«, ligger under »Kun for dig« i konvolutten og kan ikke ses af Martin.</p>
+  ${st.last_error?`<p class="pushmsg bad">Sidste forsøg fejlede: ${esc(st.last_error)}</p>`:''}
+  <div class="mbtns"><button class="btn small dark" data-act="mailrun">Tjek nu</button><button class="btn small" data-act="mailoff">Afbryd forbindelsen</button></div><p id="mailmsg" class="pushmsg" hidden></p>`;return}
+ box.innerHTML=`<p class="help">Kobl din mail på, så appen selv finder pakker, der skal afhentes, regninger med en betalingsdato og aftaler hos fx læge og frisør. Den læser kun, og Martin ser kun de punkter, den laver, ikke selve mailene.</p>
+  ${fld('Din mailadresse',`<input id="mailem" type="email" autocomplete="email" placeholder="navn@icloud.com" value="${esc(USER?.email||'')}">`)}
+  ${fld('App-adgangskode (ikke din almindelige adgangskode)',`<input id="mailpw" type="password" autocomplete="off" placeholder="xxxx-xxxx-xxxx-xxxx">`)}
+  <div id="mailhostf" hidden>${fld('IMAP-server (fra din mailudbyder)',`<input id="mailhost" autocomplete="off" placeholder="fx imap.udbyder.dk">`)}</div>
+  ${MAILHELP}
+  <div class="mbtns"><button class="btn small dark" data-act="mailconn">Forbind</button></div><p id="mailmsg" class="pushmsg" hidden></p>`;
+ const em=$('#mailem'),hf=$('#mailhostf'),upd=()=>{hf.hidden=!em.value.includes('@')||!!mailKind(em.value)};em.addEventListener('input',upd);upd()}
+function mailFound(r){mailPrivSoon();const f=[...(r.found||[]),...(r.mine||[])];return f.length?`Fandt ${f.length} ${f.length===1?'ting':'ting'}:<br>${f.map(esc).join('<br>')}`:'Ingen nye vigtige mails, pakker, regninger eller aftaler lige nu. Appen tjekker igen om et kvarter.'}
+async function mailAct(act,btn){if(btn)btn.disabled=true;
+ try{if(act==='mailconn'){const email=$('#mailem').value.trim(),password=$('#mailpw').value,host=($('#mailhost')||{}).value||'';
+   if(!email||!password){mailMsg('Skriv både mailadresse og app-adgangskode.',true);return}
+   mailMsg('Forbinder og læser de seneste 3 dages mails …');const r=await withTimeout(fnCall('laes-mail',{action:'connect',email,password,host:host.trim(),hid:HID}),60000,'Mailserveren svarede ikke i tide. Prøv igen.');
+   await mailMenu(r);mailMsg((r.error?'Forbundet, men læsningen fejlede: '+esc(r.error):'Forbundet! '+mailFound(r)),!!r.error);return}
+  if(act==='mailrun'){mailMsg('Tjekker indbakken …');const r=await withTimeout(fnCall('laes-mail',{action:'run'}),60000,'Mailserveren svarede ikke i tide. Prøv igen.');await mailMenu(r);mailMsg(r.error?'Det fejlede: '+esc(r.error):mailFound(r),!!r.error);return}
+  if(act==='mailvig'){const r=await fnCall('laes-mail',{action:'settings',vigtige:btn.dataset.v});await mailMenu(r);return}
+  if(act==='mailapt'){const r=await fnCall('laes-mail',{action:'settings',aftaler:btn.dataset.v});await mailMenu(r);return}
+  if(act==='mailoff'){const r=await fnCall('laes-mail',{action:'disconnect'});await mailMenu(r);mailMsg('Forbindelsen er afbrudt, og app-adgangskoden er slettet fra Supabase. Slet den også hos din mailudbyder, hvis du ikke skal bruge den igen.');return}}
+ catch(e){mailMsg(esc(e.message||String(e)),true)}finally{if(btn&&btn.isConnected)btn.disabled=false}}
 
 /* ===== Påmindelser (web push) ===== */
 const VAPID_PUBLIC='BDrJTGRQ_-W-uxyFw3tys1OwN5RsnarJ1Iq6mVCDxLyD1AHHumFNj15DqFMePe5PJkDQp0__b0896t6AGT2uLUA';
@@ -1528,6 +1850,319 @@ async function pushMenu(){const box=$('#pushbox');if(!box)return;const st=await 
  const txt={demo:'Påmindelser virker i jeres egen app, når databasen er koblet på.',homescreen:'På iPhone og iPad virker påmindelser kun, når appen er åbnet fra ikonet på hjemmeskærmen.',unsupported:'Denne browser kan ikke vise påmindelser.',denied:'Beskeder er slået fra for appen. Slå dem til under Indstillinger → Notifikationer på telefonen.',on:'Påmindelser er slået til på denne enhed. I får besked kl. 8 om opgaver med frist i dag eller i morgen og om aftensmad, der ikke er handlet ind til.',off:'Få besked på denne enhed om opgaver med frist i dag eller i morgen og om aftensmad, der ikke er handlet ind til.'}[st];
  box.innerHTML=`<p class="help">${txt}</p><p id="pushmsg" class="pushmsg${syncErr?' bad':''}" ${syncErr?'':'hidden'}>${syncErr?esc(syncErr):''}</p><div class="mbtns">${st==='off'?'<button class="btn small dark" data-act="pushon">Slå påmindelser til</button>':''}${st==='on'?'<button class="btn small" data-act="pushtest">Send en prøve</button><button class="btn small" data-act="pushoff">Slå fra</button>':''}</div>`}
 
+/* ===== Familiekalender: ugeoverblik ===== */
+/* Sources: kalenderlinks (p.cals: [{id,url,who}]), importerede .ics-filer (liste 'calfile'), egne aftaler (liste 'calman'), husk-noter (liste 'calnote') */
+function calSources(p){if(Array.isArray(p.cals))return p.cals.filter(s=>s&&/^(webcals?|https?):\/\//i.test(String(s.url||'').trim()));
+ return String(p.calUrls||'').split(/\n+/).map(l=>l.trim()).filter(Boolean).map((l,i)=>{const m=l.match(/^(.+?)\s*[:|]\s*((?:webcals?|https?):\/\/\S+)$/i);return m?{id:'u'+i,url:m[2],who:m[1].trim()}:{id:'u'+i,url:l,who:''}}).filter(s=>/^(webcals?|https?):\/\//i.test(s.url))}
+function calEnsureCals(p){if(!Array.isArray(p.cals)){p.cals=calSources(p).map(s=>({id:uid(),url:s.url,who:s.who}));delete p.calUrls}return p.cals}
+function calSub(p,kind){let l=(p.lists||[]).find(x=>x.kind===kind);if(!l){l={id:uid(),kind,name:kind,fields:[],checks:[],items:[]};p.lists.push(l)}return l}
+function calPeople(p){return String(p.people||'').split(/[,;\n]/).map(s=>s.trim()).filter(Boolean).slice(0,8)}
+const PCOL=['#8a5a4a','#5a6b85','#5d7466','#8a7445','#7a5f7d','#4f7a7a','#7d6a55','#6b5b8a'];
+/* Who is an event for? Source owner first, else a name prefix like "Emilie - ud og spise" or "Emilie og Martin: tandlæge" */
+function calAssign(e,people){if(e.who){const w=people.find(n=>n.toLowerCase()===String(e.who).toLowerCase());return{who:w?[w]:[],title:e.title}}
+ const m=String(e.title||'').match(/^\s*([^:–—-]{1,60}?)\s*[:–—-]\s*(.+)$/);if(m&&people.length){const names=m[1].split(/\s*(?:,|&|\+|\bog\b|\/)\s*/i).map(s=>s.trim()).filter(Boolean);
+  const hit=names.map(n=>people.find(x=>x.toLowerCase()===n.toLowerCase()));if(names.length&&hit.every(Boolean))return{who:[...new Set(hit)],title:m[2].trim()}}
+ return{who:[],title:e.title}}
+const FILEEV=new Map();
+/* Påmindelser fra mailen peger på et punkt (fx en pakke). Når punktet er krydset af, streges påmindelsen ud. */
+function refItem(id){for(const q of S.posts)for(const l of q.lists||[]){const it=(l.items||[]).find(i=>i.id===id);if(it)return{pid:q.id,iid:it.id,done:l.checks&&l.checks.length?allDone(l,it):false}}return null}
+function manualEvents(p,from,to){const l=(p.lists||[]).find(x=>x.kind==='calman'),out=[];if(!l)return out;
+ for(const m of l.items){if(!m.date)continue;const step=m.rep==='w'?7:m.rep==='2w'?14:0,until=m.until||'9999-12-31';let d=m.date,g=0;
+  while(g++<600){const[y,mo,da]=d.split('-').map(Number);let t0,t1,allDay=!m.from;if(allDay){t0=new Date(y,mo-1,da).getTime();t1=addDays(t0,1)}else{const[h,mi]=m.from.split(':').map(Number);t0=new Date(y,mo-1,da,h,mi).getTime();if(m.to){const[h2,mi2]=m.to.split(':').map(Number);t1=new Date(y,mo-1,da,h2,mi2).getTime();if(t1<t0)t1=t0}else t1=t0}
+   if(t0>=to)break;if(t1>=from||t0>=from){const rf=m.ref?refItem(m.ref):null;out.push({t0,t1,allDay,title:m.title||'Aftale',loc:'',who:m.who||'',src:'man',id:m.id,date:d,rem:!!m.ref,ref:rf,done:rf?rf.done:false})}if(!step||d>=until)break;d=addD(d,step);if(d>until)break}}
+ return out}
+/* Faste opgaver med ugedag vises i kalenderoverblikket (hver uge / hver 2. uge) */
+const WDS=[['','Ingen'],['1','Man'],['2','Tir'],['3','Ons'],['4','Tor'],['5','Fre'],['6','Lør'],['7','Søn']];
+function nextWd(wd,from){const d=new Date((from||today())+'T12:00:00');let g=0;while(((d.getDay()+6)%7)+1!==+wd&&g++<8)d.setDate(d.getDate()+1);return ymd(d)}
+function taskEvents(from,to){const out=[],ns=PEOPLE.filter(x=>!/^(Begge|Alle)$/.test(x));
+ for(const q of BP())for(const l of q.lists||[]){if(!l.checks||!l.checks.length)continue;for(const it of l.items||[]){
+  if(!it.wd||(it.rep!=='w'&&it.rep!=='2w'))continue;const step=it.rep==='w'?7:14,anc=it.deadline||nextWd(it.wd);
+  const a=new Date(anc+'T00:00:00').getTime(),k0=Math.max(it.lastDone?-1:0,Math.floor((from-a)/864e5/step));
+  for(let k=k0;k<k0+60;k++){const ds=addD(anc,k*step),t0=new Date(ds+'T00:00:00').getTime();if(t0>=to)break;if(t0<from)continue;
+   let who=it.owner||'';if(it.rot&&ns.length>1&&ns.includes(who))who=ns[((ns.indexOf(who)+k)%ns.length+ns.length)%ns.length];
+   out.push({t0,t1:addDays(t0,1),allDay:true,title:'↻ '+(it.title||'Opgave'),loc:'',who,src:'task',pid:q.id,iid:it.id,done:k<0,date:ds})}}}
+ return out}
+function allEvents(p,from,to){const st=calState(p),srcs=calSources(p),out=[];
+ for(const e of (st&&st.ev)||[])if(e.t1>=from&&e.t0<to)out.push({...e,who:(srcs[e.cal]||{}).who||'',src:'url'});
+ const fl=(p.lists||[]).find(x=>x.kind==='calfile');
+ for(const f of (fl&&fl.items)||[]){const k=f.id+':'+(f.ics||'').length+':'+from;let ev=FILEEV.get(k);if(!ev){try{ev=expandICS(f.ics||'',from,to,0)}catch(e){ev=[]}FILEEV.set(k,ev)}for(const e of ev)out.push({...e,who:f.who||'',src:'file',fname:f.name})}
+ out.push(...manualEvents(p,from,to));
+ try{out.push(...taskEvents(from,to))}catch(e){}
+ const ppl=calPeople(p);for(const e of out){const a=calAssign(e,ppl);e.people=a.who;e.show=a.title}
+ return out.sort((a,b)=>a.t0-b.t0||(b.allDay-a.allDay))}
+function mealHost(p){return S.posts.find(x=>!x.archived&&kindOf(x)==='meal')||p}
+const calWeek={};let CALEV=[];
+function evBtn(e,d,i,ppl,showWho){const col=e.people.length===1?PCOL[ppl.indexOf(e.people[0])%PCOL.length]:'#6d6258';
+ return `<button type="button" class="ev ${e.src==='man'?'man':''} ${e.src==='task'?'task':''} ${e.rem?'rem':''} ${e.done?'done':''}" data-act="calev" data-i="${i}" style="--c:${col}">${e.allDay?'':`<span class="et">${esc(evTime(e,d))}</span>`}<span class="en">${showWho&&e.people.length?`<b>${esc(e.people.join(' & '))}:</b> `:''}${esc(e.show)}</span></button>`}
+function renderCal(p){const v=$('#projv'),st=calState(p),srcs=calSources(p);calRefresh(p,false);
+ const ppl=calPeople(p),td=today(),w0=calWeek[p.id]||(calWeek[p.id]=mondayOf(td)),w0t=new Date(w0+'T00:00:00').getTime(),wEnd=addDays(w0t,7);
+ const later=addDays(wEnd,42),ev=allEvents(p,w0t,later);CALEV=ev;
+ const host=mealHost(p),ml=mealList(host),nl=calSub(p,'calnote');
+ const d6=new Date(addDays(w0t,6));const span=new Date(w0t).getMonth()===d6.getMonth()?`${new Date(w0t).getDate()}.–${d6.getDate()}. ${MON[d6.getMonth()]}`:`${new Date(w0t).getDate()}. ${MONS[new Date(w0t).getMonth()]} – ${d6.getDate()}. ${MONS[d6.getMonth()]}`;
+ const cols=ppl.length?ppl:[''];const N=cols.length;
+ const head=`<div class="wrow whead" style="--n:${N}"><div class="wc wd0"></div>${cols.map((n,i)=>`<div class="wc wph" style="--c:${PCOL[i%PCOL.length]}">${n?esc(n):'Aftaler'}</div>`).join('')}<div class="wc wph">Husk</div><div class="wc wph">Aftensmad</div></div>`;
+ let rows='',cards='';
+ for(let i=0;i<7;i++){const d=addDays(w0t,i),ds=ymd(d),dd=new Date(d),es=ev.map((e,k)=>[e,k]).filter(([e])=>onDay(e,d));
+  const shared=es.filter(([e])=>!e.people.length||!ppl.length),per=n=>es.filter(([e])=>ppl.length&&e.people.includes(n));
+  const note=(nl.items.find(x=>x.date===ds)||{}).t||'',meal=mealOf(ml,ds)||{},isT=ds===td;
+  const noteIn=`<textarea class="calnote" data-date="${ds}" rows="2" placeholder="Husk …" aria-label="Husk ${WDN[dd.getDay()].toLowerCase()}">${esc(note)}</textarea>`;
+  const mealIn=`<div class="wmeal"><input class="mealt" data-host="${host.id}" data-date="${ds}" value="${esc(meal.t||'')}" placeholder="Aftensmad" autocomplete="off" enterkeyhint="done" aria-label="Aftensmad ${WDN[dd.getDay()].toLowerCase()}"><button type="button" class="mk sm ${meal.k?'on':''}" data-act="mealk" data-host="${host.id}" data-date="${ds}" aria-pressed="${!!meal.k}" title="Handlet ind"><span class="cb">${TICK}</span></button></div>`;
+  const addB=(who)=>`<button type="button" class="wadd" data-act="calnew" data-date="${ds}" data-who="${esc(who)}" aria-label="Tilføj aftale${who?' for '+esc(who):''} ${WDN[dd.getDay()].toLowerCase()}">+</button>`;
+  const hasShared=shared.length>0&&ppl.length>0;
+  rows+=`<div class="wrow ${isT?'today':''} ${ds<td?'past':''} ${hasShared?'hs':''}" style="--n:${N}"><div class="wc wday"><b>${WDN[dd.getDay()]}</b><span>${dd.getDate()}. ${MONS[dd.getMonth()]}</span></div>
+   ${hasShared?`<div class="wc wshared" style="grid-column:2 / span ${N}">${shared.map(([e,k])=>evBtn(e,d,k,ppl,false)).join('')}</div>`:''}
+   ${cols.map((n,ci)=>`<div class="wc wp" style="--ci:${ci}">${(ppl.length?per(n):shared).map(([e,k])=>evBtn(e,d,k,ppl,false)).join('')}${addB(n)}</div>`).join('')}
+   <div class="wc wnote" style="grid-column:${N+2}">${noteIn}</div><div class="wc wmealc" style="grid-column:${N+3}">${mealIn}</div></div>`;
+  cards+=`<section class="dcard ${isT?'today':''} ${ds<td?'past':''}"><h4><span>${WDN[dd.getDay()]} ${dd.getDate()}. ${MONS[dd.getMonth()]}${isT?' · i dag':''}</span>${addB('')}</h4>
+   ${es.length?`<div class="dev">${es.map(([e,k])=>evBtn(e,d,k,ppl,true)).join('')}</div>`:''}
+   <div class="drow"><label>Husk</label>${noteIn}</div><div class="drow"><label>Aftensmad</label>${mealIn}</div></section>`}
+ /* Kommende uger */
+ let up='';for(let w=1;w<=6;w++){const a=addDays(w0t,7*w),b=addDays(a,7),es=ev.map((e,k)=>[e,k]).filter(([e])=>e.src!=='task'&&e.t0<b&&e.t1>a);if(!es.length)continue;
+  const days=[];for(const[e,k]of es){const d=Math.max(dayStart(e.t0),a);let g=days.find(x=>x.d===d);if(!g)days.push(g={d,es:[]});g.es.push([e,k])}days.sort((x,y)=>x.d-y.d);
+  up+=`<h3>Uge ${weekNo(ymd(a))}</h3>${days.map(g=>`<h4>${esc(dayLabel(g.d))}</h4><div class="dev">${g.es.map(([e,k])=>evBtn(e,g.d,k,ppl,true)).join('')}</div>`).join('')}`}
+ const stat=!srcs.length?'':CALBUSY.has(p.id)?'Henter aftaler …':st?`Opdateret kl. ${hm(st.t)}`:'';
+ v.innerHTML=`<div class="top"><a class="btn" href="#">‹ Opslagstavlen</a><span class="sp"></span><button class="btn icon" data-act="undo" aria-label="Fortryd seneste ændring">${UNDO}</button><button class="btn icon" data-act="editpost" data-id="${p.id}" aria-label="Indstillinger for kalenderen">${DOTS}</button></div>
+ <article class="sheet calpage wk" style="${paperVars(p)}">${pinSvg({id:p.id,pin:p.pin||'krom'})}
+  <input class="ttl" data-f="title" value="${esc(p.title)}" aria-label="Kalenderens navn" autocomplete="off">
+  ${!ppl.length?`<div class="imperr calnone" style="background:#eef0ea;border-color:#d9ddd3;color:#3f4d3d"><b>Tilføj jeres navne</b> under ••• øverst, så får hver person sin egen kolonne.</div>`:''}
+  ${st&&st.err?`<div class="imperr"><b>Kalenderen kunne ikke opdateres.</b><br>${esc(st.err)}</div>`:''}
+  <div class="calbar"><span class="cst">${esc(stat)}</span><span class="cbtns">${srcs.length?`<button class="btn small" data-act="calref">Opdater</button>`:''}<button class="btn small dark" data-act="calnew" data-date="${td>=w0&&td<=ymd(addDays(w0t,6))?td:w0}">+ Aftale</button></span></div>
+  <div class="wkbar"><button class="btn icon flat" data-act="calwk" data-d="-7" aria-label="Forrige uge">‹</button><div><h2>Uge ${weekNo(w0)}</h2><span>${esc(span)}</span></div><button class="btn icon flat" data-act="calwk" data-d="7" aria-label="Næste uge">›</button></div>
+  ${w0!==mondayOf(td)?`<p class="wkback"><button class="lnk" data-act="calwk" data-d="0">Tilbage til denne uge</button></p>`:''}
+  <div class="wgrid">${head}${rows}</div>
+  <div class="wcards">${cards}</div>
+  <section class="upc wup"><h2>Kommende uger</h2>${up||'<p class="none">Ingen aftaler de næste uger endnu.</p>'}</section>
+  <p class="help calhelp">Aftaler fra jeres kalenderlinks og skemaer hentes automatisk. Starter en aftale med et navn, fx »Emilie - ud og spise«, kommer den i Emilies kolonne; uden navn er den fælles. Aftensmad hænger sammen med jeres madplan.</p>
+ </article><p class="foot"><a class="btn" href="#">‹ Tilbage til opslagstavlen</a></p>`}
+function openCalEv(p,e){if(!e)return;const ppl=calPeople(p);
+ if(e.rem&&e.ref&&findItem(e.ref.pid,e.ref.iid)){openItem(e.ref.pid,e.ref.iid,true);return}
+ if(e.src==='task'){if(findItem(e.pid,e.iid))openItem(e.pid,e.iid,true);return}
+ if(e.src!=='man'){const d=new Date(e.t0);openDlg(`<div class="dbody"><h2 class="dh">${esc(e.show)}</h2><p class="help" style="margin-top:-6px">${esc(dayLabel(e.t0))} · ${esc(evTime(e,dayStart(e.t0)))}${e.people.length?' · '+esc(e.people.join(' & ')):' · Fælles'}</p>${e.loc?`<p>${esc(e.loc)}</p>`:''}<p class="help">${e.src==='file'?`Fra skemaet »${esc(e.fname||'fil')}«. Importér en ny fil for at opdatere det.`:'Fra jeres kalender på telefonen. Ret eller slet aftalen dér, så opdateres den her.'}</p></div><div class="dfoot"><span></span><button class="btn dark" data-act="close">Luk</button></div>`,{type:'calinfo'});return}
+ const l=calSub(p,'calman'),m=l.items.find(x=>x.id===e.id);if(m)openCalForm(p,{...m},true)}
+function openCalForm(p,m,edit){const ppl=calPeople(p);
+ const h=`<div class="dbody"><h2 class="dh">${edit?'Rediger aftale':'Ny aftale'}</h2>
+ ${fld('Hvad',`<input id="cf-title" value="${esc(m.title||'')}" placeholder="Fx Fodbold, Arbejde, Tandlæge" autocomplete="off">`)}
+ ${ppl.length?fld('Hvem',segs('who',[['','Fælles'],...ppl.map(n=>[n,n])],m.who||'')):''}
+ <div class="two">${fld('Dato',`<input id="cf-date" type="date" value="${esc(m.date||today())}">`)}${fld('Gentag',`<select id="cf-rep"><option value="" ${!m.rep?'selected':''}>Nej</option><option value="w" ${m.rep==='w'?'selected':''}>Hver uge</option><option value="2w" ${m.rep==='2w'?'selected':''}>Hver 2. uge</option></select>`)}</div>
+ <div class="two">${fld('Fra kl. (valgfrit)',`<input id="cf-from" type="time" value="${esc(m.from||'')}">`)}${fld('Til kl.',`<input id="cf-to" type="time" value="${esc(m.to||'')}">`)}</div>
+ ${fld('Gentag indtil (valgfrit)',`<input id="cf-until" type="date" value="${esc(m.until||'')}">`)}
+ <p class="help">Brug »Gentag hver uge« til skoleskemaer og faste aktiviteter, der kun findes på papir.</p></div>
+ <div class="dfoot"><span class="fl">${edit?'<button class="btn flat bad" data-act="calevdel">Slet</button>':''}</span><button class="btn dark" data-act="calevsave">${edit?'Gem':'Tilføj'}</button></div>`;
+ openDlg(h,{type:'calform',pid:p.id,m});setTimeout(()=>{if(!edit)$('#cf-title')?.focus()},60)}
+function calFormSave(){if(!D||D.type!=='calform')return;const p=post(D.pid),m=D.m;const title=$('#cf-title').value.trim();if(!title){$('#cf-title').focus();return toast('Skriv hvad aftalen er')}
+ const vals={title,date:$('#cf-date').value||today(),rep:$('#cf-rep').value,from:$('#cf-from').value||'',to:$('#cf-to').value||'',until:$('#cf-until').value||'',who:m.who||''};
+ D=null;dlg.close();mut(()=>{const l=calSub(p,'calman');let x=m.id&&l.items.find(i=>i.id===m.id);if(!x){x={id:uid(),done:{}};l.items.push(x)}Object.assign(x,vals)},m.id?'Aftalen er gemt':'Aftalen er tilføjet')}
+/* Settings in the calendar's ••• dialog */
+function calSettingsHtml(p,isNew){const ppl=calPeople(p);
+ const who=(val,attr)=>`<select ${attr} aria-label="Hvis kalender">${[['','Fælles'],...ppl.map(n=>[n,n])].map(([v,l])=>`<option value="${esc(v)}" ${v===(val||'')?'selected':''}>${esc(l)}</option>`).join('')}</select>`;
+ const srcs=isNew?[]:(Array.isArray(p.cals)?p.cals:calSources(p));const files=isNew?[]:(((p.lists||[]).find(x=>x.kind==='calfile')||{}).items||[]);
+ return fld('Familiens navne (kolonner)',`<input data-k="people" value="${esc(p.people||'')}" placeholder="Fx Emilie, Martin, Ellie" autocomplete="off"><p class="help" style="margin:6px 0 0">Adskil med komma. Aftaler der starter med et navn, fx »Emilie - ud og spise«, kommer i den persons kolonne. Uden navn er de fælles.</p>`)
+ +(isNew?fld('Kalenderlink (kan også tilføjes senere)',`<textarea data-k="calUrls" rows="2" placeholder="webcal://p…-caldav.icloud.com/published/2/…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">${esc(p.calUrls||'')}</textarea>`)
+ :fld('Kalenderlinks',`${srcs.map((s,i)=>`<div class="csrc"><input data-cu="${i}" value="${esc(s.url)}" placeholder="webcal://… eller https://…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Kalenderlink ${i+1}">${who(s.who,`data-cw="${i}"`)}<button type="button" class="btn icon flat" data-act="calsrcdel" data-i="${i}" aria-label="Fjern kalenderlink">✕</button></div>`).join('')}<button type="button" class="btn small" data-act="calsrcadd">+ Tilføj kalenderlink</button><p class="help" style="margin:8px 0 0">Vælg hvem kalenderen tilhører, fx en arbejdskalender eller et skoleskema fra Aula. »Fælles« betyder at navnet i aftalen bestemmer.</p>`)
+  +fld('Importér skema fra fil (.ics)',`${files.map(f=>`<div class="csrc"><span class="fname">${esc(f.name||'Skema')}</span>${who(f.who,`data-fw="${f.id}"`)}<button type="button" class="btn icon flat" data-act="calfiledel" data-id="${f.id}" aria-label="Fjern ${esc(f.name||'skema')}">✕</button></div>`).join('')}<label class="btn small filebtn">Vælg fil …<input type="file" id="calfile" accept=".ics,text/calendar" hidden></label><p class="help" style="margin:8px 0 0">Skoleskemaer og vagtplaner kan ofte hentes som kalenderfil (.ics) eller kalenderlink fra fx Aula, Planday eller arbejdets kalender. Står skemaet kun på papir, så opret aftalerne med »Gentag hver uge«.</p>`))
+ +`<p class="help calhow"><b>Kalenderlink fra iPhone:</b> Kalender → Kalendere → ⓘ ved den delte kalender → slå <b>Offentlig kalender</b> til → <b>Del link …</b> → <b>Kopiér</b>.</p>`}
+
+/* ===== Indkøb: faste varer og swipe for at fjerne ===== */
+const CATS=['Frugt/grønt','Brød/bageri','Køl/mejeri','Kød/fisk','Frost','Kolonial','Drikkevarer','Husholdning','Personlig pleje','Baby/børn','Diverse'];
+function isShop(p){return !!p&&kindOf(p)==='project'&&(/indkøb|handle|supermarked/i.test(p.title||'')||p.lists.some(l=>!l.kind&&CATS.some(c=>norm(c)===norm(l.name))))}
+function catsFor(p){const out=[],seen=new Set();for(const n of [...p.lists.filter(l=>!l.kind).map(l=>l.name),...CATS]){const k=norm(n);if(n&&!seen.has(k)){seen.add(k);out.push(n)}}return out}
+/* ===== Automatisk sortering af varer i kategorier ===== */
+const AUTO_DICT={'Frugt/grønt':'æble|æbler|pære|pærer|banan|bananer|appelsin|appelsiner|clementin|clementiner|mandarin|mandariner|citron|citroner|lime|grapefrugt|vindruer|druer|jordbær|hindbær|blåbær|brombær|solbær|kirsebær|blomme|blommer|fersken|nektarin|abrikos|melon|vandmelon|ananas|mango|kiwi|avocado|avokado|granatæble|figner|dadler|passionsfrugt|kartoffel|kartofler|nye kartofler|bagekartofler|løg|rødløg|forårsløg|skalotteløg|perleløg|porre|porrer|hvidløg|gulerod|gulerødder|agurk|agurker|tomat|tomater|cherrytomater|peberfrugt|peberfrugter|chili|squash|aubergine|broccoli|broccolini|blomkål|rosenkål|hvidkål|rødkål|spidskål|grønkål|savoykål|kål|salat|icebergsalat|hjertesalat|rucola|spinat|babyspinat|feldsalat|selleri|bladselleri|knoldselleri|pastinak|pastinakker|persillerod|rødbede|rødbeder|majskolbe|majskolber|champignon|champignoner|svampe|østershatte|ingefær|persille|basilikum|koriander|dild|purløg|mynte|timian|rosmarin|krydderurter|asparges|sukkerærter|grønne bønner|bønnespirer|radiser|fennikel|artiskok|græskar|hokkaido|sød kartoffel|søde kartofler|frugt|grøntsager|salatmix|rabarber|edamame','Brød/bageri':'brød|rugbrød|franskbrød|toastbrød|sandwichbrød|boller|bolle|rundstykker|rundstykke|baguette|baguettes|flutes|pitabrød|tortilla|tortillas|wraps|knækbrød|croissant|croissanter|wienerbrød|kage|kager|kanelsnegl|kanelsnegle|burgerboller|pølsebrød|hotdogbrød|bagels|surdejsbrød|ciabatta|naan|naanbrød|tebirkes|kringle|lagkagebunde|lagkagebund|grovboller|pitabrød|fladbrød','Køl/mejeri':'mælk|letmælk|minimælk|sødmælk|skummetmælk|kærnemælk|havremælk|sojamælk|mandelmælk|havredrik|yoghurt|græsk yoghurt|skyr|ymer|a38|cremefraiche|creme fraiche|crème fraîche|fløde|piskefløde|madlavningsfløde|kaffefløde|smør|smørbar|bregott|kærgården|margarine|ost|oste|skiveost|revet ost|parmesan|mozzarella|feta|fetaost|hytteost|flødeost|philadelphia|smøreost|cheddar|brie|camembert|halloumi|mascarpone|ricotta|danbo|æg|juice|appelsinjuice|æblejuice|leverpostej|pålæg|skinke|hamburgerryg|rullepølse|spegepølse|salami|kyllingepålæg|hummus|pesto|frisk pasta|gær|pizzadej|butterdej|tærtedej|koldskål|kammerjunkere|tzatziki|dip|smoothie|tofu|rygeost|frikadeller|leverpostej','Kød/fisk':'kød|hakket|hakkekød|hakket oksekød|hakket svinekød|oksekød|svinekød|kalvekød|lammekød|lam|kylling|kyllingebryst|kyllingelår|kyllingeinderfilet|hel kylling|kalkun|kalkunbryst|andebryst|and|flæsk|flæskesteg|stegeflæsk|mørbrad|svinemørbrad|koteletter|medister|bøf|bøffer|entrecote|culotte|roastbeef|steak|oksefilet|fars|bacon|pølser|grillpølser|chorizo|laks|laksefilet|røget laks|torsk|torskefilet|rejer|fisk|fiskefilet|rødspætte|sild|makrel|muslinger|krabbe|hummer|rogn|tun steak|kebab|pulled pork|spareribs|ribben','Frost':'frost|frossen|frosne|frys|frysevarer|is|isvafler|ispinde|pommes frites|pomfritter|fritter|frostgrønt|frosne bær|frosne ærter|ærter|fiskepinde|kartoffelbåde|isterninger|sorbet|pizza|frossen pizza|lasagne|spinat frost|majs frost|wokgrøntsager|grøntsagsblanding|flødeis|sandwichis|kartoffelrösti','Kolonial':'mel|hvedemel|rugmel|grahamsmel|speltmel|durummel|havregryn|müsli|mysli|cornflakes|granola|morgenmadsprodukter|sukker|flormelis|rørsukker|vaniljesukker|bagepulver|natron|kakao|kakaopulver|chokolade|mørk chokolade|pasta|spaghetti|penne|fusilli|makaroni|lasagneplader|tagliatelle|nudler|risnudler|ris|basmati|basmatiris|jasminris|risottoris|grødris|couscous|bulgur|quinoa|linser|røde linser|kikærter|bønner|kidneybønner|sorte bønner|hvide bønner|hakkede tomater|flåede tomater|tomatpuré|tomatsauce|passata|kokosmælk|bouillon|hønsebouillon|grøntsagsbouillon|fond|olie|olivenolie|rapsolie|solsikkeolie|eddike|balsamico|sojasauce|fiskesauce|sweet chili|ketchup|sennep|mayonnaise|remoulade|dressing|salt|peber|krydderi|krydderier|paprika|karry|kanel|spidskommen|oregano|gurkemeje|muskatnød|laurbærblade|honning|syltetøj|marmelade|nutella|peanutbutter|jordnøddesmør|nødder|mandler|cashewnødder|valnødder|hasselnødder|peanuts|rosiner|tørret frugt|chips|slik|vingummi|lakrids|kiks|småkager|digestive|kaffe|kaffebønner|kapsler|te|the|konserves|dåse|tun|makrel i tomat|oliven|kapers|pickles|asier|sirup|gelatine|vanilje|vaniljestang|salsa|tacokrydderi|tacoskaller|tortillachips|popcorn|risengrød|grød|havregrød|majs på dåse|dåsemajs|frø|chiafrø|solsikkekerner|græskarkerner|sesamfrø|kokosmel|marcipan|glasur|rugbrødschips|riskiks|bouillonterninger|tomatketchup|karrypasta|kokos|brunkager|pastasauce','Drikkevarer':'vand|danskvand|sodavand|cola|coca cola|pepsi|faxe kondi|saft|øl|vin|rødvin|hvidvin|rosé|rosévin|cider|champagne|cava|prosecco|energidrik|iste|kildevand|mineralvand|spiritus|gin|vodka|rom|whisky|tonic|alkoholfri|lemonade|mokai|redbull|red bull|kombucha','Husholdning':'opvaskemiddel|opvasketabs|opvasketabletter|opvaskebørste|vaskemiddel|vaskepulver|skyllemiddel|køkkenrulle|toiletpapir|toiletrens|rengøringsmiddel|universalrengøring|klude|karklude|rengøringssvamp|svampeklude|affaldsposer|skraldeposer|poser|fryseposer|husholdningsfilm|plastfilm|alufolie|bagepapir|stearinlys|lys|fyrfadslys|bloklys|batterier|elpærer|lyspære|kaffefilter|kaffefiltre|støvsugerposer|afkalker|toiletblok|brun sæbe|grøn sæbe|klorin|handsker|engangshandsker|servietter|tændstikker|ovnrens|maskinrens|glasrens|kattegrus|hundemad|kattemad|dyrefoder|madpakkeposer|sandwichposer|vatsk|tørretumbler|pletfjerner|afløbsrens|wc rens|wc-rens|gulvsæbe','Personlig pleje':'shampoo|balsam|tandpasta|tandbørste|tandbørster|tandtråd|mundskyl|deodorant|deo|sæbe|håndsæbe|showergel|bodylotion|creme|ansigtscreme|håndcreme|solcreme|bind|tamponer|trusseindlæg|vatrondeller|vatpinde|barberblade|barberskum|skraber|plaster|panodil|ipren|pamol|piller|hovedpinepiller|vitaminer|hårelastikker|læbepomade|makeup|mascara|neglelak|neglefil|hårspray|voks|renseservietter|kontaktlinsevæske','Baby/børn':'bleer|ble|natbleer|vådservietter|babymos|babygrød|modermælkserstatning|sutter|sut|sutteflaske|babyshampoo|skiftelagen|klemmeposer|babymad|grødpulver|zinksalve'};
+const AUTO_KW=(()=>{const m=[];for(const[c,v]of Object.entries(AUTO_DICT))for(const w of v.split('|'))m.push([w,c]);return m.sort((a,b)=>b[0].length-a[0].length)})();
+const AUTO_ALT={'Kød/fisk':['Køl/mejeri','Kød','Fisk'],'Brød/bageri':['Brød','Bageri','Kolonial'],'Drikkevarer':['Drikke','Kolonial','Diverse'],'Personlig pleje':['Pleje','Husholdning','Diverse'],'Baby/børn':['Baby','Diverse'],'Frost':['Frost/is','Frys'],'Kolonial':['Diverse'],'Køl/mejeri':['Køl','Mejeri']};
+function itemCore(t){return String(t||'').toLowerCase().replace(/\(.*?\)/g,' ').replace(/^\s*[\d.,/½¼¾-]+\s*(g|gr|kg|ml|cl|dl|l|stk|pk|pkt|ps|ds|bdt|tsk|spsk|fed|pakke|pakker|pose|poser|dåse|dåser|glas|flaske|flasker|bakke|bakker|net|liter)?\.?\s+/,'').replace(/\s+x\s*\d+$|\s+\d+\s*(stk|pk)?$/,'').replace(/[^a-zæøåéèüöä0-9 -]/g,' ').replace(/\s+/g,' ').trim()}
+function guessCat(p,title){const c=itemCore(title);if(!c)return null;const memo=(p&&p.catMemo)||{};if(memo[c])return memo[c];
+ for(const x of (p&&p.staples)||[])if(itemCore(x.t)===c&&x.cat)return x.cat;
+ const words=c.split(/[ -]/);
+ for(const[w,cat]of AUTO_KW){if(w.length<=3){if(words.includes(w))return cat}else if(w.includes(' ')?c.includes(w):words.some(x=>x.includes(w)))return cat}
+ return null}
+function autoList(p,cat){cat=cat||'Diverse';let l=catList(p,cat);if(l)return l;const hasCats=p.lists.some(z=>!z.kind&&!z.auto&&CATS.some(c=>norm(c)===norm(z.name)));
+ if(hasCats)for(const a of [...(AUTO_ALT[cat]||[]),'Diverse']){const z=catList(p,a);if(z)return z}
+ const tpl=p.lists.find(z=>!z.kind);l=L(cat,'Vare',tpl?tpl.fields.filter(x=>x!=='state'&&x!=='deadline'):['owner','notes'],tpl?tpl.checks.map(c=>c.label):['Købt'],[]);l.auto=true;
+ const ord=n=>{const i=CATS.findIndex(c=>norm(c)===norm(n));return i<0?99:i},idx=p.lists.findIndex(z=>!z.kind&&ord(z.name)>ord(cat)&&ord(z.name)<99);
+ if(idx>=0)p.lists.splice(idx,0,l);else{const mi=p.lists.findIndex(z=>z.kind==='mood');if(mi>=0)p.lists.splice(mi,0,l);else p.lists.push(l)}return l}
+function autoAdd(p,raw){const names=String(raw).split(/\s*[,;\n]\s*|\s+og\s+(?=[a-zæøå])/i).map(x=>x.trim()).filter(Boolean),res=[];
+ mut(()=>{for(const t of names){if(onList(p,t)){res.push(t+' står der allerede');continue}const cat=guessCat(p,t)||'Diverse',l=autoList(p,cat);l.items.push({id:uid(),title:t[0].toUpperCase()+t.slice(1),done:{}});res.push(t+' → '+l.name)}});
+ toast(res.join(' · '))}
+function memoCat(p,title,cat){const c=itemCore(title);if(!c||!cat)return;p.catMemo=p.catMemo||{};p.catMemo[c]=cat}
+function catList(p,cat){return p.lists.find(l=>!l.kind&&norm(l.name)===norm(cat))}
+function onList(p,title){const t=norm(title);for(const l of p.lists){if(l.kind)continue;for(const i of l.items)if(norm(i.title)===t&&!allDone(l,i))return l}return null}
+function openStaples(p,edit){const st=p.staples||[];const groups=catsFor(p).map(c=>({c,xs:st.filter(x=>norm(x.cat)===norm(c))})).filter(g=>g.xs.length);
+ const h=`<div class="dbody"><h2 class="dh">Faste varer</h2><p class="help" style="margin-top:-6px">${edit?'Tryk ✕ for at fjerne en fast vare.':'Tryk på en vare for at lægge den på listen under den rigtige kategori.'}</p>
+ ${groups.length?groups.map(g=>`<h3 class="lab shg">${esc(g.c)}</h3><div class="stp">${g.xs.map(x=>{const on=!!onList(p,x.t);return `<button type="button" class="chip stc ${on?'on':''}" data-act="${edit?'stapledel':'stapleadd'}" data-id="${x.id}" aria-label="${edit?'Fjern':'Læg på listen:'} ${esc(x.t)}">${edit?'✕ ':on?'✓ ':'+ '}${esc(x.t)}</button>`}).join('')}</div>`).join(''):'<p class="help">I har ingen faste varer endnu. Tilføj dem herunder, eller tryk »Gem som fast vare« på en vare i listen.</p>'}
+ <h3 class="lab shg">Ny fast vare</h3><div class="stnew"><input id="stn" placeholder="Fx Opvaskemiddel" autocomplete="off" enterkeyhint="done"><select id="stc" aria-label="Kategori">${catsFor(p).map(c=>`<option>${esc(c)}</option>`).join('')}</select><button type="button" class="btn small dark" data-act="staplenew">Tilføj</button></div>
+ </div><div class="dfoot"><button class="btn flat" data-act="staples" data-edit="${edit?'':'1'}">${edit?'Færdig med at redigere':'Rediger'}</button><button class="btn dark" data-act="close">Luk</button></div>`;
+ openDlg(h,{type:'staples',pid:p.id,edit:!!edit})}
+function stapleToList(p,x){let l=catList(p,x.cat);if(onList(p,x.t))return toast(`${x.t} står allerede på listen`);
+ mut(()=>{if(!l){const tpl=p.lists.find(z=>!z.kind);l=L(x.cat,'Vare',tpl?[...tpl.fields]:['owner','notes'],tpl?tpl.checks.map(c=>c.label):['Købt'],[]);p.lists.push(l)}l.items.push({id:uid(),title:x.t,done:{}})});toast(`${x.t} → ${l.name}`)}
+/* Swipe a shopping item to the left to remove it */
+let sw=null,swJust=false;
+document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;const li=e.target.closest('#projv section.list.shop li.it[data-i]');if(!li||e.target.closest('input,a'))return;sw={li,x:e.clientX,y:e.clientY,dx:0,on:false,dead:false}},true);
+window.addEventListener('pointermove',e=>{const s=sw;if(!s||s.dead)return;const dx=e.clientX-s.x,dy=e.clientY-s.y;
+ if(!s.on){if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){s.dead=true;return}if(dx<-12&&Math.abs(dx)>Math.abs(dy)*1.3){s.on=true;if(typeof ldrag!=='undefined'&&ldrag){clearTimeout(ldrag.t);ldrag=null}
+  const ul=s.li.parentElement;ul.style.position='relative';const bg=document.createElement('div');bg.className='swbg';bg.innerHTML='<span>Fjern</span>';bg.style.top=s.li.offsetTop+'px';bg.style.height=s.li.offsetHeight+'px';ul.insertBefore(bg,s.li);s.bg=bg;s.li.classList.add('swiping')}else return}
+ s.dx=Math.min(0,dx);s.li.style.transform=`translateX(${s.dx}px)`;s.bg.classList.toggle('arm',s.dx<-Math.min(110,s.li.offsetWidth*.33));e.preventDefault()},{passive:false});
+function swEnd(){const s=sw;sw=null;if(!s||!s.on)return;swJust=true;setTimeout(()=>swJust=false,350);const li=s.li,arm=s.dx<-Math.min(110,li.offsetWidth*.33);
+ li.style.transition='transform .2s ease';if(arm){li.style.transform='translateX(-110%)';setTimeout(()=>{const p=cur(),id=li.dataset.i;const l=p&&p.lists.find(x=>x.id===li.dataset.l);const it=l&&l.items.find(i=>i.id===id);if(it)mut(()=>{l.items=l.items.filter(i=>i!==it)},`${it.title||'Varen'} er fjernet`);else render()},180)}
+ else{li.style.transform='';setTimeout(()=>{li.style.transition='';li.classList.remove('swiping');s.bg&&s.bg.remove()},220)}}
+window.addEventListener('pointerup',swEnd);window.addEventListener('pointercancel',swEnd);
+document.addEventListener('touchmove',e=>{if(sw&&sw.on)e.preventDefault()},{passive:false});
+document.addEventListener('click',e=>{if(swJust&&e.target.closest('#projv li.it')){e.preventDefault();e.stopPropagation()}},true);
+
+/* ===== Fødselsdage ===== */
+function nextBday(s){const m=String(s||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!m)return null;const by=+m[1],mo=+m[2]-1,da=+m[3],t=new Date();t.setHours(0,0,0,0);
+ let y=t.getFullYear(),d=new Date(y,mo,Math.min(da,new Date(y,mo+1,0).getDate()));if(d<t){y++;d=new Date(y,mo,Math.min(da,new Date(y,mo+1,0).getDate()))}
+ const days=Math.round((d-t)/864e5),age=by<y&&by>1900?y-by:null;return{d,days,age}}
+function bdayChip(it){const n=nextBday(it.bday);if(!n)return '';return `<span class="chip bday ${n.days<=7?'soon':''}">🎂 ${n.d.getDate()}. ${MONS[n.d.getMonth()]}${n.age?` · ${n.days===0?'fylder':'bliver'} ${n.age}`:''} · ${n.days===0?'i dag!':n.days===1?'i morgen':'om '+n.days+' dage'}</span>`}
+function bdayLine(p){if(kindOf(p)!=='project')return '';let best=null;for(const l of p.lists){if(l.kind||!l.fields.includes('bday'))continue;for(const it of l.items){const n=nextBday(it.bday);if(n&&(!best||n.days<best.n.days))best={it,n}}}
+ return best?`<span class="money">Næste: ${esc(best.it.title)} ${best.n.days===0?'i dag':best.n.days===1?'i morgen':best.n.d.getDate()+'. '+MONS[best.n.d.getMonth()]}${best.n.age?' ('+best.n.age+')':''}</span>`:''}
+
+function isBdayPost(p){return (p.lists||[]).some(l=>!l.kind&&l.fields.includes('bday'))}
+function bdayList(p){const out=[];for(const l of p.lists||[]){if(l.kind||!l.fields.includes('bday'))continue;for(const it of l.items){const n=nextBday(it.bday);if(n)out.push({it,n})}}return out.sort((a,b)=>a.n.days-b.n.days)}
+function flagsSvg(w){const n=Math.max(4,Math.round((w-20)/27)),sag=11;let fl='';const R=rng(7);
+ for(let i=0;i<n;i++){const t=(i+.5)/n,x=8+(w-16)*t,y=4+sag*4*t*(1-t),rot=(t-.5)*-24+(R()*6-3),j=()=>((R()-.5)*1.2).toFixed(1);
+  fl+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(1)})"><path d="M${-8+ +j()} ${j()} Q0 ${-1+ +j()} ${8+ +j()} ${j()} L${7.6+ +j()} ${11+ +j()} L0 ${15.5+ +j()} L${-7.6+ +j()} ${11+ +j()}Z" fill="${WR}"/><path d="M-2.8 .2 Q-3 7 -2.9 14.6 M-7.8 5.6 Q0 5.2 7.8 5.4" stroke="#fbfaf6" stroke-width="2.2" stroke-linecap="round" fill="none" opacity=".95"/></g>`}
+ return `<svg class="flags" viewBox="0 0 ${w} 32" aria-hidden="true"><g filter="url(#wcx)"><path d="M1 3 Q${w/2} ${3+sag*2} ${w-1} 3" fill="none" stroke="#8a6a4a" stroke-width="1.1" stroke-linecap="round"/>${fl}</g></svg>`}
+function bdayBoardHtml(p,t,rot,r,fast){const bl=bdayList(p).slice(0,7);
+ return `<div class="paper bstrip" style="--rot:${rot}deg;--d:${(-r('d')).toFixed(2)}s">${flagsSvg(150)}<span class="bk">${esc(p.title||'Fødselsdage')}</span>
+ <ul>${bl.map(({it,n})=>`<li class="${n.days<=7?'soon':''}"><span class="bd">${n.d.getDate()}/${n.d.getMonth()+1}</span><span class="bn">${esc(it.title)}${n.age?` <small>${n.age}</small>`:''}</span></li>`).join('')||'<li class="none">Tilføj fødselsdage</li>'}</ul>${fast}</div>`}
+/* ===== Dokumentskuffe ===== */
+const DOCCATS=['Garanti','Kvittering','Forsikring','Brugsanvisning','Kontrakt','Andet'];
+const docFilter={};
+function docList(p){let l=(p.lists||[]).find(x=>x.kind==='docs');if(!l){l={id:uid(),kind:'docs',name:'Dokumenter',fields:[],checks:[],items:[]};p.lists.push(l)}return l}
+function docSoon(it){if(!it.until)return null;const d=Math.round((new Date(it.until+'T12:00:00')-new Date(today()+'T12:00:00'))/864e5);return d}
+function folderSvg(){const K='#c9a676',KD='#b48d5a';return `<svg class="fsvg" viewBox="0 0 240 190" preserveAspectRatio="none" aria-hidden="true"><g filter="url(#wcs)">
+ <path d="M4 22 Q4 16 10 16 L18 16 Q20 4 28 4 L92 4 Q100 4 102 14 L232 15 Q237 15 237 21 L236 184 Q236 188 231 188 L9 188 Q4 188 4 183Z" fill="${KD}" fill-opacity=".92"/>
+ <path d="M16 24 L222 21 L224 92 L18 96Z" fill="#f7f2e8" transform="rotate(-2.2 120 60)"/>
+ <path d="M14 30 L228 28 L226 96 L16 98Z" fill="#fbf8f1" transform="rotate(1.6 120 60)"/>
+ <path d="M2 50 Q2 44 8 44 L232 43 Q238 43 238 49 L237 183 Q237 188 232 188 L8 188 Q3 188 3 183Z" fill="${K}" fill-opacity=".95"/>
+ <path d="M10 52 Q120 49 230 51" stroke="#e2cba3" stroke-width="1.4" fill="none" opacity=".7"/></g></svg>`}
+function docsBoardHtml(p,t,rot,r,fast){const l=(p.lists||[]).find(x=>x.kind==='docs'),n=l?l.items.length:0,soon=l?l.items.filter(i=>{const d=docSoon(i);return d!=null&&d>=0&&d<=60}).length:0;
+ return `<div class="folder" style="--rot:${rot}deg;--d:${(-r('d')).toFixed(2)}s">${folderSvg()}<div class="ffront"><div class="flabel"><span class="bk">Arkiv</span><h3>${t||'Dokumenter'}</h3></div></div>${fast}</div>`}
+function docThumb(f){return f&&/^image\//.test(f.type||'image/jpeg')?`<img data-path="${esc(f.path)}" src="${esc(imgSrc(f.path))}" alt="">`:`<span class="pdf">PDF</span>`}
+function renderDocs(p){const v=$('#projv'),l=docList(p),flt=docFilter[p.id]||'';
+ const its=l.items.filter(i=>!flt||i.cat===flt).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+ v.innerHTML=`<div class="top"><a class="btn" href="#">‹ Opslagstavlen</a><span class="sp"></span><button class="btn icon" data-act="undo" aria-label="Fortryd seneste ændring">${UNDO}</button><button class="btn icon" data-act="editpost" data-id="${p.id}" aria-label="Rediger dokumentskuffen">${DOTS}</button></div>
+ <article class="sheet docpage" style="${paperVars(p)}">${pinSvg({id:p.id,pin:p.pin||'krom'})}
+  <input class="ttl" data-f="title" value="${esc(p.title)}" aria-label="Navn" autocomplete="off">
+  <div class="docbar"><div class="seg dflt">${[['','Alle'],...DOCCATS.map(c=>[c,c])].map(([v,lab])=>`<button type="button" data-act="docflt" data-v="${esc(v)}" class="${flt===v?'on':''}">${esc(lab)}</button>`).join('')}</div><button class="btn small dark" data-act="docnew">+ Tilføj dokument</button></div>
+  <div class="docs">${its.map(i=>{const d=docSoon(i),f=(i.files||[])[0];return `<button type="button" class="doc" data-act="docopen" data-i="${i.id}"><span class="dth">${f?docThumb(f):'<span class="pdf">—</span>'}</span><span class="dtx"><b>${esc(i.title||'Uden navn')}</b><small>${esc(i.cat||'Andet')}${i.date?' · '+fd(i.date):''}${(i.files||[]).length>1?' · '+i.files.length+' filer':''}</small>${d!=null?`<small class="${d<0?'exp':d<=60?'soon':''}">${d<0?'Udløbet '+fd(i.until):'Gælder til '+fd(i.until)+(d<=60?' · om '+d+' dage':'')}</small>`:''}</span></button>`}).join('')||'<p class="none">Ingen dokumenter her endnu. Tryk »+ Tilføj dokument« og tag et billede af kvitteringen eller garantibeviset.</p>'}</div>
+  <p class="help">Gem kvitteringer, garantibeviser, forsikringer og brugsanvisninger som billede eller PDF. Sæt en udløbsdato, så får I en påmindelse 30 dage før.</p>
+ </article><p class="foot"><a class="btn" href="#">‹ Tilbage til opslagstavlen</a></p>`;hydrateImgs()}
+function openDoc(pid,iid){const p=post(pid),l=docList(p),it=l.items.find(i=>i.id===iid);if(!it)return;
+ const h=`<div class="dbody"><p class="kick">${esc(p.title)}</p>
+ ${fld('Navn',`<input data-k="title" value="${esc(it.title||'')}" placeholder="Fx Opvaskemaskine – kvittering" autocomplete="off">`)}
+ ${fld('Kategori',segs('cat',DOCCATS.map(c=>[c,c]),it.cat||'Andet'))}
+ <div class="two">${fld('Dato',`<input type="date" data-k="date" value="${esc(it.date||'')}">`)}${fld('Udløber / garanti til',`<input type="date" data-k="until" value="${esc(it.until||'')}">`)}</div>
+ ${fld('Filer',`<div class="dfiles">${(it.files||[]).map((f,i)=>`<div class="dfile"><button type="button" class="dth" data-act="docview" data-i="${i}" aria-label="Åbn ${esc(f.name||'fil')}">${docThumb(f)}</button><button type="button" class="btn icon flat" data-act="docfdel" data-i="${i}" aria-label="Fjern fil">✕</button></div>`).join('')}<label class="dfile add"><input type="file" id="docin" accept="image/*,application/pdf" multiple hidden>+ Foto eller PDF</label></div>`)}
+ ${fld('Noter',`<textarea data-k="notes" rows="3" placeholder="Fx købt i Elgiganten, serienummer …">${esc(it.notes||'')}</textarea>`)}
+ </div><div class="dfoot"><button class="btn flat bad" data-act="docdel">Slet</button><button class="btn dark" data-act="close">Færdig</button></div>`;
+ openDlg(h,{type:'doc',pid,iid,obj:()=>docList(post(pid)).items.find(i=>i.id===iid)});hydrateImgs()}
+async function storeDoc(file){if(/^image\//.test(file.type)){const c=await shrinkCanvasMax(file,2400);if(!CLOUD)return{path:c.toDataURL('image/jpeg',.82),type:'image/jpeg',name:file.name};
+  const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.85)),path=`${HID}/docs/${uid()}.jpg`;const{error}=await sb.storage.from('billeder').upload(path,blob,{contentType:'image/jpeg'});if(error)throw error;URLS.set(path,URL.createObjectURL(blob));return{path,type:'image/jpeg',name:file.name}}
+ if(file.type!=='application/pdf')throw new Error('Kun billeder og PDF-filer kan gemmes.');if(file.size>10*1024*1024)throw new Error('PDF-filen er for stor (højst 10 MB).');
+ if(!CLOUD){if(file.size>1.5e6)throw new Error('PDF-filen er for stor til demo-tilstand.');const u=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(file)});return{path:u,type:'application/pdf',name:file.name}}
+ const path=`${HID}/docs/${uid()}.pdf`;const{error}=await sb.storage.from('billeder').upload(path,file,{contentType:'application/pdf'});if(error)throw new Error(/mime|type/i.test(error.message)?'Supabase tillader ikke PDF endnu. Kør SQL-opdateringen fra vejledningen.':error.message);return{path,type:'application/pdf',name:file.name}}
+async function shrinkCanvasMax(file,max){const url=URL.createObjectURL(file);try{const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});const s=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*s);c.height=Math.round(img.naturalHeight*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c}finally{URL.revokeObjectURL(url)}}
+async function docView(f){if(!f)return;let url=f.path;if(/^data:/.test(url)){const b=await (await fetch(url)).blob();url=URL.createObjectURL(b)}else if(sb){const{data,error}=await sb.storage.from('billeder').createSignedUrl(f.path,3600);if(error)return toast('Filen kunne ikke åbnes');url=data.signedUrl}
+ const w=window.open(url,'_blank');if(!w)location.href=url}
+
+/* ===== Offline: gem en kopi af tavlen på enheden ===== */
+let OFFLINE=false,offT=0;
+function offSave(){clearTimeout(offT);offT=setTimeout(()=>{if(!CLOUD||!HID||!USER||!READY)return;try{localStorage.setItem('opslag-offline',JSON.stringify({uid:USER.id,hid:HID,S,synced:[...synced],members:MEMBERS,hhs:HHS,t:Date.now()}))}catch(e){}},800)}
+function offLoad(user){try{const o=JSON.parse(localStorage.getItem('opslag-offline')||'null');if(!o||o.uid!==user.id||!o.S)return false;
+ USER=user;HID=o.hid;HHS=o.hhs||[];setMembers(o.members||[]);S=o.S;synced=new Map(o.synced||[]);pushed=new Map();hist=[];OFFLINE=true;READY=true;showGate(null);render();syncState('offline');return true}catch(e){return false}}
+async function goOnline(){if(!OFFLINE||!CLOUD||!sb)return;try{const{data:{user}}=await sb.auth.getUser();if(!user)return;USER=user;OFFLINE=false;subscribe();await flush();await resync()}catch(e){}}
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+
+/* ===== Skabeloner: rengøring og vedligeholdelse ===== */
+function tplRepeat(name,label,checks,rows,rot){const t=today();return L(name,label,['owner','deadline','notes'],checks,rows.map(([title,rep,off,notes])=>[title,{rep,deadline:addD(t,off||0),...(rot?{rot:true}:{}),...(notes?{notes}:{})}]))}
+const TPL_CLEAN=()=>[
+ tplRepeat('Hver uge','Opgave',['Klaret'],[['Støvsuge','w',1],['Vaske gulve','w',2],['Gøre badeværelset rent','w',3],['Skifte håndklæder','w',4],['Tørre støv af','w',5],['Tømme skraldespande og pant','w',6]],true),
+ tplRepeat('Hver 2. uge','Opgave',['Klaret'],[['Skifte sengetøj','2w',3],['Gøre ovn og komfur rent','2w',8],['Vaske dørmåtter og tæpper','2w',10]],true),
+ tplRepeat('Hver måned','Opgave',['Klaret'],[['Gøre køleskabet rent','m',12],['Afkalke elkedel og kaffemaskine','m',14],['Vaske emhættefilter','m',16],['Pudse spejle og glasdøre','m',18],['Rense afløb i bad og køkken','m',20]],true)];
+const TPL_MAINT=()=>[
+ tplRepeat('Løbende','Opgave',['Udført'],[['Teste røgalarmer','m',7,'Tryk på testknappen'],['Rense filter i opvaskemaskinen','m',10],['Køre vaskemaskinen på 90 grader uden tøj','m',21],['Rense filter i emhætten','q',30]]),
+ tplRepeat('Hvert halve år','Opgave',['Udført'],[['Rense tagrender og nedløb','h',60],['Rense ventilationsriste','h',45],['Tjekke vandlåse og afløb','h',75]]),
+ tplRepeat('Hvert år','Opgave',['Udført'],[['Skifte batteri i røgalarmer','y',90],['Service på fyr eller varmepumpe','y',120,'Book i god tid før fyringssæsonen'],['Udlufte radiatorer','y',270,'Gøres bedst i september'],['Efterse fuger i bad og køkken','y',150],['Tjekke brandslukker og brandtæppe','y',180],['Smøre hængsler og låse','y',200]])];
+
+/* ===== Indkøbsliste som smal notesblok ===== */
+function shopOpen(p){return p.lists.filter(l=>!l.kind).flatMap(l=>l.items.filter(i=>!allDone(l,i)))}
+function padBoardHtml(p,t,rot,r){const xs=shopOpen(p),more=xs.length-10;
+ return `<div class="paper padb" style="--rot:${rot}deg;--d:${(-r('d')).toFixed(2)}s"><i class="padtop"></i><span class="bk">${t||'Indkøb'}</span>
+ <ul>${xs.length?xs.slice(0,10).map(i=>`<li>${esc(i.title)}</li>`).join(''):'<li class="none">Listen er tom</li>'}</ul>${more>0?`<span class="more">+ ${more} mere</span>`:''}</div>`}
+
+/* ===== Rejser og drømme ===== */
+const TPL_TRAVEL=()=>{const t=today(),a=L('Planlagte rejser','Rejse',['desc','deadline','budget','link','notes'],['Planlagt','Booket','Pakket'],[]),
+ b=L('Drømme og idéer','Drøm',['desc','budget','link','notes'],['Oplevet'],[['Se nordlys',{desc:'Fx Tromsø eller Lofoten i februar'}],['Roadtrip langs Amalfikysten'],['En uge i en hytte uden net']]),
+ c=L('Pakkeliste','Ting',['owner'],['Pakket'],[['Pas og sundhedskort'],['Opladere og powerbank'],['Toiletartikler'],['Medicin'],['Solcreme og solbriller'],['Rejseforsikring tjekket'],['Udskrift af billetter og bookinger']]);
+ a.travel=b.travel=c.travel=true;b.dream=true;return[a,b,c,MOOD()]};
+function isTravelPost(p){return (p.lists||[]).some(l=>l.travel)}
+function travelNext(p){const td=today(),out=[];for(const l of p.lists||[])if(l.travel&&l.fields.includes('deadline'))for(const it of l.items)if(it.deadline&&(it.home||it.deadline)>=td)out.push(it);
+ return out.sort((a,b)=>a.deadline.localeCompare(b.deadline))[0]||null}
+function daysTo(ds){return Math.round((new Date(ds+'T12:00:00')-new Date(today()+'T12:00:00'))/864e5)}
+function stampSvg(){return `<svg class="stamp" viewBox="0 0 64 78" aria-hidden="true"><defs><mask id="stm"><rect width="64" height="78" fill="#fff"/>${Array.from({length:8},(_,i)=>`<circle cx="${4+i*8}" cy="0" r="2.6"/><circle cx="${4+i*8}" cy="78" r="2.6"/>`).join('')}${Array.from({length:10},(_,i)=>`<circle cx="0" cy="${3.5+i*7.9}" r="2.6"/><circle cx="64" cy="${3.5+i*7.9}" r="2.6"/>`).join('')}</mask></defs>
+ <g mask="url(#stm)"><rect width="64" height="78" fill="#fbf9f4"/></g><g filter="url(#wc)"><rect x="6" y="6" width="52" height="56" fill="#dfe8ee"/><circle cx="42" cy="22" r="7" fill="#e0b77a" opacity=".9"/><path d="M6 52 L20 30 L29 42 L37 33 L58 54 L58 62 L6 62Z" fill="#8aa3b8"/><path d="M6 55 Q20 51 32 55 T58 54 L58 62 L6 62Z" fill="#6f8ea5"/></g>
+ <text x="32" y="72" text-anchor="middle" font-family="Jost,sans-serif" font-size="6.5" letter-spacing="1.2" fill="#8b6c55">DANMARK</text></svg>`}
+function postmarkSvg(){return `<svg class="pmark" viewBox="0 0 90 44" aria-hidden="true"><g filter="url(#wcx)" fill="none" stroke="#8a6a4a" stroke-width="1.1" opacity=".55"><circle cx="22" cy="22" r="18"/><circle cx="22" cy="22" r="13"/>${[10,17,24,31].map(y=>`<path d="M44 ${y} q6 -4 12 0 t12 0 t12 0 t9 0"/>`).join('')}</g><text x="22" y="24.5" text-anchor="middle" font-family="Jost,sans-serif" font-size="6" letter-spacing=".8" fill="#8a6a4a" opacity=".7">${new Date().getFullYear()}</text></svg>`}
+/* ===== Fra mailen: lille konvolut med et brev, der stikker op ===== */
+function envOpen(p){return [...p.lists.filter(l=>!l.kind).flatMap(l=>l.items.filter(i=>!allDone(l,i))),...MAILP.filter(m=>!m.done)]}
+/* Private fund fra mailen: ligger i tabellen mail_private, som kun ejeren kan læse */
+let MAILP=[],mailPT=null;
+async function mailPrivLoad(){if(!CLOUD||!sb||!USER)return;try{const{data,error}=await sb.from('mail_private').select('*').eq('household_id',HID).order('created_at',{ascending:false}).limit(100);if(error)return;
+ const k=JSON.stringify(data);if(k!==JSON.stringify(MAILP)){MAILP=data||[];scheduleRender()}}catch(e){}}
+function mailPrivSoon(){clearTimeout(mailPT);mailPT=setTimeout(mailPrivLoad,1500)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)mailPrivSoon()});
+const PRIVICON={aftale:'📅',besked:'✉️',post:'🏛️'};
+function privHtml(){if(!CLOUD)return'';const xs=MAILP;
+ return `<section class="list privl"><div class="lh"><h2>Kun for dig</h2></div><p class="help">Personlige mails og digital post. ${esc(MEMBERS.filter(x=>x.user_id!==USER?.id).map(x=>x.display_name).join(' og ')||'De andre')} kan ikke se dem.</p>
+ ${xs.length?`<ul class="items">${xs.map(m=>`<li class="pvi ${m.done?'done':''}"><button class="pvck" data-act="privdone" data-v="${esc(m.id)}" aria-label="Klaret">${m.done?'✓':''}</button>
+  <div class="pvb"><b>${PRIVICON[m.kind]||'✉️'} ${esc(m.title)}</b><small>${[m.date&&m.kind==='aftale'?fd(m.date)+(m.time?' kl. '+m.time.replace(':','.'):''):'',m.place||'',m.kind!=='aftale'&&m.sender?esc(m.sender):''].filter(Boolean).map(x=>x).join(' · ')}</small></div>
+  <button class="pvx" data-act="privdel" data-v="${esc(m.id)}" aria-label="Fjern">×</button></li>`).join('')}</ul>`:'<p class="help" style="font-style:italic">Intet lige nu.</p>'}</section>`}
+async function privAct(act,id){const m=MAILP.find(x=>x.id===id);if(!m)return;
+ if(act==='privdone'){m.done=!m.done;scheduleRender();await sb.from('mail_private').update({done:m.done}).eq('id',id)}
+ if(act==='privdel'){MAILP=MAILP.filter(x=>x.id!==id);scheduleRender();await sb.from('mail_private').delete().eq('id',id)}}
+function envSvg(){return `<svg class="envs" viewBox="0 0 200 134" aria-hidden="true">
+ <rect x="3" y="3" width="194" height="128" rx="7" fill="#fffdf8"/>
+ <g fill="none" stroke="#5a3d2b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" filter="url(#wcx)" opacity=".85"><rect x="3" y="3" width="194" height="128" rx="7"/><path d="M8 9 L100 74 L192 9"/></g></svg>`}
+function envBoardHtml(p,t,rot,r,fast){const n=envOpen(p).length;
+ return `<div class="paper envb" style="--rot:${rot}deg;--d:${(-r('d')).toFixed(2)}s">${fast}
+ <div class="envw">${envSvg()}${n?`<span class="badge">${n}</span>`:''}</div>
+ <span class="bk">${t||'Fra mailen'}</span><span class="cnt">${n?n+' '+(n===1?'ting':'ting')+' at tage sig af':'Ingen nye breve'}</span></div>`}
+
+function travelBoardHtml(p,t,rot,r,fast){const nx=travelNext(p),dl=(p.lists||[]).find(l=>l.dream),dreams=dl?dl.items.filter(i=>!Object.values(i.done||{}).some(Boolean)).slice(0,3):[];
+ const n=nx?daysTo(nx.deadline):null;
+ return `<div class="paper pcard" style="--rot:${rot}deg;--d:${(-r('d')).toFixed(2)}s">${fast}
+ <div class="pcl"><span class="bk">${t||'Rejser og drømme'}</span>
+  ${nx?`<div class="pnext"><small>Næste rejse</small><b>${esc(nx.title)}</b><span>${n<=0?'Rejser i dag!':n===1?'i morgen':'om '+n+' dage'}</span></div>`:''}
+  ${dreams.length?`<ul>${dreams.map(i=>`<li>${esc(i.title)}</li>`).join('')}</ul>`:''}</div>
+ <div class="pcr">${stampSvg()}${postmarkSvg()}<i></i><i></i><i></i></div></div>`}
+
+/* ===== Mindevæg: fotosnor med klemmer ===== */
+function memList(p){let l=(p.lists||[]).find(x=>x.kind==='mem');if(!l){l={id:uid(),kind:'mem',name:'Minder',fields:[],checks:[],items:[]};p.lists.push(l)}return l}
+function pegSvg(){return `<svg class="peg" viewBox="0 0 12 30" aria-hidden="true"><g filter="url(#wcx)"><rect x="2.4" y="1" width="7.2" height="28" rx="1.6" fill="#c9a676"/><path d="M6 2 V28" stroke="#a9864f" stroke-width=".8"/><circle cx="6" cy="12" r="1.5" fill="#9aa0a6"/></g></svg>`}
+function memBoardHtml(p,t,rot,r){const l=(p.lists||[]).find(x=>x.kind==='mem'),its=(l?l.items:[]).filter(i=>i.image);
+ const slots=[0,1,2].map(k=>{const it=its.length?its[k%its.length]:null;const tilt=[-6,3,-2][k],drop=[0,12,4][k];
+  return `<div class="pola" data-k="${k}" style="--t:${tilt}deg;--y:${drop}px">${pegSvg()}<div class="pimg">${it?`<img data-path="${esc(it.image)}" src="${esc(imgSrc(it.image))}" alt="">`:'<span class="pempty">+</span>'}</div><span class="pcap">${it&&it.caption?esc(it.caption):''}</span></div>`}).join('');
+ return `<div class="memw" data-mem="${p.id}" style="--rot:${(rot*.4).toFixed(2)}deg"><svg class="mstring" viewBox="0 0 380 40" preserveAspectRatio="none" aria-hidden="true"><g filter="url(#wcx)"><path d="M2 8 Q190 46 378 8" fill="none" stroke="#8a6a4a" stroke-width="1.4" stroke-linecap="round"/><circle cx="3" cy="8" r="3" fill="#8a6a4a"/><circle cx="377" cy="8" r="3" fill="#8a6a4a"/></g></svg><span class="mtitle">${t||'Minder'}</span><div class="polas">${slots}</div></div>`}
+/* Rotate the photos on the board every 9 seconds, without re-rendering the board */
+let memTick=0;setInterval(()=>{if(document.hidden||!S||cur())return;memTick++;
+ document.querySelectorAll('.memw[data-mem]').forEach(w=>{const p=post(w.dataset.mem),l=p&&(p.lists||[]).find(x=>x.kind==='mem'),its=(l?l.items:[]).filter(i=>i.image);if(its.length<4)return;
+  const k=memTick%3,pol=w.querySelector(`.pola[data-k="${k}"]`);if(!pol)return;const it=its[(memTick+2*k+3)%its.length];const img=pol.querySelector('img');if(!img)return;
+  pol.classList.add('swap');setTimeout(()=>{img.dataset.path=it.image;img.src=imgSrc(it.image);pol.querySelector('.pcap').textContent=it.caption||'';hydrateImgs();pol.classList.remove('swap')},450)})},9000);
+function renderMem(p){const v=$('#projv'),l=memList(p),its=[...l.items].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+ v.innerHTML=`<div class="top"><a class="btn" href="#">‹ Opslagstavlen</a><span class="sp"></span><button class="btn icon" data-act="undo" aria-label="Fortryd seneste ændring">${UNDO}</button><button class="btn icon" data-act="editpost" data-id="${p.id}" aria-label="Rediger mindevæggen">${DOTS}</button></div>
+ <article class="sheet mempage" style="${paperVars(p)}">${pinSvg({id:p.id,pin:p.pin||'krom'})}
+  <input class="ttl" data-f="title" value="${esc(p.title)}" aria-label="Navn" autocomplete="off">
+  <div class="docbar"><span class="help" style="margin:0">${its.length} ${its.length===1?'billede':'billeder'} · på tavlen skifter billederne af sig selv</span><label class="btn small dark">+ Tilføj billeder<input type="file" id="memin" accept="image/*" multiple hidden></label></div>
+  <div class="memgrid">${its.map(i=>`<button type="button" class="mpol" data-act="memopen" data-i="${i.id}" style="--t:${(hr(i.id,'t')*6-3).toFixed(1)}deg"><span class="pimg"><img data-path="${esc(i.image)}" src="${esc(imgSrc(i.image))}" alt="${esc(i.caption||'Minde')}"></span><span class="pcap">${esc(i.caption||'')}</span><small>${i.date?fd(i.date):''}</small></button>`).join('')||'<p class="none">Tilføj jeres første minder – fx fra en tur, en fødselsdag eller en helt almindelig søndag.</p>'}</div>
+ </article><p class="foot"><a class="btn" href="#">‹ Tilbage til opslagstavlen</a></p>`;hydrateImgs()}
+function openMemItem(pid,iid){const p=post(pid),l=memList(p),it=l.items.find(i=>i.id===iid);if(!it)return;
+ openDlg(`<div class="dbody"><div class="phpick" style="margin-bottom:14px"><div class="ph"><img data-path="${esc(it.image)}" src="${esc(imgSrc(it.image))}" alt=""></div></div>
+ ${fld('Tekst (valgfri)',`<input data-k="caption" value="${esc(it.caption||'')}" maxlength="40" placeholder="Fx Sommerhus 2026" autocomplete="off">`)}
+ ${fld('Dato',`<input type="date" data-k="date" value="${esc(it.date||'')}">`)}</div>
+ <div class="dfoot"><button class="btn flat bad" data-act="memdel">Slet</button><button class="btn dark" data-act="close">Færdig</button></div>`,{type:'mem',pid,iid,obj:()=>memList(post(pid)).items.find(i=>i.id===iid)});hydrateImgs()}
+
 /* Dialogs */
 function openDlg(h,ctx,keep){const s=keep&&D?D.snapped:false;D=ctx;D.snapped=s;dlg.innerHTML=`<div class="dlg" tabindex="-1">${h}</div>`;if(!dlg.open)dlg.showModal();dlg.querySelector('.dlg').focus({preventScroll:true})}
 function segs(k,opts,val){if(k==='pin'&&val!=='tape')val='krom';return `<div class="seg ${k==='pin'?'pins':k==='paper'?'papers':''}" data-k="${k}">${opts.map(([v,lab])=>`<button type="button" data-act="seg" data-v="${v}" class="${(val||'')===v?'on':''}" aria-label="${esc(lab)}">${k==='pin'&&v==='tape'?'<span class="tp"></span>':k==='pin'?`<svg style="color:${PINS[v]}" aria-hidden="true"><use href="#pin"/></svg>`:k==='paper'?`<i style="background:linear-gradient(170deg,${PAPERS[v][1]},${PAPERS[v][3]})"></i>`:esc(lab)}</button>`).join('')}</div>`}
@@ -1542,14 +2177,14 @@ function openPost(id,draft){
   :k==='photo'?fld('Billedtekst (valgfri)',`<input id="pt" data-k="title" value="${esc(d.title)}" maxlength="60" placeholder="Fx Sommerhuset 2026" autocomplete="off" enterkeyhint="done">`)
   :fld('Overskrift',`<input id="pt" data-k="title" value="${esc(d.title)}" placeholder="Fx Julegaver 2026" autocomplete="off" enterkeyhint="done">`);
  const photoF=k==='photo'?fld('Billede',`<div class="phpick">${d.image?`<div class="ph ${FILTERS[d.filter]?'flt-'+d.filter:''}"><img data-path="${esc(d.image)}" src="${esc(imgSrc(d.image))}" alt=""></div>`:''}<label class="btn small lab2">${d.image?'Skift billede':'Vælg billede'}<input type="file" accept="image/*" id="phin" hidden></label></div>`):'';
- const calF=k==='cal'?fld('Kalenderlink',`<textarea data-k="calUrls" rows="3" placeholder="webcal://p…-caldav.icloud.com/published/2/…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">${esc(d.calUrls||'')}</textarea><p class="help calhow"><b>Sådan finder du linket på iPhone:</b> Åbn <b>Kalender</b> → tryk <b>Kalendere</b> nederst → tryk på <b>ⓘ</b> ud for jeres delte kalender → slå <b>Offentlig kalender</b> til → tryk <b>Del link …</b> → <b>Kopiér</b>, og sæt det ind her. Kun den, der har oprettet den delte kalender, kan slå det til. Flere kalendere: ét link pr. linje.</p>`):'';
+ const calF=k==='cal'?calSettingsHtml(d,isNew):'';
  const filterF=k==='photo'&&d.image?fld('Filter',`<div class="seg flts" data-k="filter">${Object.entries(FILTERS).map(([v,lab])=>`<button type="button" data-act="seg" data-v="${v}" class="${(d.filter||'')===v?'on':''}"><span class="ph ${v?'flt-'+v:''}"><img data-path="${esc(d.image)}" src="${esc(imgSrc(d.image))}" alt=""></span><small>${lab}</small></button>`).join('')}</div>`):'';
  const h=`<div class="dbody"><h2 class="dh">${isNew?'Hæft noget op':'Rediger '+KINDS[k].toLowerCase()}</h2>
  ${isNew?fld('Hvad vil du hæfte op?',segs('kind',Object.entries(KINDS),k)):''}
  ${decoF}${photoF}${filterF}${titleF}${calF}
  ${k==='project'?fld('Samlet budget (valgfrit)',`<div class="unit"><input data-k="budget" data-num inputmode="decimal" value="${d.budget??''}" placeholder="Fx 3000" aria-label="Samlet budget"><span>kr.</span></div><p class="help" style="margin:6px 0 0">Vises på papiret på tavlen sammen med det, I har brugt. Kræver at listen har feltet Pris.</p>`):''}
  ${isNew&&k==='sheet'?fld('Start med',segs('stpl',[['budget','Budgetskabelon'],['blank','Tomt ark']],d.stpl||'budget')):''}
- ${isNew&&k==='project'?fld('Start med',segs('tpl',[['opg','Opgaveliste'],['fast','Faste opgaver'],['gave','Gaveliste'],['ind','Indkøbsliste'],['mood','Moodboard'],['blank','Tom side']],d.tpl||'opg')):''}
+ ${isNew&&k==='project'?fld('Start med',segs('tpl',[['opg','Opgaveliste'],['fast','Faste opgaver'],['rengoring','Rengøring'],['vedl','Vedligeholdelse af boligen'],['rejser','Rejser og drømme'],['bday','Fødselsdage'],['gave','Gaveliste'],['ind','Indkøbsliste'],['mood','Moodboard'],['blank','Tom side']],d.tpl||'opg')):''}
  ${k!=='photo'&&k!=='deco'?fld('Papirfarve',segs('paper',Object.entries(PAPERS).map(([x,v])=>[x,v[0]]),d.paper)):''}
  ${k!=='deco'&&k!=='book'?fld('Fastgøres med',segs('pin',keys.map(x=>[x,PINNAMES[x]]),d.pin)):''}
  </div><div class="dfoot">${isNew?'<button class="btn flat" data-act="close">Annullér</button><button class="btn dark" data-act="createpost">Hæft op</button>':`<span class="fl"><button class="btn flat bad" data-act="delpost" data-id="${esc(p.id)}">Slet</button>${PAGEK.includes(k)?`<button class="btn flat" data-act="archive" data-id="${esc(p.id)}">${p.archived?'Hæng op igen':'Læg i arkivet'}</button>`:''}</span><button class="btn dark" data-act="close">Færdig</button>`}</div>`;
@@ -1562,9 +2197,11 @@ function createPost(){const d=D.draft,k=d.kind||'project';
  if(k==='book'&&!d.title.trim())d.title='Vores opskrifter';
  if(k==='cal'&&!d.title.trim())d.title='Kalender';
  if(k==='meal'&&!d.title.trim())d.title='Madplan';
+ if(k==='docs'&&!d.title.trim())d.title='Dokumenter';
+ if(k==='mem'&&!d.title.trim())d.title='Minder';
  if(k==='sheet'&&!d.title.trim())d.title=(d.stpl||'budget')==='budget'?'Budget':'Regneark';
  if(k!=='project'&&k!=='photo'&&k!=='deco'&&!d.title.trim()){toast('Skriv lidt tekst først');$('#pt')?.focus();return}
- const np=k==='meal'?{id:uid(),kind:'meal',title:d.title.trim(),paper:d.paper,pin:d.pin,notes:'',images:[],lists:[{id:uid(),kind:'meal',name:'Madplan',fields:[],checks:[],items:[]}]}:k==='cal'?{id:uid(),kind:'cal',title:d.title.trim(),paper:d.paper,pin:d.pin,calUrls:String(d.calUrls||'').trim(),notes:'',images:[],lists:[]}:k==='sheet'?{id:uid(),kind:'sheet',title:d.title.trim(),paper:d.paper,pin:d.pin,notes:'',images:[],lists:[newSheet(d.stpl||'budget')]}:k==='project'?P(d.title.trim()||'Nyt opslag',d.paper,d.pin,TPL[d.tpl||'opg'](),''):{id:uid(),kind:k,title:k==='deco'?(ORN[d.deco]||{}).n||'Pynt':d.title.trim(),deco:k==='deco'?d.deco:undefined,paper:d.paper,pin:d.pin,image:d.image||null,filter:k==='photo'&&d.filter||undefined,notes:'',images:[],lists:[]};
+ const np=k==='mem'?{id:uid(),kind:'mem',title:d.title.trim(),paper:d.paper,pin:d.pin,notes:'',images:[],lists:[{id:uid(),kind:'mem',name:'Minder',fields:[],checks:[],items:[]}]}:k==='docs'?{id:uid(),kind:'docs',title:d.title.trim(),paper:d.paper,pin:d.pin,notes:'',images:[],lists:[{id:uid(),kind:'docs',name:'Dokumenter',fields:[],checks:[],items:[]}]}:k==='meal'?{id:uid(),kind:'meal',title:d.title.trim(),paper:d.paper,pin:d.pin,notes:'',images:[],lists:[{id:uid(),kind:'meal',name:'Madplan',fields:[],checks:[],items:[]}]}:k==='cal'?{id:uid(),kind:'cal',title:d.title.trim(),paper:d.paper,pin:d.pin,calUrls:String(d.calUrls||'').trim(),people:String(d.people||'').trim(),notes:'',images:[],lists:[]}:k==='sheet'?{id:uid(),kind:'sheet',title:d.title.trim(),paper:d.paper,pin:d.pin,notes:'',images:[],lists:[newSheet(d.stpl||'budget')]}:k==='project'?P(d.title.trim()||'Nyt opslag',d.paper,d.pin,TPL[d.tpl||'opg'](),''):{id:uid(),kind:k,title:k==='deco'?(ORN[d.deco]||{}).n||'Pynt':d.title.trim(),deco:k==='deco'?d.deco:undefined,paper:d.paper,pin:d.pin,image:d.image||null,filter:k==='photo'&&d.filter||undefined,notes:'',images:[],lists:[]};
  [np.x,np.y]=freeSpot(np);np.z=maxZ()+1;D=null;dlg.close();mut(()=>S.posts.push(np));if(PAGEK.includes(k))location.hash='p-'+np.id}
 function ownerNames(){return[...new Set([...PEOPLE,...S.posts.flatMap(p=>p.lists.flatMap(l=>l.items.map(i=>(i.owner||'').trim()))).filter(Boolean)])]}
 function openItem(pid,iid,keep){
@@ -1572,13 +2209,17 @@ function openItem(pid,iid,keep){
  const money=[f.includes('price')&&fld('Pris',`<div class="unit"><input data-k="price" data-num inputmode="decimal" value="${it.price??''}" aria-label="Pris"><span>kr.</span></div>`),f.includes('budget')&&fld('Budget',`<div class="unit"><input data-k="budget" data-num inputmode="decimal" value="${it.budget??''}" aria-label="Budget"><span>kr.</span></div>`)].filter(Boolean);
  const h=`<div class="dbody"><p class="kick">${esc(p.title)} · ${esc(l.name)}</p>
  ${fld(esc(l.itemLabel||'Navn'),`<input data-k="title" value="${esc(it.title)}" autocomplete="off">`)}
+ ${isShop(p)&&!l.kind?fld('Kategori',`<select id="icat">${catsFor(p).map(c=>`<option${norm(c)===norm(l.name)?' selected':''}>${esc(c)}</option>`).join('')}</select><p class="help" style="margin:6px 0 0">Flyt varen, så husker appen kategorien næste gang.</p>`):''}
  ${f.includes('desc')?fld('Beskrivelse',`<textarea data-k="desc" rows="2">${esc(it.desc||'')}</textarea>`):''}
  ${l.checks.length?fld('Status',`<div class="cks">${l.checks.map(c=>ckBtn(c,!!it.done[c.id],'dtog',`data-c="${c.id}"`)).join('')}</div>`):''}
- ${f.includes('state')?fld('Hvor langt er opgaven?',segs('state',Object.entries(STATES),it.state)):''}
+ ${f.includes('state')&&!isShop(p)?fld('Hvor langt er opgaven?',segs('state',Object.entries(STATES),it.state)):''}
  ${f.includes('owner')?fld('Ansvarlig',segs('owner',[['','Ingen'],...ownerNames().map(x=>[x,x])],it.owner)+`<input id="ownin" data-k="owner" value="" placeholder="Eller skriv et andet navn …" autocomplete="off" aria-label="Andet navn" style="margin-top:4px">`):''}
- ${f.includes('deadline')?fld('Deadline',`<input type="date" data-k="deadline" value="${esc(it.deadline||'')}">`):''}
+ ${f.includes('deadline')?(l.travel?`<div class="two">${fld('Afrejse',`<input type="date" data-k="deadline" value="${esc(it.deadline||'')}">`)}${fld('Hjem',`<input type="date" data-k="home" value="${esc(it.home||'')}">`)}</div>`:fld('Deadline',`<input type="date" data-k="deadline" value="${esc(it.deadline||'')}">`)):''}
  ${fld('Underpunkter',`<p class="help" style="margin:0 0 8px">Del punktet op, fx i hver gave. Hvert underpunkt får sine egne afkrydsninger${l.checks.length?' ('+l.checks.map(c=>esc(c.label)).join(', ')+')':''}.</p>${(it.subs||[]).map(x=>`<div class="subed"><div class="subin"><input data-sub="${x.id}" value="${esc(x.title)}" aria-label="Underpunkt" autocomplete="off">${hasPickup(l)?`<input data-subp="${x.id}" value="${esc(x.pickup||'')}" placeholder="📦 Afhentes hvor? (valgfrit)" aria-label="Afhentning for ${esc(x.title)}" autocomplete="off">`:''}</div><button type="button" class="btn icon flat" data-act="subdel" data-s="${x.id}" aria-label="Slet underpunkt ${esc(x.title)}">✕</button></div>`).join('')}<div class="subed"><input id="subnew" placeholder="Nyt underpunkt, fx »Parfume«" autocomplete="off" enterkeyhint="done"><button type="button" class="btn small" data-act="subadd">Tilføj</button></div>`)}
- ${l.checks.length?fld('Gentag (fast opgave)',segs('rep',REPS,it.rep||'')+(f.includes('deadline')?'':`<label class="lab sub2">Næste gang</label><input type="date" data-k="deadline" value="${esc(it.deadline||'')}">`)+'<p class="help" style="margin:6px 0 0">Når den krydses af, kommer den igen med næste dato.</p>'):''}
+ ${f.includes('bday')?fld('Fødselsdato',`<input type="date" data-k="bday" value="${esc(it.bday||'')}"><p class="help" style="margin:6px 0 0">Skriv den rigtige fødselsdato med år, så vises alderen. I får en påmindelse 7 dage før.</p>`):''}
+ ${isShop(p)?`<div class="mbtns" style="margin:4px 0 14px"><button type="button" class="btn small" data-act="mkstaple">☆ Gem som fast vare</button></div>`:''}
+ ${l.checks.length?fld('Gentag (fast opgave)',segs('rep',REPS,it.rep||'')+(PEOPLE.filter(n=>!/^(Begge|Alle)$/.test(n)).length>1?`<label class="chkl" style="margin-top:10px"><input type="checkbox" data-k="rot" ${it.rot?'checked':''}> Skift ansvarlig hver gang (${esc(PEOPLE.filter(n=>!/^(Begge|Alle)$/.test(n)).join(' → '))})</label>`:'')+(f.includes('deadline')?'':`<label class="lab sub2">Næste gang</label><input type="date" data-k="deadline" value="${esc(it.deadline||'')}">`)+'<p class="help" style="margin:6px 0 0">Når den krydses af, kommer den igen med næste dato.</p>'):''}
+ ${l.checks.length?fld('Ugedag i kalenderoverblikket',segs('wd',WDS,it.wd||'')+`<p class="help" style="margin:6px 0 0">${it.wd&&(it.rep==='w'||it.rep==='2w')?`Står i kalenderen hver ${it.rep==='2w'?'2. ':''}${WDN[(+it.wd)%7].toLowerCase()}${it.owner?' under '+esc(it.owner):''}.${it.rep==='w'?' Vælg »Hver 2. uge« ovenfor, hvis den kun skal komme hver anden uge.':''}`:'Vælg en dag, så kommer opgaven automatisk i kalenderoverblikket – hver uge eller hver 2. uge, som valgt under Gentag.'}</p>`):''}
  ${money.length?`<div class="two">${money.join('')}</div>`:''}
  ${hasPickup(l)?fld('Pakken afhentes',`<input data-k="pickup" value="${esc(it.pickup||'')}" placeholder="Fx Pakkeshop i Netto, Vesterbrogade 12" autocomplete="off">`):''}
  ${f.includes('link')?fld('Link til produkt eller webshop',`<input type="url" inputmode="url" data-k="link" value="${esc(it.link||'')}" placeholder="https://" autocomplete="off">`):''}
@@ -1627,10 +2268,27 @@ document.addEventListener('click',async e=>{
  if(act==='unarch'){const q=post(a.dataset.id);if(!q)return;mut(()=>{q.archived=false});D=null;dlg.close();location.hash='';return toast(`»${q.title||'Opslaget'}« hænger på tavlen igen`)}
  if(act==='archive'){const q=post(a.dataset.id);if(!q)return;const was=!!q.archived;D=null;dlg.close();mut(()=>{q.archived=!was},was?'Hænger på tavlen igen':'Lagt i arkivet (Menu → Arkiv)');if(!was&&cur()===q)location.hash='';return}
  if(act==='shopgo')return shopGo();
+ if(act==='calevsave')return calFormSave();
+ if(act==='staples'&&D&&D.type==='staples'){const q=post(D.pid);return openStaples(q,!!a.dataset.edit)}
+ if(act==='stapleadd'||act==='stapledel'){if(!D||D.type!=='staples')return;const q=post(D.pid),x=(q.staples||[]).find(z=>z.id===a.dataset.id);if(!x)return;if(act==='stapleadd')stapleToList(q,x);else mut(()=>{q.staples=q.staples.filter(z=>z!==x)});return openStaples(q,D&&D.edit)}
+ if(act==='staplenew'){if(!D||D.type!=='staples')return;const q=post(D.pid),t=$('#stn').value.trim(),c=$('#stc').value;if(!t)return $('#stn').focus();const ed=D.edit;mut(()=>{q.staples=q.staples||[];if(!q.staples.some(z=>norm(z.t)===norm(t)))q.staples.push({id:uid(),t,cat:c})});openStaples(q,ed);return toast(`${t} er gemt som fast vare under ${c}`)}
+ if(act==='mkstaple'){if(!D||D.type!=='item')return;const q=post(D.pid),l=listOf(D.pid,D.iid),it=D.obj();if(!it||!String(it.title||'').trim())return;touch();q.staples=q.staples||[];if(!q.staples.some(z=>norm(z.t)===norm(it.title)))q.staples.push({id:uid(),t:it.title.trim(),cat:CATS.find(c=>norm(c)===norm(l.name))||l.name});save();a.textContent='★ Gemt som fast vare';a.disabled=true;return}
+ if(act==='memdel'){if(!D||D.type!=='mem')return;const q=post(D.pid),id=D.iid;D=null;dlg.close();return mut(()=>{const l=memList(q);l.items=l.items.filter(i=>i.id!==id)},'Billedet er slettet')}
+ if(act==='docview'){if(!D||D.type!=='doc')return;const it=D.obj();return docView(it&&(it.files||[])[+a.dataset.i])}
+ if(act==='docfdel'){if(!D||D.type!=='doc')return;const it=D.obj();touch();it.files.splice(+a.dataset.i,1);save();return openDoc(D.pid,D.iid)}
+ if(act==='docdel'){if(!D||D.type!=='doc')return;const q=post(D.pid),id=D.iid,it=D.obj();dlg.close();if((it.files||[]).length&&!await ask(`Vil du slette »${it.title||'dokumentet'}«? Du kan fortryde lige bagefter.`,'Slet'))return;return mut(()=>{const l=docList(q);l.items=l.items.filter(i=>i.id!==id)},'Dokumentet er slettet')}
+ if(act==='calevdel'){if(!D||D.type!=='calform')return;const q=post(D.pid),id=D.m.id;D=null;dlg.close();return mut(()=>{const l=calSub(q,'calman');l.items=l.items.filter(x=>x.id!==id)},'Aftalen er slettet')}
+ if(act==='calsrcadd'||act==='calsrcdel'||act==='calfiledel'){if(!D||D.type!=='post')return;const q=D.obj();if(!q)return;touch();
+  if(act==='calsrcadd')calEnsureCals(q).push({id:uid(),url:'',who:''});
+  else if(act==='calsrcdel'){const cs=calEnsureCals(q);cs.splice(+a.dataset.i,1)}
+  else{const fl=calSub(q,'calfile');fl.items=fl.items.filter(x=>x.id!==a.dataset.id)}
+  save();return openPost(q.id)}
  if(act==='subadd'||act==='subdel'){if(!D||D.type!=='item')return;const pid=D.pid,iid=D.iid,o=D.obj(),l=listOf(pid,iid);if(!o||!l)return;
   if(act==='subadd'){const n=$('#subnew'),v=n&&n.value.trim();if(!v){n&&n.focus();return}touch();o.subs=o.subs||[];o.subs.push({id:uid(),title:v,done:o.subs.length?{}:{...o.done}});subsSync(l,o);save();openItem(pid,iid,true);setTimeout(()=>{const m=$('#subnew');if(m){m.scrollIntoView({block:'center'});m.focus()}},60);return}
   const x=(o.subs||[]).find(z=>z.id===a.dataset.s);if(!x)return;touch();o.subs=o.subs.filter(z=>z!==x);if(o.subs.length)subsSync(l,o);else delete o.subs;save();toast('Underpunktet er slettet – tryk Fortryd for at få det tilbage');return openItem(pid,iid,true)}
  if(act==='shopsel'){dlg.querySelectorAll('.shopl input').forEach(c=>c.checked=a.dataset.v==='1');return}
+ if(act==='privdone'||act==='privdel')return privAct(act,a.dataset.v);
+ if(act==='mailconn'||act==='mailrun'||act==='mailoff'||act==='mailvig'||act==='mailapt')return mailAct(act,a);
  if(act==='pushon'){a.disabled=true;pushEnable().then(()=>{pushMenu().then(()=>pushMsg('Påmindelser er slået til. Tryk »Send en prøve« for at teste.'))}).catch(e=>{a.disabled=false;pushMsg(String(e.message||e),true)});return}
  if(act==='pushoff'){pushDisable().then(()=>pushMenu()).catch(e=>pushMsg(String(e.message||e),true));return}
  if(act==='pushtest'){a.disabled=true;pushMsg('Sender en prøve …');pushSync().then(e=>{if(e){a.disabled=false;pushMsg(e,true);throw 0}}).then(()=>fnCall('send-paamindelser',{test:true}).then(d=>{a.disabled=false;pushMsg(d&&d.sent?'Prøven er sendt – den kommer om et øjeblik.':d&&d.subs===undefined?'Der blev ikke sendt noget. Opdatér funktionen send-paamindelser i Supabase med den nyeste kode.':d&&!d.subs?'Supabase fandt ingen tilmeldt telefon for dig. Tryk »Slå fra« og derefter »Slå påmindelser til«.':'Beskeden blev afvist: '+((d&&d.errors||[]).join(' | ')||'ukendt fejl'),!(d&&d.sent))})).catch(e=>{a.disabled=false;if(e!==0)pushMsg(String(e.message||e),true)});return}
@@ -1659,15 +2317,26 @@ document.addEventListener('click',async e=>{
  if(act==='refetch'&&D){const l=D.obj();if(!l)return;a.disabled=true;a.textContent='Henter …';try{const d=await importRecipe(safeUrl(l.url));touch();Object.assign(l,{name:d.title||l.name,servings:d.servings||l.servings,ingredients:d.ingredients||[],steps:d.steps||[],image:d.image||l.image,time:d.time||l.time});save();const pid=D.pid,lid=D.lid;openRecipe(pid,lid,true);toast('Opskriften er hentet igen')}catch(err){openRecipe(D.pid,D.lid,true,String(err.message||err))}return}
  if(act==='delrecipe'&&D){const pp=post(D.pid);if(!D.snapped)snap();pp.lists=pp.lists.filter(x=>x.id!==D.lid);save();D=null;dlg.close();location.hash='p-'+pp.id;return toast('Opskriften er slettet',true)}
  if(act==='orn'){dlg.querySelectorAll('.orn').forEach(b=>{const on=b===a;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});if(D.type==='newpost')D.draft.deco=a.dataset.v;else{touch();const o=D.obj();o.deco=a.dataset.v;o.title=ORN[a.dataset.v].n;save();if(!cur())renderBoard()}return}
+ if(act==='seg'&&D&&D.type==='calform'){const g=a.closest('.seg');g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===a));D.m[g.dataset.k]=a.dataset.v;return}
+ if(act==='seg'&&D&&D.type==='item'&&(a.closest('.seg').dataset.k==='wd'||(a.closest('.seg').dataset.k==='rep'&&findItem(D.pid,D.iid)?.wd))){const k=a.closest('.seg').dataset.k,v=a.dataset.v,pid=D.pid,iid=D.iid;
+  touch();const it=findItem(pid,iid);if(k==='wd'){it.wd=v||null;if(v){if(it.rep!=='w'&&it.rep!=='2w')it.rep='w';it.deadline=nextWd(v)}}else{it.rep=v||null;if(v!=='w'&&v!=='2w')it.wd=null}save();return openItem(pid,iid,true)}
  if(act==='seg'){const g=a.closest('.seg'),k=g.dataset.k,v=a.dataset.v;if(k==='owner'){const oi=dlg.querySelector('#ownin');if(oi)oi.value=''}g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===a));if(D.type==='newpost'&&k==='kind'){D.draft.kind=v;if(v==='deco'&&!D.draft.deco){const o=ornOrder();D.draft.deco=(o.mine[0]||o.rest[0])}if(v==='photo'||v==='label')D.draft.pin='tape';return openPost(null,D.draft)}if(k==='filter'){const pv=dlg.querySelector('.phpick .ph');if(pv)pv.className='ph'+(v?' flt-'+v:'')}if(D.type==='newpost')D.draft[k]=v;else{touch();D.obj()[k]=v||null;save();if(D.type==='post'&&!cur())renderBoard()}return}
  if(!p)return;
  if(act==='stog'){const it=p.lists.flatMap(l=>l.items).find(i=>i.id===a.dataset.i);const l=it&&p.lists.find(x=>x.items.includes(it));const x=it&&(it.subs||[]).find(z=>z.id===a.dataset.s);if(x)mut(()=>{x.done=x.done||{};x.done[a.dataset.c]=!x.done[a.dataset.c];subsSync(l,it);if(repCheck(l,it))it.subs.forEach(z=>z.done={})});return}
  if(act==='subopen'){openItem(p.id,a.dataset.i);setTimeout(()=>{const n=$('#subnew');if(n&&a.dataset.new){n.scrollIntoView({block:'center'});n.focus()}},80);return}
  if(act==='toshop'){const rc=curRecipe();if(!rc)return;const base=+rc.l.servings||0,c2=SERV[rc.l.id]||base;return openShop([recipeGroup(rc.l,base&&c2?c2/base:1)])}
- if(act==='mealk'){return mut(()=>mealSet(p,a.dataset.date,m=>{m.k=!m.k}))}
+ if(act==='mealk'){const q=a.dataset.host?post(a.dataset.host):p;return mut(()=>mealSet(q,a.dataset.date,m=>{m.k=!m.k}))}
  if(act==='mealwk'){const d=+a.dataset.d;mealWeek[p.id]=d?addD(mealWeek[p.id]||mondayOf(today()),d):mondayOf(today());return render()}
  if(act==='mealrec')return openMealRec(p,a.dataset.date);
  if(act==='mealshop'){const l=mealList(p),w0=mealWeek[p.id]||mondayOf(today()),gs=[];for(let i=0;i<7;i++){const m=mealOf(l,addD(w0,i)),rc=m&&m.r&&recipeById(m.r);if(rc&&!gs.some(g=>g.id===rc.l.id)){const g=recipeGroup(rc.l,1);g.id=rc.l.id;g.name=`${relDay(addD(w0,i))}: ${rc.l.name}`;gs.push(g)}}return openShop(gs)}
+ if(act==='staples')return openStaples(p,!!a.dataset.edit);
+ if(act==='docflt'){docFilter[p.id]=a.dataset.v;return render()}
+ if(act==='docnew'){const l=docList(p),it={id:uid(),title:'',cat:DOCCATS.includes(docFilter[p.id])?docFilter[p.id]:'Andet',date:today(),files:[],done:{}};mut(()=>l.items.push(it));openDoc(p.id,it.id);const fi=$('#docin');if(fi)fi.click();return}
+ if(act==='docopen')return openDoc(p.id,a.dataset.i);
+ if(act==='memopen')return openMemItem(p.id,a.dataset.i);
+ if(act==='calwk'){const d=+a.dataset.d;calWeek[p.id]=d?addD(calWeek[p.id]||mondayOf(today()),d):mondayOf(today());return render()}
+ if(act==='calnew'){const m={date:a.dataset.date||today(),who:a.dataset.who||''};return openCalForm(p,m,false)}
+ if(act==='calev'){return openCalEv(p,CALEV[+a.dataset.i])}
  if(act==='calday'){const cv=calView[p.id];if(cv){cv.sel=+a.dataset.t;const d=new Date(cv.sel);if(d.getMonth()!==cv.m){cv.m=d.getMonth();cv.y=d.getFullYear()}}return render()}
  if(act==='calmv'){const cv=calView[p.id];if(cv){const d=new Date(cv.y,cv.m+ +a.dataset.d,1);cv.y=d.getFullYear();cv.m=d.getMonth();const now=new Date();cv.sel=(d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear())?dayStart(Date.now()):d.getTime()}return render()}
  if(act==='calref')return calRefresh(p,true);
@@ -1703,17 +2372,21 @@ document.addEventListener('submit',async e=>{if(e.target.id==='authf'){e.prevent
   const b=f.querySelector('button');b.disabled=true;b.textContent='Henter …';
   try{const d=await importRecipe(url);const nl=newRecipe(p0,{...d,url:d.url||url});const pp=post(p0.id);mut(()=>pp.lists.push(nl));location.hash='r-'+nl.id;toast('Opskriften er hentet')}
   catch(err){b.disabled=false;b.textContent='Hent opskrift';const nl=newRecipe(p0,{url});const pp=post(p0.id);mut(()=>pp.lists.push(nl));location.hash='r-'+nl.id;setTimeout(()=>openRecipe(pp.id,nl.id,false,String(err.message||err)),150)}
-  return}const f=e.target.closest('form.qa');if(!f)return;e.preventDefault();const p=cur(),l=p&&p.lists.find(x=>x.id===f.dataset.l),v=f.t.value.trim();if(!l||!v)return;
- if(l.kind==='mood'){const it={id:uid(),kind:'word',title:v,size:'1',z:l.items.reduce((m,i)=>Math.max(m,+i.z||0),0)+1};[it.x,it.y]=moodFree(l,it);mut(()=>l.items.push(it))}else mut(()=>l.items.push({id:uid(),title:v,done:{}}));const ni=document.querySelector(`form.qa[data-l="${l.id}"] input`);if(ni)ni.focus({preventScroll:true})});
+  return}const f=e.target.closest('form.qa');if(!f)return;e.preventDefault();
+ if(f.classList.contains('auto')){const p=cur(),v=f.t.value.trim();if(!p||!v)return;f.t.value='';autoAdd(p,v);const ni=document.querySelector('#projv form.qa.auto input');if(ni)ni.focus({preventScroll:true});return}
+ const p=cur(),l=p&&p.lists.find(x=>x.id===f.dataset.l),v=f.t.value.trim();if(!l||!v)return;
+ if(l.kind==='mood'){const it={id:uid(),kind:'word',title:v,size:'1',z:l.items.reduce((m,i)=>Math.max(m,+i.z||0),0)+1};[it.x,it.y]=moodFree(l,it);mut(()=>l.items.push(it))}else mut(()=>{l.items.push({id:uid(),title:v,done:{}});if(isShop(p)&&!l.kind)memoCat(p,v,l.name)});const ni=document.querySelector(`form.qa[data-l="${l.id}"] input`);if(ni)ni.focus({preventScroll:true})});
 document.addEventListener('focusin',e=>{if(e.target.matches&&e.target.matches('#projv [data-f]'))fSnap=false});
 document.addEventListener('input',e=>{const t=e.target;if(!t.matches('#projv [data-f]'))return;const p=cur();if(!p)return;if(!fSnap){snap();fSnap=true}p[t.dataset.f]=t.value;save();if(t.tagName==='TEXTAREA')autosize(t)});
 document.addEventListener('change',async e=>{if(e.target.classList&&e.target.classList.contains('moodin')){const p=cur(),lid=e.target.dataset.l,files=[...e.target.files];if(!p||!files.length)return;toast(files.length>1?'Uploader billeder …':'Uploader billede …');const out=[];for(const f of files){try{out.push(await storeImage(f))}catch(err){console.warn(err)}}e.target.value='';const l=post(p.id)?.lists.find(x=>x.id===lid);if(!l||!out.length){toast('Billedet kunne ikke gemmes');return}
   mut(()=>out.forEach(path=>{const it={id:uid(),kind:'img',title:'',image:path,z:l.items.reduce((m,i)=>Math.max(m,+i.z||0),0)+1};[it.x,it.y]=moodFree(l,it);l.items.push(it)}),out.length>1?'Billederne er tilføjet':'Billedet er tilføjet');return}
  if(e.target.id!=='imgin')return;const p=cur(),files=[...e.target.files];if(!p||!files.length)return;const out=[];toast(files.length>1?'Uploader billeder …':'Uploader billede …');for(const f of files){try{out.push(await storeImage(f))}catch(err){console.warn(err)}}e.target.value='';const pp=post(p.id);
  if(out.length&&pp)mut(()=>pp.images.push(...out),out.length>1?'Billederne er tilføjet':'Billedet er tilføjet');else toast('Billedet kunne ikke gemmes')});
-dlg.addEventListener('input',e=>{const t=e.target;if(!D||typeof D.obj!=='function'&&!D.draft&&D.type!=='newpost')return;
+dlg.addEventListener('input',e=>{const t=e.target;if(!D||typeof D.obj!=='function'&&!D.draft&&D.type!=='newpost')return;if(t.type==='checkbox'&&t.dataset.k&&typeof D.obj==='function'){touch();const o2=D.obj();if(o2){o2[t.dataset.k]=t.checked;save()}return}
  if(D.type==='newpost'){if(t.dataset.k)D.draft[t.dataset.k]=t.value;return}
  const o=D.obj();if(!o)return;
+ if(t.dataset.cu!==undefined||t.dataset.cw!==undefined){touch();const cs=calEnsureCals(o),ix=+(t.dataset.cu??t.dataset.cw);if(cs[ix]){if(t.dataset.cu!==undefined)cs[ix].url=t.value.trim();else cs[ix].who=t.value}save();return}
+ if(t.dataset.fw){touch();const f=calSub(o,'calfile').items.find(x=>x.id===t.dataset.fw);if(f)f.who=t.value;save();return}
  if(t.dataset.subp){touch();const x=(o.subs||[]).find(z=>z.id===t.dataset.subp);if(x)x.pickup=t.value.trim()||undefined;save();return}
  if(t.dataset.sub){touch();const x=(o.subs||[]).find(z=>z.id===t.dataset.sub);if(x)x.title=t.value;save();return}
  if(t.dataset.arr){touch();o[t.dataset.arr]=t.value.split('\n').map(x=>x.trim()).filter(Boolean);save();return}
@@ -1724,6 +2397,10 @@ dlg.addEventListener('input',e=>{const t=e.target;if(!D||typeof D.obj!=='functio
  if(t.id==='ownin'){v=v&&v.trim()||null;dlg.querySelectorAll('[data-k=owner] button').forEach(b=>b.classList.toggle('on',b.dataset.v===(v||'')))}
  o[k]=v;save();if(D.type==='brand')renderBrand();if(D.type==='post'&&!cur())renderBoard();
 });
+dlg.addEventListener('change',e=>{if(e.target.id!=='icat'||!D||D.type!=='item')return;const pid=D.pid,iid=D.iid,p=post(pid),from=listOf(pid,iid),it=findItem(pid,iid),cat=e.target.value;if(!p||!from||!it||norm(from.name)===norm(cat))return;
+ mut(()=>{let to=catList(p,cat);if(!to){const tpl=from;to=L(cat,'Vare',[...tpl.fields],tpl.checks.map(c=>c.label),[]);p.lists.push(to)}
+  from.items=from.items.filter(x=>x.id!==iid);const nd={};for(const c of from.checks){const tc=to.checks.find(z=>norm(z.label)===norm(c.label));if(tc&&it.done[c.id])nd[tc.id]=true}it.done=nd;to.items.push(it);memoCat(p,it.title,to.name)});
+ toast(`${it.title} → ${cat}`);openItem(pid,iid,true)});
 dlg.addEventListener('change',async e=>{if(e.target.id==='phin'){const f=e.target.files[0];if(!f||!D)return;toast('Uploader billede …');let path;try{path=await storeImage(f)}catch(err){toast('Billedet kunne ikke gemmes');return}
   if(D.type==='newpost'){D.draft.image=path;if(!D.draft.pin)D.draft.pin='tape';openPost(null,D.draft)}else{touch();D.obj().image=path;save();openPost(D.obj().id)}toast('Billedet er klar');return}if(e.target.id==='myname'){renameMe(e.target.value);return}if(e.target.id!=='mvl'||!D)return;touch();const from=listOf(D.pid,D.iid),to=post(D.pid).lists.find(x=>x.id===e.target.value),it=D.obj();if(!to||to===from)return;from.items=from.items.filter(i=>i!==it);to.items.push(it);save();openItem(D.pid,D.iid,true)});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
