@@ -593,6 +593,7 @@ img.full{display:block;max-width:100%;max-height:65svh;margin:0 auto;border-radi
 .calbig li i{display:inline-block;width:4px;height:4px;border-radius:50%;margin-right:3px;vertical-align:2px}
 .calbig li em{font:400 8.5px/1 Jost,sans-serif;font-style:normal;color:var(--muted)}
 .calbig li.more{font:400 8.5px/1.3 Jost,sans-serif;font-style:normal;color:var(--muted)}
+.calbig .cbk{cursor:pointer}.calbig .cbk:hover{background:rgba(110,72,45,.06)}.calbig .cbplus{color:rgba(110,72,45,.3);font:300 14px/1 Jost,sans-serif;font-style:normal}
 .calbig .cbm{font:italic 400 10px/1.25 'Bodoni Moda',Didot,serif;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
 /* Kalender: hvid med brun skrift og brune streger */
 .paper.calbig,.sheet.calpage.wk{--ink:#5a3d2b;--muted:#8b6c55;--line:rgba(110,72,45,.3);background:#fffefc;color:#5a3d2b}
@@ -1550,6 +1551,11 @@ document.addEventListener('focusin',e=>{const t=e.target;if(!t.classList||!t.cla
 document.addEventListener('focusout',e=>{const t=e.target;if(!t.classList||!t.classList.contains('mealt'))return;const p=t.dataset.host?post(t.dataset.host):cur();if(!p)return;const m=mealOf(mealList(p),t.dataset.date),v=t.value.trim();if(String(m?.t||'')===v)return;snap();mealSet(p,t.dataset.date,x=>{x.t=v});save();setTimeout(()=>{if(!document.activeElement||!document.activeElement.classList||!document.activeElement.classList.contains('mealt'))render()},0)});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('mealt')){e.preventDefault();e.target.blur()}});
 document.addEventListener('input',e=>{if(e.target.id==='sq')runSearch(e.target.value)});
+/* Skriv »Husk« direkte fra kalenderen på tavlen */
+function huskSet(p,date,v){const l=calSub(p,'calnote');let n=l.items.find(x=>x.date===date);if(String(n?.t||'')===v)return;snap();if(!n){n={id:uid(),date,t:'',done:{}};l.items.push(n)}n.t=v;const lim=addD(today(),-60);l.items=l.items.filter(x=>x.t&&x.date>=lim);save()}
+function openHusk(pid,date){const p=post(pid);if(!p)return;const n=(p.lists||[]).find(x=>x.kind==='calnote')?.items.find(x=>x.date===date),d=new Date(date+'T12:00:00');
+ openDlg(`<div class="dhead"><h2>Husk · ${WDN[d.getDay()]} ${d.getDate()}. ${MONS[d.getMonth()]}</h2></div><div class="dbody">${fld('Husk',`<textarea id="huskin" rows="3" placeholder="Fx gymnastiktøj, madpakke, aflever pakke …">${esc(n?.t||'')}</textarea>`)}</div>
+ <div class="dfoot"><button class="btn" data-act="close">Annuller</button><button class="btn dark" data-act="husksave" data-v="${esc(pid)}|${date}">Gem</button></div>`,{type:'husk'});setTimeout(()=>{const t=$('#huskin');if(t){t.focus();t.setSelectionRange(t.value.length,t.value.length)}},60)}
 document.addEventListener('focusout',e=>{const t=e.target;if(!t.classList||!t.classList.contains('calnote'))return;const p=cur();if(!p)return;const l=calSub(p,'calnote'),v=t.value.trim();let n=l.items.find(x=>x.date===t.dataset.date);if(String(n?.t||'')===v)return;snap();if(!n){n={id:uid(),date:t.dataset.date,t:'',done:{}};l.items.push(n)}n.t=v;const lim=addD(today(),-60);l.items=l.items.filter(x=>x.t&&x.date>=lim);save()});
 document.addEventListener('change',async e=>{const t=e.target;if(t.id!=='memin'||!t.files||!t.files.length)return;const p=cur();if(!p)return;const files=[...t.files];toast('Gemmer billeder …');const added=[];
  for(const f of files){try{const path=await storeImage(f);added.push({id:uid(),image:path,caption:'',date:new Date(f.lastModified||Date.now()).toISOString().slice(0,10),done:{}})}catch(err){toast('Et billede kunne ikke gemmes');}}
@@ -1658,7 +1664,7 @@ function calBoardHtml(p,t,rot,r,fast){const td=today(),w0=mondayOf(td),w0t=new D
   rows+=`<div class="cbr ${ds===td?'today':''}" style="grid-template-columns:44px repeat(${N},minmax(0,1fr)) 86px 86px"><div class="cbd"><b>${WDN[dd.getDay()].slice(0,3)}</b><span>${dd.getDate()}</span></div>
   ${shared.length&&ppl.length?`<div class="cbs" style="grid-column:2 / span ${N}">${cell(shared,d)}</div>`:''}
   ${cols.map((n,ci)=>`<div class="cbp" style="grid-column:${ci+2}">${cell(ppl.length?es.filter(e=>e.people.includes(n)):shared,d)}</div>`).join('')}
-  <div class="cbm" style="grid-column:${N+2}">${m&&m.t?esc(m.t):''}</div><div class="cbm cbk" style="grid-column:${N+3}">${hk&&hk.t?esc(hk.t):''}</div></div>`}
+  <div class="cbm" style="grid-column:${N+2}">${m&&m.t?esc(m.t):''}</div><div class="cbm cbk" data-pid="${p.id}" data-date="${ds}" style="grid-column:${N+3}">${hk&&hk.t?esc(hk.t):'<span class="cbplus">+</span>'}</div></div>`}
  const d6=new Date(addDays(w0t,6));
  return `<div class="paper calp calbig" style="${paperVars(p)}--rot:${rot}deg;--d:${(-r('d')).toFixed(2)}s">${fast}<div class="cbh"><span class="bk">${esc(t||'Kalender')}</span><b>Uge ${weekNo(w0)}</b><span class="cmo">${new Date(w0t).getDate()}.–${d6.getDate()}. ${MON[d6.getMonth()]}</span></div>
  <div class="cbg"><div class="cbr cbhd" style="grid-template-columns:44px repeat(${N},minmax(0,1fr)) 86px 86px"><div></div>${cols.map((n,ci)=>`<div style="box-shadow:inset 0 -2px 0 ${PCOL[ci%PCOL.length]}">${n?esc(n):'Aftaler'}</div>`).join('')}<div>Aftensmad</div><div>Husk</div></div>${rows}</div></div>`}
@@ -2253,6 +2259,7 @@ async function delPost(id){const p=post(id);if(!p)return;const n=p.lists.reduce(
 document.addEventListener('click',async e=>{
  if(e.target.closest('a.link'))return;
  const a=e.target.closest('[data-act]');
+ if(!a){const hk=e.target.closest('.cbk[data-date]');if(hk&&!justDragged&&!arrange){openHusk(hk.dataset.pid,hk.dataset.date);return}}
  if(!a){const mi=e.target.closest('.mi');if(mi){if(!mJust)openMood(cur().id,mi.dataset.l,mi.dataset.i);return}const n=e.target.closest('.note');if(n&&!justDragged)(arrange||!PAGEK.includes(kindOf(post(n.dataset.id))))?openPost(n.dataset.id):(location.hash='p-'+n.dataset.id);return}
  const act=a.dataset.act,p=cur();
  if(act==='undo')return undo();
@@ -2260,6 +2267,7 @@ document.addEventListener('click',async e=>{
  if(act==='zin')return setZoom(Math.min(1.5,scale*1.2));
  if(act==='zout')return setZoom(Math.max(.25,scale/1.2));
  if(act==='zfit')return fitAll();
+ if(act==='husksave'){const[pid,date]=a.dataset.v.split('|'),p=post(pid);if(p)huskSet(p,date,($('#huskin').value||'').trim());dlg.close();render();return}
  if(act==='addpost')return openPost();
  if(act==='themes')return openThemes();
  if(act==='menu')return openMenu();
